@@ -17,7 +17,7 @@ export default function ContactForm() {
 
   if (sent) {
     return (
-      <div className="card p-8 text-center">
+      <div className="panel p-8 text-center">
         <div className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-brand-50 text-xl text-brand">✓</div>
         <h3 className="mt-4 text-lg font-semibold">Thanks, {form.name || "there"}!</h3>
         <p className="mt-2 text-sm text-ink-muted">
@@ -30,7 +30,7 @@ export default function ContactForm() {
   const input = "w-full rounded-lg border border-line px-3 py-2.5 text-sm outline-none focus:border-brand";
 
   return (
-    <form onSubmit={onSubmit} className="card space-y-4 p-6">
+    <form onSubmit={onSubmit} className="panel space-y-4 p-6">
       <div className="grid gap-4 sm:grid-cols-2">
         <input required value={form.name} onChange={set("name")} placeholder="Full name" className={input} />
         <input required type="email" value={form.email} onChange={set("email")} placeholder="Email address" className={input} />

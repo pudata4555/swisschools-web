@@ -11,7 +11,7 @@ export default function LoginPage() {
       <div className="w-full max-w-md">
         <h1 className="text-center text-3xl font-bold">Welcome back</h1>
         <p className="mt-2 text-center text-sm text-ink-muted">Log in to track your applications and documents.</p>
-        <form className="card mt-8 space-y-4 p-6">
+        <form className="panel mt-8 space-y-4 p-6">
           <input type="email" placeholder="Email or username" className={input} />
           <input type="password" placeholder="Password" className={input} />
           <button type="button" className="btn-primary w-full">Log in</button>

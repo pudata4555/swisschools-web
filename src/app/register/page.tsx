@@ -11,7 +11,7 @@ export default function RegisterPage() {
       <div className="w-full max-w-md">
         <h1 className="text-center text-3xl font-bold">Create your account</h1>
         <p className="mt-2 text-center text-sm text-ink-muted">Save programmes and track your application.</p>
-        <form className="card mt-8 space-y-4 p-6">
+        <form className="panel mt-8 space-y-4 p-6">
           <div className="grid grid-cols-2 gap-4">
             <input placeholder="First name" className={input} />
             <input placeholder="Last name" className={input} />

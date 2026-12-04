@@ -11,7 +11,7 @@ export default function ForgotPasswordPage() {
         <p className="mt-2 text-center text-sm text-ink-muted">
           Enter your email and we&apos;ll send you reset instructions.
         </p>
-        <form className="card mt-8 space-y-4 p-6">
+        <form className="panel mt-8 space-y-4 p-6">
           <input type="email" placeholder="Email address" className="w-full rounded-lg border border-line px-3 py-2.5 text-sm outline-none focus:border-brand" />
           <button type="button" className="btn-primary w-full">Send reset link</button>
         </form>

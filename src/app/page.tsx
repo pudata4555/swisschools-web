@@ -17,10 +17,26 @@ const FAQS: Faq[] = [
   { q: "Can I work while studying?", a: "Yes — international students can work up to 15 hours per week during term and full-time during holidays, with the required permission." },
 ];
 
-const VALUE_PROPS = [
-  { title: "Explore study programmes", body: "Discover leading opportunities across business, hospitality, engineering, finance and technology to match your goals.", icon: "🎓" },
-  { title: "University guidance", body: "Personalised guidance on programmes, entry requirements, tuition fees and admission options at Swiss institutions.", icon: "🏛" },
-  { title: "Admission support", body: "Help at every step — document preparation, applications, scholarships and student-visa documentation.", icon: "✅" },
+const PILLARS = [
+  { title: "Find the right programme", body: "Compare English-taught and local-language programmes across business, hospitality, engineering, finance and technology." },
+  { title: "Know the real cost", body: "Tuition and living costs in CHF, with an INR view for families planning from India and South Asia." },
+  { title: "Get the paperwork right", body: "Document checklists, application tracking, and help with scholarships and the Swiss student visa." },
+];
+
+const FACTS = [
+  ["Safe and multicultural", "English, German, French and Italian are spoken across the country."],
+  ["Globally ranked", "Home to ETH Zurich, EPFL and some of the world's leading hospitality schools."],
+  ["Work while studying", "Up to 15 hours a week in term, and full-time during holidays."],
+  ["Stay after graduating", "A job-search permit after graduation, for qualified graduates."],
+];
+
+const TOOLS = [
+  ["Cost calculator", "Tuition and living costs in CHF and INR.", "/tools/cost-calculator"],
+  ["Eligibility checker", "See where your marks and test scores fit.", "/tools/eligibility"],
+  ["CGPA converter", "Indian percentage to ECTS and Swiss scales.", "/tools/cgpa-converter"],
+  ["English score converter", "IELTS, TOEFL and PTE equivalents.", "/tools/english-score"],
+  ["Profile evaluation", "A shortlist based on your profile.", "/tools/profile-evaluation"],
+  ["Compare universities", "Weigh options side by side.", "/tools/compare"],
 ];
 
 export default async function HomePage() {
@@ -32,176 +48,164 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* HERO */}
+      {/* HERO: banner video kept as-is; new type and overlay */}
       <section className="relative overflow-hidden bg-ink text-white">
         <HeroVideo />
-        {/* Left-weighted overlay: keeps text readable while letting the video show */}
-        <div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/70 to-ink/30" />
-        <div className="absolute inset-0 bg-ink/20" />
-        <div className="container-x relative py-24 sm:py-32">
-          <p className="eyebrow text-brand-100">Your Swiss education journey starts here</p>
-          <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold leading-[1.1] text-white drop-shadow-sm sm:text-5xl lg:text-6xl">
-            Discover your future in <span className="text-brand-100">Switzerland</span>
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/70 to-ink/20" />
+        <div className="container-x relative pb-20 pt-32 sm:pt-40 lg:pb-28">
+          <span className="rule" />
+          <h1 className="mt-6 max-w-3xl font-display text-4xl font-bold leading-[1.04] text-white sm:text-5xl lg:text-[4.25rem]">
+            Study in Switzerland, planned properly from the start.
           </h1>
-          <p className="mt-5 max-w-xl text-base text-white/80 sm:text-lg">
-            Explore Swiss universities, English-taught programmes, tuition and costs,
-            scholarships and the student visa — with free guidance built for
-            international students.
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
+            Compare Swiss universities and English-taught programmes, see real costs in CHF and INR,
+            and get free guidance on applications, scholarships and the student visa.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-9 flex flex-wrap gap-3">
             <Link href="/courses" className="btn-primary">Explore programmes</Link>
-            <Link href="/contact" className="btn bg-white text-ink hover:bg-white/90">Book free counselling</Link>
-          </div>
-          <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/70">
-            <span><strong className="text-white">30+</strong> Swiss universities</span>
-            <span><strong className="text-white">600+</strong> programmes</span>
-            <span><strong className="text-white">English</strong>-taught options</span>
+            <Link href="/contact" className="btn bg-white text-navy hover:bg-white/90">Book free counselling</Link>
           </div>
         </div>
       </section>
 
-      {/* VALUE PROPS */}
-      <section className="container-x -mt-10 relative z-10 grid gap-5 sm:grid-cols-3">
-        {VALUE_PROPS.map((v) => (
-          <div key={v.title} className="card p-6">
-            <div className="grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-xl">{v.icon}</div>
-            <h3 className="mt-4 text-base font-semibold">{v.title}</h3>
-            <p className="mt-2 text-sm text-ink-muted">{v.body}</p>
+      {/* PILLARS */}
+      <section className="container-x grid gap-10 py-20 md:grid-cols-3 lg:py-24">
+        {PILLARS.map((p) => (
+          <div key={p.title} className="border-t-2 border-navy pt-6">
+            <h2 className="font-display text-xl font-bold text-navy">{p.title}</h2>
+            <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-ink-muted">{p.body}</p>
           </div>
         ))}
       </section>
 
       {/* WHY SWITZERLAND */}
-      <section className="container-x py-20">
-        <div className="grid items-center gap-10 lg:grid-cols-2">
+      <section className="border-y border-line bg-paper">
+        <div className="container-x grid gap-14 py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:py-24">
           <div>
-            <p className="eyebrow">Your trusted guide</p>
-            <h2 className="mt-3 text-3xl font-bold">Higher education in Switzerland, made simple</h2>
-            <p className="mt-4 text-ink-muted">
-              Switzerland offers an exceptional combination of academic excellence,
-              international exposure, innovation and career-focused education. We help
-              you explore opportunities that align with your qualifications, interests
-              and professional ambitions.
+            <span className="rule" />
+            <h2 className="mt-4 font-display text-3xl font-bold text-navy sm:text-4xl">
+              Higher education in Switzerland, explained step by step.
+            </h2>
+            <p className="measure mt-5 text-[16px] leading-relaxed text-ink-muted">
+              We help you find programmes that fit your marks, interests and career plans. From shortlisting
+              universities to preparing applications and visa paperwork, each step is laid out clearly.
             </p>
-            <p className="mt-3 text-ink-muted">
-              From identifying suitable universities and programmes to preparing
-              applications, understanding admission requirements and organising visa
-              documentation, we simplify each step.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/about" className="btn-outline">About us</Link>
-              <Link href="/guides" className="btn-ghost">Read our guides</Link>
+              <Link href="/guides" className="btn-ghost">Read the guides</Link>
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-4">
-            {[
-              ["Safe & multicultural", "Among the world's safest countries, with English, German, French and Italian spoken."],
-              ["Globally ranked", "Home to ETH Zurich, EPFL and world-leading hospitality schools."],
-              ["Work while studying", "Up to 15 hrs/week in term, full-time in holidays."],
-              ["Post-study stay", "6-month job-search visa after graduation."],
-            ].map(([t, b]) => (
-              <div key={t} className="card p-5">
-                <h4 className="text-sm font-semibold">{t}</h4>
-                <p className="mt-2 text-xs text-ink-muted">{b}</p>
+          <dl className="facts self-start">
+            {FACTS.map(([t, b]) => (
+              <div key={t} className="block">
+                <dt className="text-[15px] font-semibold text-navy">{t}</dt>
+                <dd className="mt-1 text-left text-[15px] font-normal leading-relaxed text-ink-muted">{b}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
 
       {/* FEATURED UNIVERSITIES */}
       {universities.length > 0 && (
-        <section className="bg-cloud py-20">
-          <div className="container-x">
-            <div className="flex items-end justify-between gap-4">
-              <div>
-                <p className="eyebrow">Institutions</p>
-                <h2 className="mt-3 text-3xl font-bold">Featured Swiss universities</h2>
-              </div>
-              <Link href="/universities" className="hidden btn-outline sm:inline-flex">All universities</Link>
+        <section className="container-x py-20 lg:py-24">
+          <div className="flex items-end justify-between gap-6">
+            <div>
+              <span className="rule" />
+              <h2 className="mt-4 font-display text-3xl font-bold text-navy sm:text-4xl">Swiss universities</h2>
             </div>
-            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {universities.slice(0, 8).map((u) => (
-                <UniversityCard key={u._id} u={u} />
-              ))}
-            </div>
+            <Link href="/universities" className="hidden text-sm font-semibold text-navy underline decoration-brand decoration-2 underline-offset-8 hover:text-brand sm:inline">
+              All universities
+            </Link>
+          </div>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {universities.slice(0, 8).map((u) => (
+              <UniversityCard key={u._id} u={u} />
+            ))}
           </div>
         </section>
       )}
 
       {/* POPULAR COURSES */}
       {courses.length > 0 && (
-        <section className="container-x py-20">
-          <div className="flex items-end justify-between gap-4">
-            <div>
-              <p className="eyebrow">Programmes</p>
-              <h2 className="mt-3 text-3xl font-bold">Popular courses</h2>
+        <section className="bg-paper py-20 lg:py-24">
+          <div className="container-x">
+            <div className="flex items-end justify-between gap-6">
+              <div>
+                <span className="rule" />
+                <h2 className="mt-4 font-display text-3xl font-bold text-navy sm:text-4xl">Programmes to look at</h2>
+              </div>
+              <Link href="/courses" className="hidden text-sm font-semibold text-navy underline decoration-brand decoration-2 underline-offset-8 hover:text-brand sm:inline">
+                Browse all programmes
+              </Link>
             </div>
-            <Link href="/courses" className="hidden btn-outline sm:inline-flex">Browse all courses</Link>
-          </div>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {courses.slice(0, 8).map((c) => (
-              <CourseCard key={c._id} c={c} />
-            ))}
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {courses.slice(0, 8).map((c) => (
+                <CourseCard key={c._id} c={c} />
+              ))}
+            </div>
           </div>
         </section>
       )}
 
-      {/* TOOLS TEASER */}
-      <section className="bg-ink py-20 text-white">
-        <div className="container-x">
-          <p className="eyebrow text-brand-100">Free student tools</p>
-          <h2 className="mt-3 max-w-2xl text-3xl font-bold">Plan your move with confidence</h2>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              ["Cost calculator", "Tuition + living costs in CHF and INR.", "/tools/cost-calculator"],
-              ["Eligibility checker", "See where your marks and scores fit.", "/tools/eligibility"],
-              ["CGPA converter", "Indian percentage ⇄ ECTS / Swiss scale.", "/tools/cgpa-converter"],
-              ["English score converter", "IELTS ⇄ TOEFL ⇄ PTE equivalence.", "/tools/english-score"],
-              ["Profile evaluation", "Get a shortlist that fits your profile.", "/tools/profile-evaluation"],
-              ["Compare universities", "Weigh options side by side.", "/tools/compare"],
-            ].map(([t, b, href]) => (
-              <Link key={href} href={href} className="group rounded-2xl border border-white/15 bg-white/[0.07] p-5 transition-colors hover:border-white/30 hover:bg-white/[0.12]">
-                <h3 className="text-base font-semibold text-white group-hover:text-brand-100">{t}</h3>
-                <p className="mt-1.5 text-sm text-white/75">{b}</p>
-              </Link>
+      {/* TOOLS */}
+      <section className="bg-navy text-white">
+        <div className="container-x py-20 lg:py-24">
+          <span className="rule" />
+          <h2 className="mt-4 max-w-2xl font-display text-3xl font-bold text-white sm:text-4xl">Free student tools</h2>
+          <ul className="mt-12 grid gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
+            {TOOLS.map(([t, b, href]) => (
+              <li key={href} className="border-t border-white/15">
+                <Link href={href} className="group block py-7 transition-colors">
+                  <span className="font-display text-lg font-semibold text-white group-hover:text-brand-100">{t}</span>
+                  <span className="mt-1.5 block text-sm text-white/70">{b}</span>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
       {/* BLOG */}
       {blogs.length > 0 && (
-        <section className="container-x py-20">
-          <div className="flex items-end justify-between gap-4">
+        <section className="container-x py-20 lg:py-24">
+          <div className="flex items-end justify-between gap-6">
             <div>
-              <p className="eyebrow">Guides & insights</p>
-              <h2 className="mt-3 text-3xl font-bold">Latest from our blog</h2>
+              <span className="rule" />
+              <h2 className="mt-4 font-display text-3xl font-bold text-navy sm:text-4xl">From the guides</h2>
             </div>
-            <Link href="/guides" className="hidden btn-outline sm:inline-flex">All articles</Link>
+            <Link href="/guides" className="hidden text-sm font-semibold text-navy underline decoration-brand decoration-2 underline-offset-8 hover:text-brand sm:inline">
+              All guides
+            </Link>
           </div>
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
+          <ul className="mt-10 divide-y divide-line border-y border-line">
             {blogs.map((b) => (
-              <Link key={b._id} href={`/guides/${b.slug}`} className="card card-hover group p-6">
-                <span className="text-xs text-ink-soft">{formatDate(b.createdAt)}</span>
-                <h3 className="mt-2 line-clamp-2 text-lg font-semibold group-hover:text-brand">{b.title}</h3>
-                {b.excerpt && <p className="mt-2 line-clamp-3 text-sm text-ink-muted">{b.excerpt}</p>}
-                <span className="mt-4 inline-block text-sm font-semibold text-brand">Read more →</span>
-              </Link>
+              <li key={b._id}>
+                <Link href={`/guides/${b.slug}`} className="group grid gap-2 py-6 sm:grid-cols-[120px_minmax(0,1fr)_auto] sm:items-baseline sm:gap-8">
+                  <span className="text-sm text-ink-soft">{formatDate(b.createdAt)}</span>
+                  <span>
+                    <span className="block font-display text-lg font-semibold text-navy group-hover:text-brand">{b.title}</span>
+                    {b.excerpt && <span className="mt-1 line-clamp-2 block text-sm text-ink-muted">{b.excerpt}</span>}
+                  </span>
+                  <span className="text-sm font-semibold text-brand">Read</span>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
       )}
 
       {/* FAQ */}
-      <section className="bg-cloud py-20">
-        <div className="container-x grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+      <section className="border-t border-line bg-paper">
+        <div className="container-x grid gap-12 py-20 lg:grid-cols-[0.8fr_1.2fr] lg:py-24">
           <div>
-            <p className="eyebrow">FAQ</p>
-            <h2 className="mt-3 text-3xl font-bold">Frequently asked questions</h2>
-            <p className="mt-4 text-ink-muted">
-              Everything you need to know about studying in Switzerland. Still have
-              questions? <Link href="/contact" className="font-semibold text-brand">Talk to a counsellor →</Link>
+            <span className="rule" />
+            <h2 className="mt-4 font-display text-3xl font-bold text-navy sm:text-4xl">Common questions</h2>
+            <p className="mt-5 text-[16px] leading-relaxed text-ink-muted">
+              Still unsure about something?{" "}
+              <Link href="/contact" className="font-semibold text-navy underline decoration-brand decoration-2 underline-offset-4 hover:text-brand">
+                Talk to a counsellor
+              </Link>.
             </p>
           </div>
           <FaqAccordion items={FAQS} />
@@ -209,16 +213,17 @@ export default async function HomePage() {
       </section>
 
       {/* CTA */}
-      <section className="container-x py-20">
-        <div className="relative overflow-hidden rounded-2xl bg-brand px-8 py-14 text-center text-white">
-          <h2 className="text-3xl font-bold text-white">Ready to start your Swiss journey?</h2>
-          <p className="mx-auto mt-3 max-w-xl text-white/90">
-            Book a free counselling session and get a personalised plan for your
-            application, scholarships and visa.
-          </p>
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <Link href="/contact" className="btn bg-white text-brand hover:bg-white/90">Book free counselling</Link>
-            <a href="https://wa.me/41783336264" className="btn border border-white/40 text-white hover:bg-white/10">WhatsApp us</a>
+      <section className="container-x py-20 lg:py-24">
+        <div className="flex flex-col gap-8 border-l-4 border-brand pl-6 sm:flex-row sm:items-center sm:justify-between sm:pl-10">
+          <div>
+            <h2 className="font-display text-3xl font-bold text-navy sm:text-4xl">Plan your Swiss application with a counsellor.</h2>
+            <p className="mt-3 max-w-xl text-[16px] text-ink-muted">
+              A free session covers your shortlist, deadlines, scholarships and visa steps.
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-3">
+            <Link href="/contact" className="btn-primary">Book free counselling</Link>
+            <a href="https://wa.me/41783336264" className="btn-outline">WhatsApp us</a>
           </div>
         </div>
       </section>

@@ -17,31 +17,25 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
   };
 }
 
-function List({ title, items }: { title: string; items?: string[] }) {
-  if (!items || items.length === 0) return null;
+function Items({ items }: { items: string[] }) {
   return (
-    <section className={title ? "border-t border-line pt-8" : ""}>
-      {title && <h2 className="text-xl font-bold">{title}</h2>}
-      <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-        {items.map((it, i) => (
-          <li key={i} className="flex gap-2 text-sm text-ink-muted">
-            <span className="text-brand">•</span>
-            <span>{clean(it)}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <ul className="divide-y divide-line border-y border-line">
+      {items.map((it, i) => (
+        <li key={i} className="py-3 text-[15px] leading-relaxed text-ink">
+          {clean(it)}
+        </li>
+      ))}
+    </ul>
   );
 }
 
-function fact(label: string, value?: string) {
-  const v = clean(value);
-  if (!v) return null;
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="flex justify-between gap-4 border-b border-line py-2.5 last:border-0">
-      <dt className="text-sm text-ink-soft">{label}</dt>
-      <dd className="text-right text-sm font-medium text-ink">{v}</dd>
-    </div>
+    <section className="border-t border-line pt-12">
+      <span className="rule" />
+      <h2 className="mt-4 font-display text-2xl font-bold text-navy sm:text-3xl">{title}</h2>
+      <div className="mt-6">{children}</div>
+    </section>
   );
 }
 
@@ -49,137 +43,189 @@ export default async function ProgramDetail({ params }: { params: { id: string }
   const c: Course | null = await getCourse(params.id);
   if (!c) notFound();
 
+  const name = clean(c.programName);
+  const uni = clean(c.universityName);
+  const level = normalizeLevel(c.levelOfStudy);
   const campuses = c.campuses?.join(" · ");
   const intakes = c.intakes?.join(", ");
   const eng = c.admissionRequirements?.english;
+  const engEntries = eng ? Object.entries(eng).filter(([, v]) => v !== undefined && v !== null && String(v) !== "") : [];
+
+  const facts: [string, string | undefined][] = [
+    ["Degree awarded", c.degreeAwarded],
+    ["Field of study", c.fieldOfStudy],
+    ["Duration", c.duration],
+    ["Study mode", c.studyMode],
+    ["Location", c.location || campuses],
+    ["Intakes", intakes || c.applicationDeadline],
+    ["Application deadline", typeof c.deadlines === "string" ? c.deadlines : c.applicationDeadline],
+    ["Language", c.language],
+    ["Industry focus", c.industryFocus],
+    ["Target audience", c.targetAudience],
+  ];
+  const visibleFacts = facts.map(([k, v]) => [k, clean(v)] as const).filter(([, v]) => v);
+
+  const hasCareers = Boolean(c.careers?.roles?.length || c.careers?.employers?.length);
+  const hasAdmission = Boolean(c.admissionRequirements?.academic?.length || engEntries.length || c.admissionRequirements?.documents?.length);
 
   return (
     <>
       {/* HERO */}
-      <section className="bg-ink text-white">
-        <div className="container-x py-16">
-          <nav className="text-sm text-white/60">
-            <Link href="/courses" className="hover:text-white">Courses</Link> / {clean(c.programName)}
+      <section className="bg-navy text-white">
+        <div className="container-x pb-14 pt-28 lg:pb-20 lg:pt-36">
+          <nav className="text-sm text-white/70">
+            <Link href="/courses" className="hover:text-white">Courses</Link>
+            <span className="mx-2">/</span>
+            <span className="text-white/90">{name}</span>
           </nav>
-          <span className="chip mt-5">{normalizeLevel(c.levelOfStudy)}</span>
-          <h1 className="mt-4 max-w-3xl text-4xl font-bold">{clean(c.programName)}</h1>
-          <p className="mt-3 text-lg text-white/80">
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <span className="tag-red">{level}</span>
+            {c.duration && <span className="text-sm text-white/80">{clean(c.duration)}</span>}
+          </div>
+          <h1 className="mt-4 max-w-4xl font-display text-4xl font-bold leading-[1.04] text-white sm:text-5xl lg:text-6xl">
+            {name}
+          </h1>
+          <p className="mt-5 text-lg text-white/85">
             {c.universityId ? (
-              <Link href={`/universities/${c.universityId}`} className="hover:text-brand-100">{clean(c.universityName)}</Link>
+              <Link href={`/universities/${c.universityId}`} className="underline decoration-white/40 underline-offset-4 hover:decoration-white">
+                {uni}
+              </Link>
             ) : (
-              clean(c.universityName)
+              uni
             )}
           </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link href="/contact" className="btn-primary">Apply now</Link>
-            <Link href="/contact" className="btn bg-white text-ink hover:bg-white/90">Book counselling</Link>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Link href="/contact" className="btn-primary">Apply with a counsellor</Link>
+            <Link href="/contact" className="btn bg-white text-navy hover:bg-white/90">Book free counselling</Link>
           </div>
         </div>
       </section>
 
-      <div className="container-x grid gap-10 py-14 lg:grid-cols-[1.6fr_1fr]">
-        {/* MAIN */}
-        <div className="space-y-8">
-          {/* Quick facts */}
-          <section>
-            <h2 className="text-xl font-bold">Quick facts</h2>
-            <dl className="mt-4 rounded-2xl border border-line bg-white p-5">
-              {fact("Programme", c.programName)}
-              {fact("Degree awarded", c.degreeAwarded)}
-              {fact("Level", normalizeLevel(c.levelOfStudy))}
-              {fact("Field of study", c.fieldOfStudy)}
-              {fact("Duration", c.duration)}
-              {fact("Study mode", c.studyMode)}
-              {fact("Location", c.location || campuses)}
-              {fact("Intakes", intakes || c.applicationDeadline)}
-              {fact("Application deadline", typeof c.deadlines === "string" ? c.deadlines : c.applicationDeadline)}
-              {fact("Language", c.language)}
-              {fact("Industry focus", c.industryFocus)}
-              {fact("Target audience", c.targetAudience)}
-            </dl>
-          </section>
+      {/* FACTS STRIP */}
+      <section className="border-b border-line bg-white">
+        <div className="container-x grid grid-cols-2 sm:grid-cols-4 sm:divide-x sm:divide-line">
+          {[
+            ["Level", level],
+            ["Tuition", tuitionLabel(c)],
+            ["Duration", clean(c.duration) || "See details"],
+            ["Taught in", clean(c.language) || "See details"],
+          ].map(([k, v], i) => (
+            <div key={k} className={`py-5 ${i > 0 ? "sm:pl-6" : ""} ${i < 3 ? "sm:pr-6" : ""}`}>
+              <div className="text-[13px] text-ink-muted">{k}</div>
+              <div className="mt-1 font-display text-[15px] font-semibold leading-snug text-navy">{v}</div>
+            </div>
+          ))}
+        </div>
+      </section>
 
-          {/* About */}
-          {c.about && (
-            <section className="border-t border-line pt-8">
-              <h2 className="text-xl font-bold">About the programme</h2>
-              <div className="prose-rich mt-4 text-ink-muted" dangerouslySetInnerHTML={{ __html: c.about }} />
+      <div className="container-x grid gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_320px] lg:py-20">
+        {/* MAIN */}
+        <div className="space-y-14">
+          {visibleFacts.length > 0 && (
+            <section>
+              <span className="rule" />
+              <h2 className="mt-4 font-display text-2xl font-bold text-navy sm:text-3xl">Programme details</h2>
+              <dl className="facts mt-6">
+                {visibleFacts.map(([k, v]) => (
+                  <div key={k}>
+                    <dt>{k}</dt>
+                    <dd>{v}</dd>
+                  </div>
+                ))}
+              </dl>
             </section>
           )}
 
-          <List title="Specialisations" items={c.specialisations} />
-          <List title="Programme highlights" items={c.highlights} />
+          {c.about && (
+            <Section title={`About the ${level.toLowerCase()}`}>
+              <div className="prose-rich measure text-[16px] leading-relaxed text-ink" dangerouslySetInnerHTML={{ __html: c.about }} />
+            </Section>
+          )}
 
-          {/* Careers */}
-          {(c.careers?.roles?.length || c.careers?.employers?.length) ? (
-            <section className="border-t border-line pt-8">
-              <h2 className="text-xl font-bold">Career opportunities</h2>
-              <div className="mt-4 grid gap-6 sm:grid-cols-2">
+          {c.specialisations?.length ? (
+            <Section title="Specialisations">
+              <Items items={c.specialisations} />
+            </Section>
+          ) : null}
+
+          {c.highlights?.length ? (
+            <Section title="Programme highlights">
+              <Items items={c.highlights} />
+            </Section>
+          ) : null}
+
+          {hasCareers && (
+            <Section title="Career opportunities">
+              <div className="grid gap-10 sm:grid-cols-2">
                 {c.careers?.roles?.length ? (
                   <div>
-                    <h3 className="text-sm font-semibold text-ink">Roles</h3>
-                    <ul className="mt-2 space-y-1.5 text-sm text-ink-muted">
-                      {c.careers.roles.map((r, i) => <li key={i}>• {clean(r)}</li>)}
-                    </ul>
+                    <h3 className="font-display text-base font-semibold text-navy">Roles</h3>
+                    <Items items={c.careers.roles} />
                   </div>
                 ) : null}
                 {c.careers?.employers?.length ? (
                   <div>
-                    <h3 className="text-sm font-semibold text-ink">Employers & industries</h3>
-                    <ul className="mt-2 space-y-1.5 text-sm text-ink-muted">
-                      {c.careers.employers.map((r, i) => <li key={i}>• {clean(r)}</li>)}
-                    </ul>
+                    <h3 className="font-display text-base font-semibold text-navy">Employers and industries</h3>
+                    <Items items={c.careers.employers} />
                   </div>
                 ) : null}
               </div>
-            </section>
+            </Section>
+          )}
+
+          {c.learningOutcomes?.length ? (
+            <Section title="Learning outcomes">
+              <Items items={c.learningOutcomes} />
+            </Section>
           ) : null}
 
-          <List title="Learning outcomes" items={c.learningOutcomes} />
-
-          {/* Admission */}
-          {(c.admissionRequirements?.academic?.length || eng || c.admissionRequirements?.documents?.length) ? (
-            <section className="border-t border-line pt-8">
-              <h2 className="text-xl font-bold">Admission requirements</h2>
-              <List title="" items={c.admissionRequirements?.academic} />
-              {eng && (
-                <div className="mt-4">
-                  <h3 className="text-sm font-semibold text-ink">English proficiency</h3>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    {Object.entries(eng).map(([k, v]) => (
-                      <span key={k} className="rounded-lg bg-cloud px-3 py-1.5 text-xs font-medium text-ink-muted">
-                        {k.toUpperCase()}: {String(v)}
-                      </span>
-                    ))}
+          {hasAdmission && (
+            <Section title="Admission requirements">
+              <div className="space-y-10">
+                {c.admissionRequirements?.academic?.length ? (
+                  <div>
+                    <h3 className="font-display text-base font-semibold text-navy">Academic</h3>
+                    <Items items={c.admissionRequirements.academic} />
                   </div>
-                </div>
-              )}
-              {c.admissionRequirements?.documents?.length ? (
-                <div className="mt-4">
-                  <h3 className="text-sm font-semibold text-ink">Documents</h3>
-                  <ul className="mt-2 grid gap-1.5 text-sm text-ink-muted sm:grid-cols-2">
-                    {c.admissionRequirements.documents.map((d, i) => <li key={i}>• {clean(d)}</li>)}
-                  </ul>
-                </div>
-              ) : null}
-            </section>
-          ) : null}
+                ) : null}
+                {engEntries.length ? (
+                  <div>
+                    <h3 className="font-display text-base font-semibold text-navy">English proficiency</h3>
+                    <dl className="facts mt-3">
+                      {engEntries.map(([k, v]) => (
+                        <div key={k}>
+                          <dt>{k.toUpperCase()}</dt>
+                          <dd>{String(v)}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                ) : null}
+                {c.admissionRequirements?.documents?.length ? (
+                  <div>
+                    <h3 className="font-display text-base font-semibold text-navy">Documents</h3>
+                    <Items items={c.admissionRequirements.documents} />
+                  </div>
+                ) : null}
+              </div>
+            </Section>
+          )}
         </div>
 
         {/* SIDEBAR */}
-        <aside className="space-y-4 lg:sticky lg:top-24 lg:h-fit">
-          <div className="card p-6">
-            <p className="text-xs font-semibold uppercase tracking-wide text-ink-soft">Tuition</p>
-            <p className="mt-1 text-2xl font-bold text-ink">{tuitionLabel(c)}</p>
-            <Link href="/contact" className="btn-primary mt-5 w-full">Apply now</Link>
-            <Link href="/contact" className="btn-outline mt-2 w-full">Request fee details</Link>
+        <aside className="h-fit space-y-4 lg:sticky lg:top-24">
+          <div className="panel p-6">
+            <p className="text-[13px] text-ink-muted">Tuition</p>
+            <p className="mt-1 font-display text-2xl font-bold text-navy">{tuitionLabel(c)}</p>
+            <Link href="/contact" className="btn-primary mt-6 w-full">Apply with a counsellor</Link>
+            <Link href="/contact" className="btn-outline mt-2 w-full">Request fee breakdown</Link>
           </div>
-          <div className="card p-6">
-            <h3 className="text-sm font-semibold">Need help deciding?</h3>
-            <p className="mt-2 text-sm text-ink-muted">
-              Our admissions team helps with applications, scholarships and the Swiss student visa.
+          <div className="panel p-6">
+            <h3 className="font-display text-lg font-bold text-navy">Not sure this is the right fit?</h3>
+            <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+              A counsellor can check your marks and test scores, explain intakes and scholarships, and walk you through the Swiss student visa.
             </p>
-            <Link href="/contact" className="btn-ghost mt-4 w-full border border-line">Contact us</Link>
+            <a href="https://wa.me/41783336264" className="btn-ghost mt-4 w-full border border-line">Message on WhatsApp</a>
           </div>
         </aside>
       </div>

@@ -16,9 +16,8 @@ const TYPES = [
 export default function ScholarshipsPage() {
   return (
     <>
-      <section className="border-b border-line bg-cloud">
+      <section className="border-b border-line bg-paper">
         <div className="container-x py-14">
-          <p className="eyebrow">Funding</p>
           <h1 className="mt-3 text-4xl font-bold">Scholarships in Switzerland</h1>
           <p className="mt-3 max-w-2xl text-ink-muted">
             Switzerland offers a range of government, university and merit-based scholarships
@@ -29,7 +28,7 @@ export default function ScholarshipsPage() {
       <section className="container-x py-12">
         <div className="grid gap-5 sm:grid-cols-2">
           {TYPES.map((s) => (
-            <div key={s.t} className="card p-6">
+            <div key={s.t} className="panel p-6">
               <h3 className="text-base font-semibold">{s.t}</h3>
               <p className="mt-2 text-sm text-ink-muted">{s.b}</p>
             </div>

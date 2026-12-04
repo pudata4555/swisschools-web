@@ -21,7 +21,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur">
-      <div className="hidden border-b border-line bg-ink text-white sm:block">
+      <div className="hidden bg-navy text-white sm:block">
         <div className="container-x flex h-9 items-center justify-between text-xs">
           <span>Study in Switzerland — guidance for international students</span>
           <div className="flex items-center gap-4">
@@ -44,8 +44,8 @@ export default function Header() {
               <Link
                 key={n.href}
                 href={n.href}
-                className={`rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
-                  active ? "text-brand" : "text-ink-muted hover:text-ink"
+                className={`relative px-3.5 py-2 text-sm font-medium transition-colors ${
+                  active ? "text-navy after:absolute after:bottom-0 after:left-3.5 after:right-3.5 after:h-[2px] after:bg-brand" : "text-ink-muted hover:text-navy"
                 }`}
               >
                 {n.label}
@@ -76,7 +76,7 @@ export default function Header() {
                 key={n.href}
                 href={n.href}
                 onClick={() => setOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-sm font-medium text-ink-muted hover:bg-cloud"
+                className="rounded-lg px-3 py-2.5 text-sm font-medium text-ink-muted hover:bg-paper"
               >
                 {n.label}
               </Link>

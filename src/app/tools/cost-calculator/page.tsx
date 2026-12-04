@@ -9,9 +9,8 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <section className="border-b border-line bg-cloud">
+      <section className="border-b border-line bg-paper">
         <div className="container-x py-14">
-          <p className="eyebrow">Tools</p>
           <h1 className="mt-3 text-4xl font-bold">Cost of studying in Switzerland</h1>
           <p className="mt-3 max-w-2xl text-ink-muted">
             Estimate your yearly budget in CHF and INR. Adjust the figures to match your programme and city.

@@ -39,7 +39,7 @@ export default async function GuideDetail({ params }: { params: { slug: string }
         )}
       </div>
 
-      <div className="mt-12 rounded-2xl bg-cloud p-8 text-center">
+      <div className="mt-12 rounded-2xl bg-paper p-8 text-center">
         <h2 className="text-xl font-bold">Thinking about studying in Switzerland?</h2>
         <p className="mt-2 text-ink-muted">Book a free counselling session with our team.</p>
         <Link href="/contact" className="btn-primary mt-5">Get started</Link>

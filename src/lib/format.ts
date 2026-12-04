@@ -1,13 +1,12 @@
-// Fix mojibake from the legacy data (UTF-8 read as Latin-1) and tidy values.
-const FIXES: [RegExp, string][] = [
-  [/�/g, "é"], // best-effort for the common replacement-char case (Neuch�tel)
-];
-
+// The legacy data contains U+FFFD replacement characters where accents or
+// dashes were lost. We never guess a letter; we drop the marker and tidy
+// spacing. The proper fix is re-encoding during the data migration.
 export function clean(input?: string | null): string {
   if (!input) return "";
-  let s = input;
-  for (const [re, rep] of FIXES) s = s.replace(re, rep);
-  return s.trim();
+  return input
+    .replace(/\s*�\s*/g, (m) => (m.includes(" ") ? " – " : ""))
+    .replace(/\s{2,}/g, " ")
+    .trim();
 }
 
 // Normalise the messy free-text level values into canonical buckets.

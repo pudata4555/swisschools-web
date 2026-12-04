@@ -44,7 +44,7 @@ export default function CostCalculator() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <div className="card space-y-4 p-6">
+      <div className="panel space-y-4 p-6">
         {field("Tuition per year", tuition, setTuition, "CHF")}
         <div className="grid grid-cols-2 gap-4">
           {field("Months", months, setMonths)}
@@ -59,7 +59,7 @@ export default function CostCalculator() {
         </p>
       </div>
 
-      <div className="card flex flex-col justify-between bg-ink p-6 text-white">
+      <div className="panel flex flex-col justify-between bg-ink p-6 text-white">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wide text-white/60">Estimated annual cost</p>
           <p className="mt-2 text-4xl font-bold">CHF {fmt(chf)}</p>

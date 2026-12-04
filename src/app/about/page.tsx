@@ -9,9 +9,8 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <section className="border-b border-line bg-cloud">
+      <section className="border-b border-line bg-paper">
         <div className="container-x py-14">
-          <p className="eyebrow">About us</p>
           <h1 className="mt-3 text-4xl font-bold">Your trusted guide to studying in Switzerland</h1>
         </div>
       </section>
@@ -41,7 +40,7 @@ export default function AboutPage() {
             ["End-to-end", "From shortlist to visa, we support the whole journey."],
             ["Student-first", "Free counselling and honest recommendations."],
           ].map(([t, b]) => (
-            <div key={t} className="card p-5">
+            <div key={t} className="panel p-5">
               <h3 className="text-sm font-semibold">{t}</h3>
               <p className="mt-2 text-xs text-ink-muted">{b}</p>
             </div>

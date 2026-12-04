@@ -1,42 +1,43 @@
 import type { Metadata } from "next";
-import { getUniversities } from "@/lib/api";
-import UniversityCard from "@/components/UniversityCard";
+import { getUniversities, getAllCourses } from "@/lib/api";
+import UniversityGrid from "@/components/UniversityGrid";
+import { clean } from "@/lib/format";
 
 export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Swiss Universities",
   description:
-    "Browse Swiss universities and higher education institutions — public universities, universities of applied sciences and hospitality schools.",
+    "Every Swiss institution on SwisSchools: public research universities, universities of applied sciences and hospitality schools, with their programmes for international students.",
 };
 
 export default async function UniversitiesPage() {
-  const universities = await getUniversities(100);
+  const [universities, courses] = await Promise.all([getUniversities(100), getAllCourses()]);
+
+  const counts: Record<string, number> = {};
+  for (const c of courses) {
+    const k = clean(c.universityName).toLowerCase();
+    counts[k] = (counts[k] || 0) + 1;
+  }
 
   return (
     <>
-      <section className="border-b border-line bg-cloud">
-        <div className="container-x py-14">
-          <p className="eyebrow">Institutions</p>
-          <h1 className="mt-3 text-4xl font-bold">Swiss universities</h1>
-          <p className="mt-3 max-w-2xl text-ink-muted">
-            Explore {universities.length} institutions across Switzerland — from public
-            research universities and universities of applied sciences to world-renowned
-            hospitality schools.
+      <section className="border-b border-line">
+        <div className="container-x py-14 lg:py-20">
+          <span className="rule" />
+          <h1 className="mt-5 max-w-3xl font-display text-4xl font-bold leading-[1.05] text-navy sm:text-5xl">
+            Swiss universities, in one place.
+          </h1>
+          <p className="measure mt-5 text-lg text-ink-muted">
+            {universities.length} institutions across Switzerland — the federal institutes,
+            the cantonal universities, universities of applied sciences and the hospitality
+            schools — with {courses.length} programmes open to international students.
           </p>
         </div>
       </section>
 
-      <section className="container-x py-12">
-        {universities.length === 0 ? (
-          <p className="text-ink-muted">Universities are being updated. Please check back shortly.</p>
-        ) : (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {universities.map((u) => (
-              <UniversityCard key={u._id} u={u} />
-            ))}
-          </div>
-        )}
+      <section className="container-x py-10">
+        <UniversityGrid universities={universities} counts={counts} />
       </section>
     </>
   );

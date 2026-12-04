@@ -15,9 +15,8 @@ export default async function CoursesPage() {
 
   return (
     <>
-      <section className="border-b border-line bg-cloud">
+      <section className="border-b border-line bg-paper">
         <div className="container-x py-14">
-          <p className="eyebrow">Course finder</p>
           <h1 className="mt-3 text-4xl font-bold">Find your programme</h1>
           <p className="mt-3 max-w-2xl text-ink-muted">
             Search {courses.length > 0 ? courses.length : "hundreds of"} Swiss

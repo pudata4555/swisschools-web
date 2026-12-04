@@ -5,36 +5,43 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Swiss-red accent over cool neutrals
+        // From the SwisSchools logo
+        navy: {
+          DEFAULT: "#092759",
+          900: "#05183A",
+          700: "#0C2F6B",
+          600: "#16458A",
+          500: "#2C5AA0",
+        },
         brand: {
-          DEFAULT: "#D52B1E",
-          50: "#FDECEA",
-          100: "#FBD5D1",
-          600: "#C01E12",
-          700: "#9E1810",
+          DEFAULT: "#E30510",
+          700: "#9E0810",
+          600: "#C20410",
+          100: "#FBD2D3",
+          50: "#FEECEC",
         },
         ink: {
-          DEFAULT: "#0F172A",
-          muted: "#475569",
-          soft: "#64748B",
+          DEFAULT: "#15233F", // body text (navy-grey)
+          muted: "#51607C",
+          soft: "#8793A8",
         },
-        line: "#E6E8EC",
-        cloud: "#F6F7F9",
+        line: "#E4E8F0",
+        paper: "#F5F7FA",
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "Inter", "system-ui", "sans-serif"],
-        display: ["var(--font-poppins)", "Poppins", "system-ui", "sans-serif"],
+        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        display: ["var(--font-archivo)", "system-ui", "sans-serif"],
       },
       maxWidth: {
-        container: "1200px",
+        container: "1220px",
+        prose: "68ch",
+      },
+      letterSpacing: {
+        tightest: "-0.03em",
       },
       boxShadow: {
-        card: "0 1px 2px rgba(16,24,40,.04), 0 8px 24px rgba(16,24,40,.06)",
-        hover: "0 2px 4px rgba(16,24,40,.06), 0 16px 40px rgba(16,24,40,.12)",
-      },
-      borderRadius: {
-        xl: "14px",
-        "2xl": "20px",
+        card: "0 1px 2px rgba(9,39,89,.05)",
+        hover: "0 12px 34px rgba(9,39,89,.12)",
       },
     },
   },

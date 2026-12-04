@@ -6,12 +6,19 @@
   html {
     scroll-behavior: smooth;
   }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
   body {
     @apply bg-white text-ink antialiased font-sans;
   }
   h1, h2, h3, h4 {
-    @apply font-display font-semibold tracking-tight;
+    @apply font-display font-bold tracking-tightest;
     color: inherit;
+  }
+  :focus-visible {
+    outline: 2px solid #E30510;
+    outline-offset: 3px;
   }
 }
 
@@ -19,29 +26,51 @@
   .container-x {
     @apply mx-auto w-full max-w-container px-5 sm:px-6 lg:px-8;
   }
+
+  /* Buttons: precise, not pill */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-colors;
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-semibold transition-colors;
   }
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-colors bg-brand text-white hover:bg-brand-600;
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-semibold transition-colors bg-brand text-white hover:bg-brand-600;
+  }
+  .btn-navy {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-semibold transition-colors bg-navy text-white hover:bg-navy-700;
   }
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-colors border border-line bg-white text-ink hover:border-ink;
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-semibold transition-colors border border-navy/25 bg-white text-navy hover:border-navy;
   }
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-colors text-ink hover:bg-cloud;
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-semibold transition-colors text-navy hover:bg-paper;
   }
-  .chip {
-    @apply inline-flex items-center rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700;
+
+  /* A small red rule used as a section marker instead of an eyebrow label */
+  .rule {
+    @apply block h-[3px] w-10 bg-brand;
   }
-  .card {
-    @apply rounded-2xl border border-line bg-white shadow-card transition-shadow;
+
+  /* Level / status tag — rectangular, quiet */
+  .tag {
+    @apply inline-flex items-center rounded-sm bg-navy px-2 py-0.5 text-[11px] font-semibold tracking-wide text-white;
   }
-  .card-hover:hover {
-    @apply shadow-hover;
+  .tag-red {
+    @apply inline-flex items-center rounded-sm bg-brand px-2 py-0.5 text-[11px] font-semibold tracking-wide text-white;
   }
-  .eyebrow {
-    @apply text-xs font-semibold uppercase tracking-[0.18em] text-brand;
+
+  /* Surface used sparingly — not everything is a card */
+  .panel {
+    @apply rounded-lg border border-line bg-white;
+  }
+
+  /* Definition-list rows separated by hairlines */
+  .facts > div {
+    @apply flex items-baseline justify-between gap-6 border-b border-line py-3 last:border-0;
+  }
+  .facts dt {
+    @apply text-[13px] text-ink-muted;
+  }
+  .facts dd {
+    @apply text-right text-[15px] font-medium text-navy;
   }
 }
 
@@ -49,6 +78,7 @@
   .prose-rich p:not(:last-child) { margin-bottom: 1rem; }
   .prose-rich ul { list-style: disc; padding-left: 1.25rem; margin-bottom: 1rem; }
   .prose-rich ul li { margin-bottom: 0.25rem; }
-  .prose-rich strong { font-weight: 600; color: #0F172A; }
-  .prose-rich h2, .prose-rich h3 { font-weight: 600; color: #0F172A; margin: 1rem 0 0.5rem; }
+  .prose-rich strong { font-weight: 600; color: #092759; }
+  .prose-rich h2, .prose-rich h3 { font-weight: 700; color: #092759; margin: 1.25rem 0 0.5rem; }
+  .measure { max-width: 68ch; }
 }

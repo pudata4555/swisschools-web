@@ -18,9 +18,8 @@ const TOOLS = [
 export default function ToolsPage() {
   return (
     <>
-      <section className="border-b border-line bg-cloud">
+      <section className="border-b border-line bg-paper">
         <div className="container-x py-14">
-          <p className="eyebrow">Free student tools</p>
           <h1 className="mt-3 text-4xl font-bold">Plan your studies in Switzerland</h1>
           <p className="mt-3 max-w-2xl text-ink-muted">
             Practical tools to estimate costs, check eligibility and compare your options.
@@ -30,7 +29,7 @@ export default function ToolsPage() {
       <section className="container-x py-12">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {TOOLS.map((t) => (
-            <Link key={t.href} href={t.href} className="card card-hover group p-6">
+            <Link key={t.href} href={t.href} className="panel  group p-6">
               <div className="flex items-center justify-between">
                 <h3 className="text-base font-semibold group-hover:text-brand">{t.title}</h3>
                 {!t.ready && <span className="text-[11px] font-semibold text-ink-soft">Soon</span>}

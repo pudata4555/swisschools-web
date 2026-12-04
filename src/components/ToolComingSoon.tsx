@@ -4,7 +4,7 @@ export default function ToolComingSoon({ title, blurb }: { title: string; blurb:
   return (
     <section className="container-x py-20">
       <div className="mx-auto max-w-xl text-center">
-        <span className="chip">Coming soon</span>
+        <span className="tag">Coming soon</span>
         <h1 className="mt-4 text-3xl font-bold">{title}</h1>
         <p className="mt-3 text-ink-muted">{blurb}</p>
         <p className="mt-6 text-sm text-ink-soft">

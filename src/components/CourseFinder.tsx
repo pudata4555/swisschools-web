@@ -34,55 +34,57 @@ export default function CourseFinder({ courses }: { courses: Course[] }) {
   const shown = filtered.slice(0, page * PAGE_SIZE);
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[260px_1fr]">
-      {/* Filters */}
+    <div className="grid gap-10 lg:grid-cols-[240px_minmax(0,1fr)]">
       <aside className="h-fit lg:sticky lg:top-24">
-        <div className="card p-5">
-          <label className="text-xs font-semibold uppercase tracking-wide text-ink-soft">Search</label>
-          <input
-            value={q}
-            onChange={(e) => { setQ(e.target.value); setPage(1); }}
-            placeholder="Programme, university, city…"
-            className="mt-2 w-full rounded-lg border border-line px-3 py-2.5 text-sm outline-none focus:border-brand"
-          />
+        <label className="text-[13px] font-semibold text-navy">Search</label>
+        <input
+          value={q}
+          onChange={(e) => { setQ(e.target.value); setPage(1); }}
+          placeholder="Programme, university, city"
+          className="mt-2 w-full rounded-md border border-line px-3 py-2.5 text-sm outline-none focus:border-navy"
+        />
 
-          <label className="mt-5 block text-xs font-semibold uppercase tracking-wide text-ink-soft">Level</label>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {levels.map((l) => (
+        <div className="mt-7 text-[13px] font-semibold text-navy">Level</div>
+        <div className="mt-3 flex flex-col">
+          {levels.map((l) => {
+            const active = level === l;
+            return (
               <button
                 key={l}
                 onClick={() => { setLevel(l); setPage(1); }}
-                className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
-                  level === l ? "bg-brand text-white" : "bg-cloud text-ink-muted hover:bg-line"
+                className={`flex items-center justify-between border-b border-line py-2 text-left text-sm transition-colors ${
+                  active ? "font-semibold text-brand" : "text-ink-muted hover:text-navy"
                 }`}
               >
                 {l}
+                {active && <span className="h-1.5 w-1.5 rounded-full bg-brand" />}
               </button>
-            ))}
-          </div>
+            );
+          })}
         </div>
       </aside>
 
-      {/* Results */}
       <div>
-        <div className="mb-5 flex items-center justify-between">
-          <p className="text-sm text-ink-muted">
-            <strong className="text-ink">{filtered.length}</strong> programmes found
-          </p>
-        </div>
+        <p className="mb-6 text-sm text-ink-muted">
+          <span className="font-display text-lg font-bold text-navy">{filtered.length}</span> programmes
+          {level !== "All" ? ` at ${level} level` : ""}
+          {q ? ` matching “${q}”` : ""}
+        </p>
         {shown.length === 0 ? (
-          <div className="card p-10 text-center text-ink-muted">No programmes match your filters.</div>
+          <div className="rounded-lg border border-line bg-white p-12 text-center text-ink-muted">
+            No programmes match these filters.
+          </div>
         ) : (
-          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
             {shown.map((c) => (
               <CourseCard key={c._id} c={c} />
             ))}
           </div>
         )}
         {shown.length < filtered.length && (
-          <div className="mt-8 text-center">
+          <div className="mt-10 text-center">
             <button onClick={() => setPage((p) => p + 1)} className="btn-outline">
-              Load more programmes
+              Load more
             </button>
           </div>
         )}
