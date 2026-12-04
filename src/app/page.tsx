@@ -48,22 +48,33 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* HERO: banner video kept as-is; new type and overlay */}
-      <section className="relative overflow-hidden bg-ink text-white">
+      {/* HERO: full-screen banner video, one headline, search bar */}
+      <section className="relative flex min-h-[88vh] items-end overflow-hidden bg-ink text-white">
         <HeroVideo />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/70 to-ink/20" />
-        <div className="container-x relative pb-20 pt-32 sm:pt-40 lg:pb-28">
+        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-ink/25" />
+        <div className="container-x relative pb-16 pt-40 sm:pb-20">
           <span className="rule" />
           <h1 className="mt-6 max-w-3xl font-display text-4xl font-bold leading-[1.04] text-white sm:text-5xl lg:text-[4.25rem]">
             Study in Switzerland, planned properly from the start.
           </h1>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
-            Compare Swiss universities and English-taught programmes, see real costs in CHF and INR,
-            and get free guidance on applications, scholarships and the student visa.
-          </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <Link href="/courses" className="btn-primary">Explore programmes</Link>
-            <Link href="/contact" className="btn bg-white text-navy hover:bg-white/90">Book free counselling</Link>
+          <form action="/courses" method="get" role="search" className="mt-10 flex max-w-2xl flex-col gap-3 sm:flex-row">
+            <label htmlFor="hero-search" className="sr-only">Search programmes</label>
+            <input
+              id="hero-search"
+              name="q"
+              type="search"
+              placeholder="Subject, university or city"
+              className="h-14 flex-1 rounded-md border border-white/20 bg-white px-5 text-base text-ink placeholder:text-ink-soft focus:border-brand focus:outline-none"
+            />
+            <button type="submit" className="btn-primary h-14 px-8 text-base">Search programmes</button>
+          </form>
+          <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/80">
+            <Link href="/contact" className="font-semibold text-white underline decoration-brand decoration-2 underline-offset-8 hover:decoration-white">
+              Book free counselling
+            </Link>
+            <Link href="/tools/cost-calculator" className="font-semibold text-white underline decoration-white/30 underline-offset-8 hover:decoration-white">
+              Calculate costs in CHF and INR
+            </Link>
           </div>
         </div>
       </section>

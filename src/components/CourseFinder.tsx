@@ -7,8 +7,8 @@ import { clean, normalizeLevel } from "@/lib/format";
 
 const PAGE_SIZE = 12;
 
-export default function CourseFinder({ courses }: { courses: Course[] }) {
-  const [q, setQ] = useState("");
+export default function CourseFinder({ courses, initialQuery = "" }: { courses: Course[]; initialQuery?: string }) {
+  const [q, setQ] = useState(initialQuery);
   const [level, setLevel] = useState("All");
   const [page, setPage] = useState(1);
 

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     "Search Swiss degree programmes by subject, level and city. Bachelor, Master, MBA and doctoral programmes for international students.",
 };
 
-export default async function CoursesPage() {
+export default async function CoursesPage({ searchParams }: { searchParams: { q?: string } }) {
   const courses = await getAllCourses();
 
   return (
@@ -26,7 +26,7 @@ export default async function CoursesPage() {
       </section>
 
       <section className="container-x py-12">
-        <CourseFinder courses={courses} />
+        <CourseFinder courses={courses} initialQuery={searchParams.q ?? ""} />
       </section>
     </>
   );
