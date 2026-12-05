@@ -1,4 +1,4 @@
-// SwisSchools student accounts. Runs on MariaDB (Prisma "mysql" provider works with MariaDB).
+// SwisSchools platform data. Runs on MariaDB (Prisma's "mysql" provider).
 generator client {
   provider = "prisma-client-js"
 }
@@ -8,6 +8,14 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+// ---------------------------------------------------------------- people
+
+enum Role {
+  STUDENT
+  COUNSELLOR
+  ADMIN
+}
+
 model User {
   id            Int       @id @default(autoincrement())
   email         String    @unique @db.VarChar(191)
@@ -15,25 +23,258 @@ model User {
   fullName      String    @db.VarChar(120)
   phone         String?   @db.VarChar(40)
   country       String?   @db.VarChar(80)
+  role          Role      @default(STUDENT)
+  active        Boolean   @default(true)
   emailVerified Boolean   @default(false)
   failedLogins  Int       @default(0)
   lockedUntil   DateTime?
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
-  tokens        AuthToken[]
+
+  tokens               AuthToken[]
+  shortlist            ShortlistItem[]
+  applications         Application[]      @relation("StudentApplications")
+  assignedApplications Application[]      @relation("CounsellorApplications")
+  documents            Document[]         @relation("StudentDocuments")
+  reviewedDocuments    Document[]         @relation("DocumentReviewer")
+  tasks                Task[]             @relation("StudentTasks")
+  createdTasks         Task[]             @relation("TaskAuthor")
+  serviceRequests      ServiceRequest[]   @relation("StudentServiceRequests")
+  assignedServices     ServiceRequest[]   @relation("ServiceAssignee")
+  applicationEvents    ApplicationEvent[]
+
+  @@index([role])
 }
 
-// One-time tokens for email verification and password reset.
+// One-time tokens for email confirmation and password reset.
 // Only a SHA-256 hash of the token is stored, never the token itself.
 model AuthToken {
-  id        Int      @id @default(autoincrement())
+  id        Int       @id @default(autoincrement())
   userId    Int
-  purpose   String   @db.VarChar(20)
-  tokenHash String   @unique @db.VarChar(64)
+  purpose   String    @db.VarChar(20)
+  tokenHash String    @unique @db.VarChar(64)
   expiresAt DateTime
   usedAt    DateTime?
-  createdAt DateTime @default(now())
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, purpose])
+}
+
+// ------------------------------------------------------------- catalogue
+
+model University {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique @db.VarChar(180)
+  slug        String   @unique @db.VarChar(180)
+  city        String?  @db.VarChar(80)
+  canton      String?  @db.VarChar(80)
+  kind        String?  @db.VarChar(80) // federal institute, cantonal university, hospitality school, ...
+  website     String?  @db.VarChar(255)
+  imageUrl    String?  @db.VarChar(500)
+  description String?  @db.Text
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  programmes Programme[]
+}
+
+model Programme {
+  id             Int      @id @default(autoincrement())
+  universityId   Int
+  name           String   @db.VarChar(250)
+  slug           String   @unique @db.VarChar(280)
+  level          String   @db.VarChar(40) // Bachelor, Master, MBA, Doctorate, Diploma, Certificate
+  fieldOfStudy   String?  @db.VarChar(120)
+  duration       String?  @db.VarChar(60)
+  studyMode      String?  @db.VarChar(60)
+  language       String?  @db.VarChar(80)
+  location       String?  @db.VarChar(120)
+  intakes        String?  @db.VarChar(200) // comma separated
+  tuitionAmount  Decimal? @db.Decimal(10, 2)
+  tuitionCurrency String? @db.VarChar(8)
+  tuitionPeriod  String?  @db.VarChar(40)
+  ects           Int?
+  about          String?  @db.Text
+  active         Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  university    University      @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  applications  Application[]
+  shortlistedBy ShortlistItem[]
+
+  @@index([universityId])
+  @@index([level])
+}
+
+model ShortlistItem {
+  id          Int      @id @default(autoincrement())
+  studentId   Int
+  programmeId Int
+  note        String?  @db.VarChar(500)
+  createdAt   DateTime @default(now())
+
+  student   User      @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  programme Programme @relation(fields: [programmeId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, programmeId])
+  @@index([studentId])
+}
+
+// ----------------------------------------------------------- applications
+
+enum ApplicationStatus {
+  DRAFT
+  SUBMITTED
+  UNDER_REVIEW
+  DOCUMENTS_REQUESTED
+  OFFER_RECEIVED
+  OFFER_ACCEPTED
+  REJECTED
+  VISA_APPLIED
+  ENROLLED
+  WITHDRAWN
+}
+
+model Application {
+  id           Int               @id @default(autoincrement())
+  reference    String            @unique @db.VarChar(20)
+  studentId    Int
+  programmeId  Int
+  counsellorId Int?
+  intake       String?           @db.VarChar(60)
+  status       ApplicationStatus @default(DRAFT)
+  notes        String?           @db.Text
+  submittedAt  DateTime?
+  decisionAt   DateTime?
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+
+  student    User               @relation("StudentApplications", fields: [studentId], references: [id], onDelete: Cascade)
+  counsellor User?              @relation("CounsellorApplications", fields: [counsellorId], references: [id], onDelete: SetNull)
+  programme  Programme          @relation(fields: [programmeId], references: [id])
+  events     ApplicationEvent[]
+  documents  Document[]
+
+  @@index([studentId])
+  @@index([status])
+  @@index([counsellorId])
+}
+
+// An audit trail: who changed what, and when.
+model ApplicationEvent {
+  id            Int                @id @default(autoincrement())
+  applicationId Int
+  actorId       Int?
+  fromStatus    ApplicationStatus?
+  toStatus      ApplicationStatus?
+  message       String             @db.VarChar(500)
+  createdAt     DateTime           @default(now())
+
+  application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  actor       User?       @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([applicationId])
+}
+
+// -------------------------------------------------------------- documents
+
+enum DocumentStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model Document {
+  id            Int            @id @default(autoincrement())
+  studentId     Int
+  applicationId Int?
+  kind          String         @db.VarChar(60) // passport, transcript, ielts, sop, ...
+  originalName  String         @db.VarChar(255)
+  storedName    String         @unique @db.VarChar(120)
+  mimeType      String         @db.VarChar(120)
+  sizeBytes     Int
+  status        DocumentStatus @default(PENDING)
+  reviewNote    String?        @db.VarChar(500)
+  reviewedById  Int?
+  reviewedAt    DateTime?
+  createdAt     DateTime       @default(now())
+
+  student     User         @relation("StudentDocuments", fields: [studentId], references: [id], onDelete: Cascade)
+  reviewedBy  User?        @relation("DocumentReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  application Application? @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+
+  @@index([studentId])
+  @@index([status])
+}
+
+// ------------------------------------------------------- tasks and services
+
+model Task {
+  id          Int       @id @default(autoincrement())
+  studentId   Int
+  createdById Int?
+  title       String    @db.VarChar(200)
+  detail      String?   @db.VarChar(1000)
+  dueDate     DateTime?
+  done        Boolean   @default(false)
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+
+  student   User  @relation("StudentTasks", fields: [studentId], references: [id], onDelete: Cascade)
+  createdBy User? @relation("TaskAuthor", fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([studentId, done])
+}
+
+enum ServiceKind {
+  ACCOMMODATION
+  INSURANCE
+  FOREX
+  TRAVEL
+  LOAN
+  VISA
+  OTHER
+}
+
+enum ServiceStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+model ServiceRequest {
+  id           Int           @id @default(autoincrement())
+  studentId    Int
+  assignedToId Int?
+  kind         ServiceKind
+  details      String        @db.Text
+  status       ServiceStatus @default(OPEN)
+  response     String?       @db.Text
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  student    User  @relation("StudentServiceRequests", fields: [studentId], references: [id], onDelete: Cascade)
+  assignedTo User? @relation("ServiceAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+
+  @@index([studentId])
+  @@index([status])
+}
+
+// Counselling and callback requests from the public site.
+model Enquiry {
+  id        Int      @id @default(autoincrement())
+  name      String   @db.VarChar(120)
+  email     String   @db.VarChar(191)
+  phone     String?  @db.VarChar(40)
+  country   String?  @db.VarChar(80)
+  message   String?  @db.Text
+  source    String   @db.VarChar(40) // contact, callback, counselling
+  handled   Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([handled])
 }

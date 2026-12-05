@@ -29,3 +29,8 @@ yarn-error.log*
 
 # pm2 / logs
 *.log
+
+# API uploads and secrets
+api/uploads/
+api/.env
+api/.env.bak*

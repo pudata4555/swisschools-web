@@ -1,0 +1,559 @@
+import { Router } from 'express';
+import bcrypt from 'bcryptjs';
+import { prisma } from '../prisma.js';
+import { requireAuth, requireRole, pageArgs, oneOf, trimmed, publicUser } from '../middleware.js';
+import { passwordProblem } from '../password.js';
+
+const router = Router();
+router.use(requireAuth, requireRole('ADMIN', 'COUNSELLOR'));
+
+const adminOnly = requireRole('ADMIN');
+
+const APPLICATION_STATUSES = [
+  'DRAFT', 'SUBMITTED', 'UNDER_REVIEW', 'DOCUMENTS_REQUESTED', 'OFFER_RECEIVED',
+  'OFFER_ACCEPTED', 'REJECTED', 'VISA_APPLIED', 'ENROLLED', 'WITHDRAWN',
+];
+const DOCUMENT_STATUSES = ['PENDING', 'APPROVED', 'REJECTED'];
+const SERVICE_STATUSES = ['OPEN', 'IN_PROGRESS', 'RESOLVED', 'CLOSED'];
+const ROLES = ['STUDENT', 'COUNSELLOR', 'ADMIN'];
+
+const slugify = (s) =>
+  String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 180);
+
+// --------------------------------------------------------------- overview
+
+// GET /api/admin/summary
+router.get('/summary', async (req, res) => {
+  const [students, applicationsByStatus, pendingDocuments, openServices, newEnquiries, recentApplications] =
+    await Promise.all([
+      prisma.user.count({ where: { role: 'STUDENT' } }),
+      prisma.application.groupBy({ by: ['status'], _count: { _all: true } }),
+      prisma.document.count({ where: { status: 'PENDING' } }),
+      prisma.serviceRequest.count({ where: { status: { in: ['OPEN', 'IN_PROGRESS'] } } }),
+      prisma.enquiry.count({ where: { handled: false } }),
+      prisma.application.findMany({
+        orderBy: { updatedAt: 'desc' },
+        take: 10,
+        select: {
+          id: true, reference: true, status: true, updatedAt: true,
+          student: { select: { id: true, fullName: true, email: true } },
+          programme: { select: { id: true, name: true, university: { select: { name: true } } } },
+        },
+      }),
+    ]);
+
+  res.json({
+    counts: {
+      students,
+      pendingDocuments,
+      openServices,
+      newEnquiries,
+      applications: Object.fromEntries(applicationsByStatus.map((r) => [r.status, r._count._all])),
+    },
+    recentApplications,
+  });
+});
+
+// --------------------------------------------------------------- students
+
+// GET /api/admin/students?q=&page=
+router.get('/students', async (req, res) => {
+  const { page, perPage, skip, take } = pageArgs(req.query);
+  const q = trimmed(req.query.q, 100);
+  const where = {
+    role: 'STUDENT',
+    ...(q ? { OR: [{ fullName: { contains: q } }, { email: { contains: q } }, { phone: { contains: q } }] } : {}),
+  };
+
+  const [total, items] = await Promise.all([
+    prisma.user.count({ where }),
+    prisma.user.findMany({
+      where,
+      orderBy: { createdAt: 'desc' },
+      skip,
+      take,
+      select: {
+        id: true, fullName: true, email: true, phone: true, country: true,
+        emailVerified: true, active: true, createdAt: true,
+        _count: { select: { applications: true, documents: true, shortlist: true } },
+      },
+    }),
+  ]);
+  res.json({ items, meta: { total, page, perPage } });
+});
+
+// GET /api/admin/students/:id
+router.get('/students/:id', async (req, res) => {
+  const student = await prisma.user.findFirst({
+    where: { id: Number(req.params.id) || 0, role: 'STUDENT' },
+    select: {
+      id: true, fullName: true, email: true, phone: true, country: true,
+      emailVerified: true, active: true, createdAt: true,
+      applications: {
+        orderBy: { updatedAt: 'desc' },
+        select: {
+          id: true, reference: true, status: true, intake: true, updatedAt: true,
+          programme: { select: { id: true, name: true, level: true, university: { select: { name: true } } } },
+        },
+      },
+      documents: {
+        orderBy: { createdAt: 'desc' },
+        select: { id: true, kind: true, originalName: true, status: true, createdAt: true },
+      },
+      tasks: { orderBy: { createdAt: 'desc' }, select: { id: true, title: true, dueDate: true, done: true } },
+      serviceRequests: {
+        orderBy: { createdAt: 'desc' },
+        select: { id: true, kind: true, status: true, details: true, createdAt: true },
+      },
+      shortlist: {
+        select: { id: true, programme: { select: { id: true, name: true, university: { select: { name: true } } } } },
+      },
+    },
+  });
+  if (!student) return res.status(404).json({ error: 'Student not found.' });
+  res.json({ student });
+});
+
+// ------------------------------------------------------------ applications
+
+// GET /api/admin/applications?status=&q=&mine=1
+router.get('/applications', async (req, res) => {
+  const { page, perPage, skip, take } = pageArgs(req.query);
+  const status = oneOf(req.query.status, APPLICATION_STATUSES);
+  const q = trimmed(req.query.q, 100);
+
+  const where = {
+    ...(status ? { status } : {}),
+    ...(req.query.mine === '1' ? { counsellorId: req.user.id } : {}),
+    ...(q
+      ? {
+          OR: [
+            { reference: { contains: q } },
+            { student: { fullName: { contains: q } } },
+            { student: { email: { contains: q } } },
+          ],
+        }
+      : {}),
+  };
+
+  const [total, items] = await Promise.all([
+    prisma.application.count({ where }),
+    prisma.application.findMany({
+      where,
+      orderBy: { updatedAt: 'desc' },
+      skip,
+      take,
+      select: {
+        id: true, reference: true, status: true, intake: true, submittedAt: true, updatedAt: true,
+        student: { select: { id: true, fullName: true, email: true, country: true } },
+        programme: { select: { id: true, name: true, level: true, university: { select: { id: true, name: true } } } },
+        counsellor: { select: { id: true, fullName: true } },
+      },
+    }),
+  ]);
+  res.json({ items, meta: { total, page, perPage } });
+});
+
+// GET /api/admin/applications/:id
+router.get('/applications/:id', async (req, res) => {
+  const application = await prisma.application.findUnique({
+    where: { id: Number(req.params.id) || 0 },
+    include: {
+      student: { select: { id: true, fullName: true, email: true, phone: true, country: true } },
+      programme: { include: { university: { select: { id: true, name: true, city: true } } } },
+      counsellor: { select: { id: true, fullName: true, email: true } },
+      documents: { select: { id: true, kind: true, originalName: true, status: true, createdAt: true } },
+      events: {
+        orderBy: { createdAt: 'desc' },
+        select: {
+          id: true, message: true, fromStatus: true, toStatus: true, createdAt: true,
+          actor: { select: { id: true, fullName: true } },
+        },
+      },
+    },
+  });
+  if (!application) return res.status(404).json({ error: 'Application not found.' });
+  res.json({ application });
+});
+
+// PATCH /api/admin/applications/:id  { status?, counsellorId?, intake?, notes?, message? }
+router.patch('/applications/:id', async (req, res) => {
+  const application = await prisma.application.findUnique({ where: { id: Number(req.params.id) || 0 } });
+  if (!application) return res.status(404).json({ error: 'Application not found.' });
+
+  const data = {};
+  const events = [];
+
+  if (req.body?.status !== undefined) {
+    const status = oneOf(req.body.status, APPLICATION_STATUSES);
+    if (!status) return res.status(400).json({ error: 'That is not a valid application status.' });
+    if (status !== application.status) {
+      data.status = status;
+      if (['OFFER_RECEIVED', 'REJECTED', 'OFFER_ACCEPTED'].includes(status)) data.decisionAt = new Date();
+      events.push({
+        actorId: req.user.id,
+        fromStatus: application.status,
+        toStatus: status,
+        message: trimmed(req.body?.message, 500) || `Status changed to ${status.replace(/_/g, ' ').toLowerCase()}.`,
+      });
+    }
+  }
+
+  if (req.body?.counsellorId !== undefined) {
+    const counsellorId = req.body.counsellorId === null ? null : Number(req.body.counsellorId);
+    if (counsellorId !== null) {
+      const staff = await prisma.user.findFirst({
+        where: { id: counsellorId, role: { in: ['COUNSELLOR', 'ADMIN'] }, active: true },
+      });
+      if (!staff) return res.status(400).json({ error: 'That counsellor was not found.' });
+      events.push({ actorId: req.user.id, message: `Assigned to ${staff.fullName}.` });
+    }
+    data.counsellorId = counsellorId;
+  }
+
+  if (req.body?.intake !== undefined) data.intake = trimmed(req.body.intake, 60);
+  if (req.body?.notes !== undefined) data.notes = trimmed(req.body.notes, 4000);
+
+  if (Object.keys(data).length === 0 && events.length === 0) {
+    return res.status(400).json({ error: 'Nothing to change.' });
+  }
+
+  const updated = await prisma.application.update({
+    where: { id: application.id },
+    data: { ...data, ...(events.length ? { events: { create: events } } : {}) },
+    select: { id: true, reference: true, status: true, intake: true, counsellorId: true, updatedAt: true },
+  });
+  res.json({ application: updated });
+});
+
+// POST /api/admin/applications/:id/notes  { message }
+router.post('/applications/:id/notes', async (req, res) => {
+  const message = trimmed(req.body?.message, 500);
+  if (!message) return res.status(400).json({ error: 'Write a note first.' });
+
+  const application = await prisma.application.findUnique({ where: { id: Number(req.params.id) || 0 } });
+  if (!application) return res.status(404).json({ error: 'Application not found.' });
+
+  const event = await prisma.applicationEvent.create({
+    data: { applicationId: application.id, actorId: req.user.id, message },
+    select: { id: true, message: true, createdAt: true },
+  });
+  res.status(201).json({ event });
+});
+
+// -------------------------------------------------------------- documents
+
+// GET /api/admin/documents?status=
+router.get('/documents', async (req, res) => {
+  const { page, perPage, skip, take } = pageArgs(req.query);
+  const status = oneOf(req.query.status, DOCUMENT_STATUSES);
+  const where = status ? { status } : {};
+
+  const [total, items] = await Promise.all([
+    prisma.document.count({ where }),
+    prisma.document.findMany({
+      where,
+      orderBy: { createdAt: 'desc' },
+      skip,
+      take,
+      select: {
+        id: true, kind: true, originalName: true, mimeType: true, sizeBytes: true,
+        status: true, reviewNote: true, createdAt: true,
+        student: { select: { id: true, fullName: true, email: true } },
+        application: { select: { id: true, reference: true } },
+      },
+    }),
+  ]);
+  res.json({ items, meta: { total, page, perPage } });
+});
+
+// PATCH /api/admin/documents/:id  { status, reviewNote? }
+router.patch('/documents/:id', async (req, res) => {
+  const status = oneOf(req.body?.status, DOCUMENT_STATUSES);
+  if (!status) return res.status(400).json({ error: 'Choose approved, rejected or pending.' });
+
+  const document = await prisma.document.findUnique({ where: { id: Number(req.params.id) || 0 } });
+  if (!document) return res.status(404).json({ error: 'Document not found.' });
+
+  const updated = await prisma.document.update({
+    where: { id: document.id },
+    data: {
+      status,
+      reviewNote: trimmed(req.body?.reviewNote, 500),
+      reviewedById: req.user.id,
+      reviewedAt: new Date(),
+    },
+    select: { id: true, status: true, reviewNote: true, reviewedAt: true },
+  });
+  res.json({ document: updated });
+});
+
+// ------------------------------------------------------------------ tasks
+
+// POST /api/admin/tasks  { studentId, title, detail?, dueDate? }
+router.post('/tasks', async (req, res) => {
+  const studentId = Number(req.body?.studentId);
+  const title = trimmed(req.body?.title, 200);
+  if (!Number.isInteger(studentId) || !title) {
+    return res.status(400).json({ error: 'Pick a student and give the task a title.' });
+  }
+
+  const student = await prisma.user.findFirst({ where: { id: studentId, role: 'STUDENT' } });
+  if (!student) return res.status(404).json({ error: 'Student not found.' });
+
+  const dueDate = req.body?.dueDate ? new Date(req.body.dueDate) : null;
+  if (dueDate && Number.isNaN(dueDate.getTime())) return res.status(400).json({ error: 'That due date is not valid.' });
+
+  const task = await prisma.task.create({
+    data: { studentId, createdById: req.user.id, title, detail: trimmed(req.body?.detail, 1000), dueDate },
+    select: { id: true, title: true, detail: true, dueDate: true, done: true, createdAt: true },
+  });
+  res.status(201).json({ task });
+});
+
+// DELETE /api/admin/tasks/:id
+router.delete('/tasks/:id', async (req, res) => {
+  const id = Number(req.params.id) || 0;
+  const { count } = await prisma.task.deleteMany({ where: { id } });
+  if (!count) return res.status(404).json({ error: 'Task not found.' });
+  res.json({ ok: true });
+});
+
+// -------------------------------------------------------- service requests
+
+// GET /api/admin/services?status=
+router.get('/services', async (req, res) => {
+  const { page, perPage, skip, take } = pageArgs(req.query);
+  const status = oneOf(req.query.status, SERVICE_STATUSES);
+  const where = status ? { status } : {};
+
+  const [total, items] = await Promise.all([
+    prisma.serviceRequest.count({ where }),
+    prisma.serviceRequest.findMany({
+      where,
+      orderBy: { createdAt: 'desc' },
+      skip,
+      take,
+      select: {
+        id: true, kind: true, details: true, status: true, response: true, createdAt: true, updatedAt: true,
+        student: { select: { id: true, fullName: true, email: true, phone: true } },
+        assignedTo: { select: { id: true, fullName: true } },
+      },
+    }),
+  ]);
+  res.json({ items, meta: { total, page, perPage } });
+});
+
+// PATCH /api/admin/services/:id  { status?, response?, assignedToId? }
+router.patch('/services/:id', async (req, res) => {
+  const request = await prisma.serviceRequest.findUnique({ where: { id: Number(req.params.id) || 0 } });
+  if (!request) return res.status(404).json({ error: 'Request not found.' });
+
+  const data = {};
+  if (req.body?.status !== undefined) {
+    const status = oneOf(req.body.status, SERVICE_STATUSES);
+    if (!status) return res.status(400).json({ error: 'That is not a valid status.' });
+    data.status = status;
+  }
+  if (req.body?.response !== undefined) data.response = trimmed(req.body.response, 4000);
+  if (req.body?.assignedToId !== undefined) {
+    data.assignedToId = req.body.assignedToId === null ? null : Number(req.body.assignedToId) || null;
+  }
+  if (Object.keys(data).length === 0) return res.status(400).json({ error: 'Nothing to change.' });
+
+  const updated = await prisma.serviceRequest.update({
+    where: { id: request.id },
+    data,
+    select: { id: true, status: true, response: true, assignedToId: true, updatedAt: true },
+  });
+  res.json({ request: updated });
+});
+
+// --------------------------------------------------------------- enquiries
+
+// GET /api/admin/enquiries?handled=0
+router.get('/enquiries', async (req, res) => {
+  const { page, perPage, skip, take } = pageArgs(req.query);
+  const where = req.query.handled === undefined ? {} : { handled: req.query.handled === '1' };
+  const [total, items] = await Promise.all([
+    prisma.enquiry.count({ where }),
+    prisma.enquiry.findMany({ where, orderBy: { createdAt: 'desc' }, skip, take }),
+  ]);
+  res.json({ items, meta: { total, page, perPage } });
+});
+
+// PATCH /api/admin/enquiries/:id  { handled }
+router.patch('/enquiries/:id', async (req, res) => {
+  const id = Number(req.params.id) || 0;
+  const { count } = await prisma.enquiry.updateMany({ where: { id }, data: { handled: req.body?.handled !== false } });
+  if (!count) return res.status(404).json({ error: 'Enquiry not found.' });
+  res.json({ ok: true });
+});
+
+// -------------------------------------------------------------- catalogue
+
+// POST /api/admin/universities
+router.post('/universities', adminOnly, async (req, res) => {
+  const name = trimmed(req.body?.name, 180);
+  if (!name) return res.status(400).json({ error: 'Give the university a name.' });
+  if (await prisma.university.findUnique({ where: { name } })) {
+    return res.status(409).json({ error: 'A university with that name already exists.' });
+  }
+
+  const university = await prisma.university.create({
+    data: {
+      name,
+      slug: slugify(name),
+      city: trimmed(req.body?.city, 80),
+      canton: trimmed(req.body?.canton, 80),
+      kind: trimmed(req.body?.kind, 80),
+      website: trimmed(req.body?.website, 255),
+      imageUrl: trimmed(req.body?.imageUrl, 500),
+      description: trimmed(req.body?.description, 20000),
+    },
+  });
+  res.status(201).json({ university });
+});
+
+// PATCH /api/admin/universities/:id
+router.patch('/universities/:id', adminOnly, async (req, res) => {
+  const university = await prisma.university.findUnique({ where: { id: Number(req.params.id) || 0 } });
+  if (!university) return res.status(404).json({ error: 'University not found.' });
+
+  const data = {};
+  for (const [key, max] of [['city', 80], ['canton', 80], ['kind', 80], ['website', 255], ['imageUrl', 500], ['description', 20000]]) {
+    if (req.body?.[key] !== undefined) data[key] = trimmed(req.body[key], max);
+  }
+  if (req.body?.name !== undefined) {
+    const name = trimmed(req.body.name, 180);
+    if (!name) return res.status(400).json({ error: 'Give the university a name.' });
+    data.name = name;
+    data.slug = slugify(name);
+  }
+  if (req.body?.active !== undefined) data.active = req.body.active !== false;
+  if (Object.keys(data).length === 0) return res.status(400).json({ error: 'Nothing to change.' });
+
+  const updated = await prisma.university.update({ where: { id: university.id }, data });
+  res.json({ university: updated });
+});
+
+// POST /api/admin/programmes
+router.post('/programmes', adminOnly, async (req, res) => {
+  const universityId = Number(req.body?.universityId);
+  const name = trimmed(req.body?.name, 250);
+  const level = trimmed(req.body?.level, 40);
+  if (!Number.isInteger(universityId) || !name || !level) {
+    return res.status(400).json({ error: 'A programme needs a university, a name and a level.' });
+  }
+
+  const university = await prisma.university.findUnique({ where: { id: universityId } });
+  if (!university) return res.status(404).json({ error: 'University not found.' });
+
+  const base = slugify(`${university.name}-${name}`);
+  let slug = base;
+  for (let n = 2; await prisma.programme.findUnique({ where: { slug } }); n += 1) slug = `${base}-${n}`;
+
+  const programme = await prisma.programme.create({
+    data: {
+      universityId,
+      name,
+      slug,
+      level,
+      fieldOfStudy: trimmed(req.body?.fieldOfStudy, 120),
+      duration: trimmed(req.body?.duration, 60),
+      studyMode: trimmed(req.body?.studyMode, 60),
+      language: trimmed(req.body?.language, 80),
+      location: trimmed(req.body?.location, 120),
+      intakes: trimmed(req.body?.intakes, 200),
+      tuitionAmount: req.body?.tuitionAmount == null ? null : String(req.body.tuitionAmount),
+      tuitionCurrency: trimmed(req.body?.tuitionCurrency, 8),
+      tuitionPeriod: trimmed(req.body?.tuitionPeriod, 40),
+      ects: Number.isInteger(Number(req.body?.ects)) ? Number(req.body.ects) : null,
+      about: trimmed(req.body?.about, 20000),
+    },
+  });
+  res.status(201).json({ programme });
+});
+
+// PATCH /api/admin/programmes/:id
+router.patch('/programmes/:id', adminOnly, async (req, res) => {
+  const programme = await prisma.programme.findUnique({ where: { id: Number(req.params.id) || 0 } });
+  if (!programme) return res.status(404).json({ error: 'Programme not found.' });
+
+  const data = {};
+  const fields = [
+    ['name', 250], ['level', 40], ['fieldOfStudy', 120], ['duration', 60], ['studyMode', 60],
+    ['language', 80], ['location', 120], ['intakes', 200], ['tuitionCurrency', 8],
+    ['tuitionPeriod', 40], ['about', 20000],
+  ];
+  for (const [key, max] of fields) {
+    if (req.body?.[key] !== undefined) data[key] = trimmed(req.body[key], max);
+  }
+  if (req.body?.tuitionAmount !== undefined) {
+    data.tuitionAmount = req.body.tuitionAmount == null ? null : String(req.body.tuitionAmount);
+  }
+  if (req.body?.ects !== undefined) data.ects = Number.isInteger(Number(req.body.ects)) ? Number(req.body.ects) : null;
+  if (req.body?.active !== undefined) data.active = req.body.active !== false;
+  if (Object.keys(data).length === 0) return res.status(400).json({ error: 'Nothing to change.' });
+
+  const updated = await prisma.programme.update({ where: { id: programme.id }, data });
+  res.json({ programme: updated });
+});
+
+// ------------------------------------------------------------------ staff
+
+// GET /api/admin/staff
+router.get('/staff', adminOnly, async (req, res) => {
+  const staff = await prisma.user.findMany({
+    where: { role: { in: ['COUNSELLOR', 'ADMIN'] } },
+    orderBy: { fullName: 'asc' },
+    select: { id: true, fullName: true, email: true, role: true, active: true, createdAt: true },
+  });
+  res.json({ staff });
+});
+
+// POST /api/admin/staff  { email, fullName, password, role }
+router.post('/staff', adminOnly, async (req, res) => {
+  const email = String(req.body?.email || '').trim().toLowerCase();
+  const fullName = trimmed(req.body?.fullName, 120);
+  const role = oneOf(req.body?.role, ['COUNSELLOR', 'ADMIN']);
+  const password = String(req.body?.password || '');
+
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return res.status(400).json({ error: 'Enter a valid email address.' });
+  if (!fullName) return res.status(400).json({ error: 'Enter their full name.' });
+  if (!role) return res.status(400).json({ error: 'Choose counsellor or admin.' });
+  const problem = passwordProblem(password);
+  if (problem) return res.status(400).json({ error: problem });
+  if (await prisma.user.findUnique({ where: { email } })) {
+    return res.status(409).json({ error: 'An account with this email already exists.' });
+  }
+
+  const user = await prisma.user.create({
+    data: { email, fullName, role, passwordHash: await bcrypt.hash(password, 12), emailVerified: true },
+  });
+  res.status(201).json({ user: publicUser(user) });
+});
+
+// PATCH /api/admin/users/:id  { role?, active? }
+router.patch('/users/:id', adminOnly, async (req, res) => {
+  const id = Number(req.params.id) || 0;
+  if (id === req.user.id) return res.status(400).json({ error: 'You cannot change your own role or access.' });
+
+  const user = await prisma.user.findUnique({ where: { id } });
+  if (!user) return res.status(404).json({ error: 'Account not found.' });
+
+  const data = {};
+  if (req.body?.role !== undefined) {
+    const role = oneOf(req.body.role, ROLES);
+    if (!role) return res.status(400).json({ error: 'That is not a valid role.' });
+    data.role = role;
+  }
+  if (req.body?.active !== undefined) data.active = req.body.active !== false;
+  if (Object.keys(data).length === 0) return res.status(400).json({ error: 'Nothing to change.' });
+
+  const updated = await prisma.user.update({ where: { id }, data });
+  res.json({ user: publicUser(updated) });
+});
+
+export default router;

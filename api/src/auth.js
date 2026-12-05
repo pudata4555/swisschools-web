@@ -1,10 +1,10 @@
 import { Router } from 'express';
 import bcrypt from 'bcryptjs';
-import jwt from 'jsonwebtoken';
 import crypto from 'node:crypto';
 import { prisma } from './prisma.js';
 import { sendMail } from './mailer.js';
 import { passwordProblem } from './password.js';
+import { requireAuth, publicUser, signToken } from './middleware.js';
 
 const router = Router();
 
@@ -19,14 +19,6 @@ const clean = (v) => {
   const s = String(v ?? '').trim();
   return s ? s.slice(0, 80) : null;
 };
-const publicUser = (u) => ({
-  id: u.id,
-  email: u.email,
-  fullName: u.fullName,
-  phone: u.phone,
-  country: u.country,
-  emailVerified: u.emailVerified,
-});
 
 // One-time token: the raw value goes in the email link, only its hash is stored.
 async function issueToken(userId, purpose, minutes) {
@@ -54,20 +46,6 @@ async function sendVerification(user) {
       `Welcome to SwisSchools.\n\nConfirm your email within 24 hours by opening this link:\n` +
       `${appUrl()}/verify?token=${raw}\n\nIf you did not sign up, you can ignore this email.`,
   });
-}
-
-// Middleware: checks the Bearer token and sets req.userId.
-export function requireAuth(req, res, next) {
-  const h = req.headers.authorization || '';
-  const token = h.startsWith('Bearer ') ? h.slice(7) : null;
-  if (!token) return res.status(401).json({ error: 'Please log in.' });
-  try {
-    const payload = jwt.verify(token, process.env.JWT_SECRET);
-    req.userId = Number(payload.sub);
-    next();
-  } catch {
-    return res.status(401).json({ error: 'Your session has ended. Please log in again.' });
-  }
 }
 
 // POST /api/auth/register  { email, password, fullName, phone?, country? }
@@ -160,8 +138,7 @@ router.post('/login', async (req, res) => {
   }
 
   await prisma.user.update({ where: { id: user.id }, data: { failedLogins: 0, lockedUntil: null } });
-  const token = jwt.sign({ sub: String(user.id) }, process.env.JWT_SECRET, { expiresIn: '7d' });
-  res.json({ token, user: publicUser(user) });
+  res.json({ token: signToken(user), user: publicUser(user) });
 });
 
 // POST /api/auth/forgot  { email }   (always answers the same way, so it cannot be used to find accounts)
@@ -202,9 +179,7 @@ router.post('/reset', async (req, res) => {
 
 // GET /api/auth/me
 router.get('/me', requireAuth, async (req, res) => {
-  const user = await prisma.user.findUnique({ where: { id: req.userId } });
-  if (!user) return res.status(401).json({ error: 'Please log in.' });
-  res.json({ user: publicUser(user) });
+  res.json({ user: publicUser(req.user) });
 });
 
 // PATCH /api/auth/me  { fullName?, phone?, country? }

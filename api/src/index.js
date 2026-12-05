@@ -1,6 +1,10 @@
 import 'dotenv/config';
 import express from 'express';
 import authRouter from './auth.js';
+import meRouter from './routes/me.js';
+import adminRouter from './routes/admin.js';
+import documentsRouter from './routes/documents.js';
+import catalogRouter from './routes/catalog.js';
 
 if (!process.env.JWT_SECRET || !process.env.DATABASE_URL) {
   console.error('Set JWT_SECRET and DATABASE_URL in api/.env before starting the API.');
@@ -9,7 +13,8 @@ if (!process.env.JWT_SECRET || !process.env.DATABASE_URL) {
 
 const app = express();
 app.disable('x-powered-by');
-app.use(express.json({ limit: '100kb' }));
+app.set('trust proxy', 1);
+app.use(express.json({ limit: '200kb' }));
 
 // Only the SwisSchools site may call this API from a browser.
 const allowed = (process.env.CORS_ORIGINS || 'https://swisschools.com,https://staging.swisschools.com')
@@ -21,14 +26,19 @@ app.use((req, res, next) => {
     res.setHeader('Access-Control-Allow-Origin', origin);
     res.setHeader('Vary', 'Origin');
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
-    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PATCH, OPTIONS');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PATCH, DELETE, OPTIONS');
   }
   if (req.method === 'OPTIONS') return res.sendStatus(204);
   next();
 });
 
 app.get('/api/health', (req, res) => res.json({ ok: true }));
-app.use('/api/auth', authRouter);
+
+app.use('/api/auth', authRouter);   // sign up, log in, passwords
+app.use('/api/me', meRouter);       // the logged-in student's own data
+app.use('/api/admin', adminRouter); // staff: students, applications, catalogue
+app.use('/api/documents', documentsRouter);
+app.use('/api', catalogRouter);     // public universities, programmes, enquiries
 
 app.use((req, res) => res.status(404).json({ error: 'Not found.' }));
 
@@ -36,13 +46,14 @@ app.use((req, res) => res.status(404).json({ error: 'Not found.' }));
 app.use((err, req, res, next) => {
   console.error(err);
   if (res.headersSent) return next(err);
-  res.status(err.type === 'entity.parse.failed' ? 400 : 500).json({
-    error: err.type === 'entity.parse.failed' ? 'The request could not be read.' : 'Something went wrong. Please try again.',
+  const badJson = err.type === 'entity.parse.failed';
+  res.status(badJson ? 400 : 500).json({
+    error: badJson ? 'The request could not be read.' : 'Something went wrong. Please try again.',
   });
 });
 
 const port = Number(process.env.PORT || 4300);
-// Listens on localhost only. The website proxies /api/auth/* to it.
+// Listens on localhost only. The website proxies /api/* to it.
 const server = app.listen(port, '127.0.0.1', () => {
   console.log(`SwisSchools API listening on 127.0.0.1:${port}`);
 });

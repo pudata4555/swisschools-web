@@ -11,8 +11,8 @@ const nextConfig = {
   async rewrites() {
     return [
       {
-        source: "/api/auth/:path*",
-        destination: `${process.env.AUTH_API_ORIGIN || "http://127.0.0.1:4300"}/api/auth/:path*`,
+        source: "/api/:path*",
+        destination: `${process.env.AUTH_API_ORIGIN || "http://127.0.0.1:4300"}/api/:path*`,
       },
     ];
   },
