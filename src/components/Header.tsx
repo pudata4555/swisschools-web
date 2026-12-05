@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { useAuth } from "@/components/AuthProvider";
 
 const NAV = [
   { href: "/", label: "Home" },
@@ -18,6 +19,7 @@ const NAV = [
 export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const { student } = useAuth();
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur">
@@ -55,7 +57,11 @@ export default function Header() {
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
-          <Link href="/login" className="btn-ghost text-sm">Log in</Link>
+          {student ? (
+            <Link href="/dashboard" className="btn-ghost text-sm">My dashboard</Link>
+          ) : (
+            <Link href="/login" className="btn-ghost text-sm">Log in</Link>
+          )}
           <Link href="/contact" className="btn-primary text-sm">Free counselling</Link>
         </div>
 
@@ -82,7 +88,13 @@ export default function Header() {
               </Link>
             ))}
             <div className="mt-2 flex gap-2 px-1">
-              <Link href="/login" onClick={() => setOpen(false)} className="btn-outline flex-1 text-sm">Log in</Link>
+              <Link
+                href={student ? "/dashboard" : "/login"}
+                onClick={() => setOpen(false)}
+                className="btn-outline flex-1 text-sm"
+              >
+                {student ? "Dashboard" : "Log in"}
+              </Link>
               <Link href="/contact" onClick={() => setOpen(false)} className="btn-primary flex-1 text-sm">Counselling</Link>
             </div>
           </div>
