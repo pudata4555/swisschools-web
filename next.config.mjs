@@ -12,7 +12,7 @@ const nextConfig = {
     return [
       {
         source: "/api/auth/:path*",
-        destination: `${process.env.AUTH_API_ORIGIN || "http://127.0.0.1:4000"}/api/auth/:path*`,
+        destination: `${process.env.AUTH_API_ORIGIN || "http://127.0.0.1:4300"}/api/auth/:path*`,
       },
     ];
   },

@@ -19,7 +19,7 @@ Student accounts for swisschools.com: sign up, email confirmation, login, forgot
    ```
    pm2 start ecosystem.config.cjs && pm2 save
    ```
-5. **Check it runs:** `curl -s http://127.0.0.1:4000/api/health` should print `{"ok":true}`.
+5. **Check it runs:** `curl -s http://127.0.0.1:4300/api/health` should print `{"ok":true}`.
 
 ## Endpoints
 

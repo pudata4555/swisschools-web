@@ -41,8 +41,19 @@ app.use((err, req, res, next) => {
   });
 });
 
-const port = Number(process.env.PORT || 4000);
-// Listens on localhost only. Apache forwards the public domain to it.
-app.listen(port, '127.0.0.1', () => {
+const port = Number(process.env.PORT || 4300);
+// Listens on localhost only. The website proxies /api/auth/* to it.
+const server = app.listen(port, '127.0.0.1', () => {
   console.log(`SwisSchools API listening on 127.0.0.1:${port}`);
+});
+
+// Another app on this server may already hold the port. Say so plainly and stop,
+// rather than letting the process manager restart us in a loop.
+server.on('error', (err) => {
+  if (err.code === 'EADDRINUSE') {
+    console.error(`Port ${port} is already in use by another application. Set a free PORT in api/.env.`);
+  } else {
+    console.error(err);
+  }
+  process.exit(1);
 });
