@@ -21,7 +21,7 @@ export default function LoginForm() {
 
   const justVerified = params.get("verified") === "1";
   const justReset = params.get("reset") === "1";
-  const next = params.get("next") || "/dashboard";
+  const next = params.get("next");
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -30,8 +30,9 @@ export default function LoginForm() {
     setShowResend(false);
     setBusy(true);
     try {
-      await login(email, password);
-      router.push(next);
+      const account = await login(email, password);
+      const isStaff = account.role === "ADMIN" || account.role === "COUNSELLOR";
+      router.push(next || (isStaff ? "/admin" : "/dashboard"));
     } catch (err) {
       const e2 = err as ApiError;
       setError(e2.message);

@@ -6,7 +6,7 @@ import { api, getToken, setToken, type Student } from "@/lib/auth-client";
 type AuthValue = {
   student: Student | null;
   loading: boolean;
-  login: (email: string, password: string) => Promise<void>;
+  login: (email: string, password: string) => Promise<Student>;
   logout: () => void;
   refresh: () => Promise<void>;
 };
@@ -45,6 +45,7 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
     });
     setToken(d.token);
     setStudent(d.user);
+    return d.user;
   }, []);
 
   const logout = useCallback(() => {

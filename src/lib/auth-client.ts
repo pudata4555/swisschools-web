@@ -1,11 +1,14 @@
 "use client";
 
+export type Role = "STUDENT" | "COUNSELLOR" | "ADMIN";
+
 export type Student = {
   id: number;
   email: string;
   fullName: string;
   phone: string | null;
   country: string | null;
+  role: Role;
   emailVerified: boolean;
 };
 
@@ -40,8 +43,8 @@ export class ApiError extends Error {
   }
 }
 
-/** Calls the student API, which is served under this site's own origin. */
-export async function api<T = unknown>(
+/** Calls the API, which is served under this site's own origin. Pass a full path. */
+export async function apiFetch<T = unknown>(
   path: string,
   options: { method?: string; body?: unknown; auth?: boolean } = {},
 ): Promise<T> {
@@ -55,7 +58,7 @@ export async function api<T = unknown>(
 
   let res: Response;
   try {
-    res = await fetch(`/api/auth${path}`, {
+    res = await fetch(path, {
       method,
       headers,
       body: body === undefined ? undefined : JSON.stringify(body),
@@ -80,3 +83,9 @@ export async function api<T = unknown>(
   }
   return data as T;
 }
+
+/** Shorthand for the /api/auth routes. */
+export const api = <T = unknown>(
+  path: string,
+  options: { method?: string; body?: unknown; auth?: boolean } = {},
+) => apiFetch<T>(`/api/auth${path}`, options);

@@ -57,7 +57,9 @@ export default function Header() {
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
-          {student ? (
+          {student && (student.role === "ADMIN" || student.role === "COUNSELLOR") ? (
+            <Link href="/admin" className="btn-ghost text-sm">Admin</Link>
+          ) : student ? (
             <Link href="/dashboard" className="btn-ghost text-sm">My dashboard</Link>
           ) : (
             <Link href="/login" className="btn-ghost text-sm">Log in</Link>
