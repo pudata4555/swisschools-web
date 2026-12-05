@@ -1,48 +1,87 @@
 "use client";
 
 import { useState } from "react";
+import { apiFetch, ApiError } from "@/lib/auth-client";
+import { Alert, Field, inputClass } from "@/components/form";
 
-export default function ContactForm() {
-  const [sent, setSent] = useState(false);
-  const [form, setForm] = useState({ name: "", email: "", phone: "", subject: "", message: "" });
+const COUNTRIES = ["India", "Nepal", "Sri Lanka", "Bangladesh", "Pakistan", "Bhutan", "Other"];
 
-  const set = (k: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-    setForm((f) => ({ ...f, [k]: e.target.value }));
+export default function ContactForm({ source = "contact" }: { source?: "contact" | "callback" | "counselling" }) {
+  const [form, setForm] = useState({ name: "", email: "", phone: "", country: "India", message: "" });
+  const [sent, setSent] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
 
-  const onSubmit = (e: React.FormEvent) => {
+  const set = (key: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
+    setForm((f) => ({ ...f, [key]: e.target.value }));
+
+  async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    // TODO: wire to backend contact/applications endpoint during integration phase.
-    setSent(true);
-  };
+    setError(null);
+    setBusy(true);
+    try {
+      const d = await apiFetch<{ message: string }>("/api/enquiries", {
+        method: "POST",
+        body: { ...form, source },
+      });
+      setSent(d.message);
+    } catch (err) {
+      setError((err as ApiError).message);
+    } finally {
+      setBusy(false);
+    }
+  }
 
   if (sent) {
     return (
-      <div className="panel p-8 text-center">
-        <div className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-brand-50 text-xl text-brand">✓</div>
-        <h3 className="mt-4 text-lg font-semibold">Thanks, {form.name || "there"}!</h3>
-        <p className="mt-2 text-sm text-ink-muted">
-          We&apos;ve received your request. Our team will get back to you shortly.
-        </p>
+      <div className="border-l-4 border-brand bg-white py-6 pl-6">
+        <h3 className="font-display text-lg font-bold text-navy">Thank you, {form.name.split(" ")[0] || "there"}.</h3>
+        <p className="mt-2 max-w-md text-[15px] leading-relaxed text-ink-muted">{sent}</p>
       </div>
     );
   }
 
-  const input = "w-full rounded-lg border border-line px-3 py-2.5 text-sm outline-none focus:border-brand";
-
   return (
-    <form onSubmit={onSubmit} className="panel space-y-4 p-6">
+    <form onSubmit={onSubmit} className="panel space-y-4 p-6" noValidate>
+      {error && <Alert kind="error">{error}</Alert>}
+
       <div className="grid gap-4 sm:grid-cols-2">
-        <input required value={form.name} onChange={set("name")} placeholder="Full name" className={input} />
-        <input required type="email" value={form.email} onChange={set("email")} placeholder="Email address" className={input} />
+        <Field label="Full name">
+          <input type="text" required autoComplete="name" value={form.name} onChange={set("name")} className={inputClass} />
+        </Field>
+        <Field label="Email">
+          <input type="email" required autoComplete="email" value={form.email} onChange={set("email")} className={inputClass} />
+        </Field>
       </div>
+
       <div className="grid gap-4 sm:grid-cols-2">
-        <input value={form.phone} onChange={set("phone")} placeholder="Phone / WhatsApp" className={input} />
-        <input value={form.subject} onChange={set("subject")} placeholder="Subject" className={input} />
+        <Field label="Phone or WhatsApp" hint="With country code.">
+          <input type="tel" autoComplete="tel" value={form.phone} onChange={set("phone")} placeholder="+91 ..." className={inputClass} />
+        </Field>
+        <Field label="Country">
+          <select value={form.country} onChange={set("country")} className={inputClass}>
+            {COUNTRIES.map((c) => (
+              <option key={c} value={c}>{c}</option>
+            ))}
+          </select>
+        </Field>
       </div>
-      <textarea required value={form.message} onChange={set("message")} placeholder="How can we help?" rows={5} className={input} />
-      <button type="submit" className="btn-primary w-full">Send request</button>
-      <p className="text-center text-xs text-ink-soft">
-        By submitting you agree to be contacted about your enquiry.
+
+      <Field label="How can we help?">
+        <textarea
+          value={form.message}
+          onChange={set("message")}
+          rows={5}
+          placeholder="What you want to study, your marks, and when you plan to start."
+          className={inputClass}
+        />
+      </Field>
+
+      <button type="submit" disabled={busy} className="btn-primary w-full disabled:opacity-60">
+        {busy ? "Sending…" : "Request free counselling"}
+      </button>
+      <p className="text-center text-[12px] text-ink-soft">
+        By sending this you agree to be contacted about your enquiry.
       </p>
     </form>
   );
