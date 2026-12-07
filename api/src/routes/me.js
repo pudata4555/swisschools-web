@@ -46,7 +46,7 @@ router.get('/summary', async (req, res) => {
       where: { studentId },
       orderBy: { updatedAt: 'desc' },
       take: 5,
-      select: { id: true, reference: true, status: true, intake: true, updatedAt: true, programme: programmeCard.select },
+      select: { id: true, reference: true, status: true, intake: true, updatedAt: true, programme: programmeCard },
     }),
   ]);
   res.json({ counts: { shortlist, applications, documents, openTasks, openServices }, recentApplications: recent });
