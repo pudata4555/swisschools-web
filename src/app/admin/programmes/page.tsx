@@ -18,7 +18,7 @@ type Programme = {
 
 type University = { id: number; name: string };
 
-const LEVELS = ["Bachelor", "Master", "MBA", "Doctorate", "Diploma", "Certificate", "Foundation"];
+const LEVELS = ["Bachelor", "Masters", "MBA", "Doctorate", "Diploma", "Certificate", "Foundation"];
 
 const EMPTY = {
   universityId: "",

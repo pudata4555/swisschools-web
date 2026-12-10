@@ -7,7 +7,7 @@ import type { Course } from "@/lib/types";
 
 export const revalidate = 300;
 
-const LEVEL_ORDER = ["Foundation", "Diploma", "Certificate", "Bachelor", "Master", "MBA", "Doctorate", "Minor", "Programme"];
+const LEVEL_ORDER = ["Foundation", "Diploma", "Certificate", "Bachelor", "Masters", "MBA", "Doctorate", "Minor", "Programme"];
 
 export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
   const u = await getUniversity(params.id);

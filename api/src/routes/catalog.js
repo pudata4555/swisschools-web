@@ -7,6 +7,19 @@ const router = Router();
 
 const SOURCES = ['contact', 'callback', 'counselling'];
 
+// Free-text legacy levels ("Master", "Masters", "Master's", "Master's Degree") share one bucket.
+// Mirrors normalizeLevel() in src/lib/format.ts: keep the two in step.
+const LEVEL_RULES = [
+  ['phd', 'Doctorate'], ['doctor', 'Doctorate'], ['mba', 'MBA'], ['master', 'Masters'],
+  ['bachelor', 'Bachelor'], ['diploma', 'Diploma'], ['certificate', 'Certificate'],
+  ['foundation', 'Foundation'], ['minor', 'Minor'],
+];
+const levelBucket = (raw) => {
+  const l = (raw || '').toLowerCase();
+  const hit = LEVEL_RULES.find(([key]) => l.includes(key));
+  return hit ? hit[1] : (raw ? raw.trim() : 'Programme');
+};
+
 // GET /api/universities
 router.get('/universities', async (req, res) => {
   const universities = await prisma.university.findMany({
@@ -44,15 +57,20 @@ router.get('/universities/:slug', async (req, res) => {
 router.get('/programmes', async (req, res) => {
   const { page, perPage, skip, take } = pageArgs(req.query, 24);
   const q = trimmed(req.query.q, 100);
-  const level = trimmed(req.query.level, 40);
+  const levelWanted = trimmed(req.query.level, 40);
+  const level = levelWanted === 'Master' ? 'Masters' : levelWanted; // old links
   const language = trimmed(req.query.language, 80);
   const universityId = Number(req.query.universityId) || null;
   const maxTuition = Number(req.query.maxTuition) || null;
 
+  // Every raw level value that falls in the requested bucket, so "Masters" finds "Master's Degree" rows too.
+  const levelRows = await prisma.programme.groupBy({ by: ['level'], where: { active: true }, _count: { _all: true } });
+  const rawInBucket = (bucket) => levelRows.filter((r) => r.level != null && levelBucket(r.level) === bucket).map((r) => r.level);
+
   const where = {
     active: true,
     university: { active: true },
-    ...(level ? { level } : {}),
+    ...(level ? { level: { in: rawInBucket(level) } } : {}),
     ...(language ? { language: { contains: language } } : {}),
     ...(universityId ? { universityId } : {}),
     ...(maxTuition ? { tuitionAmount: { lte: maxTuition } } : {}),
@@ -67,7 +85,7 @@ router.get('/programmes', async (req, res) => {
       : {}),
   };
 
-  const [total, items, levels] = await Promise.all([
+  const [total, items] = await Promise.all([
     prisma.programme.count({ where }),
     prisma.programme.findMany({
       where,
@@ -80,13 +98,21 @@ router.get('/programmes', async (req, res) => {
         university: { select: { id: true, name: true, slug: true, city: true, imageUrl: true } },
       },
     }),
-    prisma.programme.groupBy({ by: ['level'], where: { active: true }, _count: { _all: true } }),
   ]);
+
+  // Counts per bucket, so the level list shows "Masters" once, with every variant included.
+  const buckets = new Map();
+  for (const r of levelRows) {
+    if (r.level == null) continue;
+    const b = levelBucket(r.level);
+    buckets.set(b, (buckets.get(b) || 0) + r._count._all);
+  }
+  const levels = [...buckets.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([bucket, count]) => ({ level: bucket, count }));
 
   res.json({
     items,
     meta: { total, page, perPage },
-    filters: { levels: levels.map((l) => ({ level: l.level, count: l._count._all })) },
+    filters: { levels },
   });
 });
 
