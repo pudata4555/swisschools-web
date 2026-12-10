@@ -26,7 +26,10 @@ export default function CostStack({ items }: { items: CostCard[] }) {
           style={{ top: `${120 + i * 16}px` }}
         >
           <div className={`h-1.5 w-full ${it.accent}`} />
-          <div className="grid gap-6 p-7 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end sm:p-9">
+          {/* Top-aligned on purpose: when a card is partly covered by the next
+              one in the stack, the strip left showing carries the label and the
+              figure together rather than a half-cut number. */}
+          <div className="grid gap-6 p-7 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start sm:p-9">
             <div>
               <h3 className="font-display text-xl font-bold text-navy sm:text-2xl">{it.label}</h3>
               <p className="mt-2 max-w-md text-[15px] leading-relaxed text-ink-muted">{it.note}</p>
