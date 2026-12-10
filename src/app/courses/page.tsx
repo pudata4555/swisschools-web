@@ -15,17 +15,20 @@ export default async function CoursesPage({ searchParams }: { searchParams: { q?
 
   return (
     <>
-      <section className="border-b border-line bg-paper">
-        <div className="container-x py-14">
-          <h1 className="mt-3 text-4xl font-bold">Find your programme</h1>
-          <p className="mt-3 max-w-2xl text-ink-muted">
-            Search {courses.length > 0 ? courses.length : "hundreds of"} Swiss
-            programmes. Filter by level and search by subject, university or city.
+      <section className="bg-white">
+        <div className="container-x py-12 lg:py-14">
+          <span className="rule" />
+          <h1 className="mt-6 font-display text-4xl font-bold leading-[1.05] text-navy sm:text-5xl">
+            Find your programme
+          </h1>
+          <p className="measure mt-5 text-[17px] leading-relaxed text-ink-muted">
+            {courses.length > 0 ? `${courses.length.toLocaleString()} Swiss programmes` : "Swiss programmes"},
+            filtered by level and language, with the tuition each one lists.
           </p>
         </div>
       </section>
 
-      <section className="container-x py-12">
+      <section className="container-x pb-16">
         <CourseFinder courses={courses} initialQuery={searchParams.q ?? ""} />
       </section>
     </>
