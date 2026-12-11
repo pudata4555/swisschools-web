@@ -49,7 +49,7 @@ const STEPS = [
   },
 ];
 
-export default function JourneyStepper() {
+export default function JourneyStepper({ photos = [] }: { photos?: string[] }) {
   const secRef = useRef<HTMLElement>(null);
   const [at, setAt] = useState(0);
   const [drawn, setDrawn] = useState(0);
@@ -109,7 +109,7 @@ export default function JourneyStepper() {
           </p>
           <div className="jgrid">
             <div className="jleft">
-              <h2 className="serif">Your personalised path forward</h2>
+              <h2>Your personalised path forward</h2>
               <p>Five stages of guided support, shaped by what Swiss universities actually ask for.</p>
               <Link className="pill pill-dark" href="/contact">
                 Begin Your Journey <i>↗</i>
@@ -118,16 +118,26 @@ export default function JourneyStepper() {
 
             <div className="jmid">
               <p className="jcount">{at + 1} / {STEPS.length} steps</p>
-              <ul className="jsteps">
+              {/* A compact rail to jump between stages; only the stage you are
+                  on is spelled out, as on the reference. */}
+              <ul className="jrail">
                 {STEPS.map((s, i) => (
                   <li key={s.n} className={i === at ? "on" : undefined}>
-                    <button type="button" onClick={() => setAt(i)} aria-current={i === at ? "step" : undefined}>
-                      <small>({s.n})</small>
-                      <b>{s.t}</b>
+                    <button
+                      type="button"
+                      onClick={() => setAt(i)}
+                      aria-current={i === at ? "step" : undefined}
+                      aria-label={`Step ${s.n}: ${s.t}`}
+                    >
+                      ({s.n})
                     </button>
                   </li>
                 ))}
               </ul>
+              <p className="jactive">
+                <small>({STEPS[at].n})</small>
+                <b>{STEPS[at].t}</b>
+              </p>
               <p className="jdesc">{STEPS[at].d}</p>
             </div>
 
@@ -143,13 +153,21 @@ export default function JourneyStepper() {
                   } as CSSProperties
                 }
               >
-                <div className="ph swap" aria-hidden="true" />
+                {photos.length > 0 ? (
+                  <div className="swap" aria-hidden="true">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img className="cover" src={photos[drawn % photos.length]} alt="" />
+                    <div className="wash" />
+                  </div>
+                ) : (
+                  <div className="ph swap" aria-hidden="true" />
+                )}
                 <div className="frame" aria-hidden="true" />
                 <div className="no serif swap">
                   <span>{step.n}</span> <sup>step</sup>
                 </div>
                 <div className="ttl serif swap">{step.t}</div>
-                <div className="jtag">Image</div>
+                {photos.length === 0 && <div className="jtag">Image</div>}
               </div>
             </div>
           </div>

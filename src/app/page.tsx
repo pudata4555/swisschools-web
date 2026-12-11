@@ -72,11 +72,14 @@ export default async function HomePage() {
   // A real campus photograph for the statement band. Prefer the institutions
   // with the largest catalogues — their photographs are the strongest — and
   // fall back to any university that has one.
-  const statementPhoto =
-    [...perUniversity.entries()]
-      .sort((a, b) => b[1] - a[1])
-      .map(([name]) => findUni(name)?.universityImage)
-      .find(Boolean) ?? universities.find((u) => u.universityImage)?.universityImage;
+  const rankedPhotos = [...perUniversity.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .map(([name]) => findUni(name)?.universityImage)
+    .filter((x): x is string => Boolean(x));
+  const anyPhotos = universities.map((u) => u.universityImage).filter((x): x is string => Boolean(x));
+  const photos = rankedPhotos.length > 0 ? rankedPhotos : anyPhotos;
+  const statementPhoto = photos[0];
+  const journeyPhotos = photos.slice(0, 5);
 
   const rail: RailItem[] = blogs.map((b) => ({
     slug: b.slug,
@@ -204,7 +207,7 @@ export default async function HomePage() {
       </section>
 
       {/* APPLICATION JOURNEY */}
-      <JourneyStepper />
+      <JourneyStepper photos={journeyPhotos} />
 
       {/* THE ESSENTIALS */}
       <section className="glass-wrap" id="essentials">
