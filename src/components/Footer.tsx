@@ -24,8 +24,9 @@ const COLS = [
     links: [
       { href: "/about", label: "About us" },
       { href: "/contact", label: "Contact" },
+      { href: "/partners", label: "Partners" },
+      { href: "/institutions", label: "Institutions" },
       { href: "/login", label: "Student login" },
-      { href: "/register", label: "Create account" },
     ],
   },
 ];

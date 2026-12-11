@@ -2,29 +2,30 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 
-const NAV = [
-  { href: "/", label: "Home" },
-  { href: "/universities", label: "Universities" },
-  { href: "/courses", label: "Courses" },
-  { href: "/scholarships", label: "Scholarships" },
-  { href: "/tools", label: "Tools" },
-  { href: "/guides", label: "Guides" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-];
+type Child = { href: string; label: string };
+type NavItem = { label: string; href?: string; children?: Child[] };
 
-/** Nav shown inside the floating home-page bar — shorter than the full list,
- *  as in the design demo. */
-const HOME_NAV = [
-  { href: "/#why", label: "Why Switzerland" },
-  { href: "/universities", label: "Universities" },
-  { href: "/#journey", label: "How It Works" },
-  { href: "/#essentials", label: "Essentials" },
-  { href: "/guides", label: "Guides" },
-  { href: "/contact", label: "Contact" },
+/** Three top-level menus, as on applyboard.com. */
+const NAV: NavItem[] = [
+  { label: "Universities", href: "/universities" },
+  {
+    label: "Students",
+    children: [
+      { href: "/scholarships", label: "Scholarships" },
+      { href: "/tools", label: "Tools" },
+      { href: "/guides", label: "Guides" },
+    ],
+  },
+  {
+    label: "Partners",
+    children: [
+      { href: "/partners", label: "Partners" },
+      { href: "/institutions", label: "Institutions" },
+    ],
+  },
 ];
 
 function Mark({ dark = false }: { dark?: boolean }) {
@@ -38,12 +39,133 @@ function Mark({ dark = false }: { dark?: boolean }) {
   );
 }
 
+/** Desktop nav. `dark` renders it for the glass bar over the hero. */
+function DesktopNav({ dark }: { dark: boolean }) {
+  const pathname = usePathname();
+  const [open, setOpen] = useState<string | null>(null);
+  const closeTimer = useRef<number | undefined>(undefined);
+
+  useEffect(() => setOpen(null), [pathname]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const enter = (label: string) => {
+    window.clearTimeout(closeTimer.current);
+    setOpen(label);
+  };
+  const leave = () => {
+    closeTimer.current = window.setTimeout(() => setOpen(null), 120);
+  };
+
+  const topClass = dark
+    ? "text-white/85 hover:text-white"
+    : "text-ink-muted hover:text-navy";
+  const activeClass = dark ? "text-white" : "text-navy";
+
+  const isActive = (item: NavItem) =>
+    item.href
+      ? pathname.startsWith(item.href)
+      : (item.children || []).some((c) => pathname.startsWith(c.href.split("#")[0]));
+
+  return (
+    <ul className={dark ? "flex items-center gap-2 text-[11.5px]" : "flex items-center gap-1 text-sm font-medium"}>
+      {NAV.map((item, i) => {
+        const active = isActive(item);
+        const shown = open === item.label;
+        return (
+          <li
+            key={item.label}
+            className="relative"
+            onMouseEnter={() => item.children && enter(item.label)}
+            onMouseLeave={() => item.children && leave()}
+          >
+            {dark && i > 0 && <em className="not-italic pr-2 text-[9px] text-white/40">•</em>}
+
+            {item.href ? (
+              <Link href={item.href} className={`${dark ? "px-0" : "px-3.5 py-2"} ${active ? activeClass : topClass} transition-colors`}>
+                {item.label}
+              </Link>
+            ) : (
+              <button
+                type="button"
+                aria-expanded={shown}
+                onClick={() => setOpen(shown ? null : item.label)}
+                className={`inline-flex items-center gap-1.5 ${dark ? "px-0" : "px-3.5 py-2"} ${active ? activeClass : topClass} transition-colors`}
+              >
+                {item.label}
+                <span aria-hidden="true" className={`text-[9px] transition-transform ${shown ? "rotate-180" : ""}`}>▾</span>
+              </button>
+            )}
+
+            {item.children && shown && (
+              <div
+                className={`absolute left-0 top-full z-50 mt-3 min-w-[13rem] overflow-hidden rounded-xl border p-1.5 shadow-hover ${
+                  dark ? "border-white/15 bg-[#061A3D]/95 backdrop-blur" : "border-line bg-white"
+                }`}
+              >
+                {item.children.map((c) => (
+                  <Link
+                    key={c.href}
+                    href={c.href}
+                    onClick={() => setOpen(null)}
+                    className={`block rounded-lg px-3 py-2 text-[13px] transition-colors ${
+                      dark ? "text-white/85 hover:bg-white/10 hover:text-white" : "text-ink-muted hover:bg-paper hover:text-navy"
+                    }`}
+                  >
+                    {c.label}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function MobileNav({ dark, onNavigate }: { dark: boolean; onNavigate: () => void }) {
+  const link = dark
+    ? "block rounded-lg px-3 py-2.5 text-sm text-white/85 hover:bg-white/10"
+    : "block rounded-lg px-3 py-2.5 text-sm font-medium text-ink-muted hover:bg-paper";
+  const group = dark ? "px-3 pt-3 text-[11px] uppercase tracking-wide text-white/45" : "px-3 pt-3 text-[11px] uppercase tracking-wide text-ink-soft";
+
+  return (
+    <>
+      {NAV.map((item) =>
+        item.href ? (
+          <Link key={item.label} href={item.href} onClick={onNavigate} className={link}>
+            {item.label}
+          </Link>
+        ) : (
+          <div key={item.label}>
+            <p className={group}>{item.label}</p>
+            {item.children!.map((c) => (
+              <Link key={c.href} href={c.href} onClick={onNavigate} className={link}>
+                {c.label}
+              </Link>
+            ))}
+          </div>
+        )
+      )}
+    </>
+  );
+}
+
 export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { student } = useAuth();
   const home = pathname === "/";
+
+  useEffect(() => setOpen(false), [pathname]);
 
   // On the home page the bar floats over the hero, then turns solid once the
   // hero has passed — white-on-white would be unreadable otherwise.
@@ -55,7 +177,7 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [home]);
 
-  const accountLink = student
+  const account = student
     ? student.role === "ADMIN" || student.role === "COUNSELLOR"
       ? { href: "/admin", label: "Admin" }
       : { href: "/dashboard", label: "My dashboard" }
@@ -70,15 +192,13 @@ export default function Header() {
             <span>SwisSchools</span>
           </Link>
 
-          <nav className="ml-auto hidden items-center gap-2 rounded-full border border-white/15 bg-white/10 px-[1.1rem] py-2 text-[11.5px] backdrop-blur lg:flex">
-            {HOME_NAV.map((n, i) => (
-              <span key={n.href} className="flex items-center gap-2">
-                {i > 0 && <em className="not-italic text-[9px] text-white/40">•</em>}
-                <Link href={n.href} className="text-white/85 hover:text-white">{n.label}</Link>
-              </span>
-            ))}
+          <nav aria-label="Main" className="ml-auto hidden rounded-full border border-white/15 bg-white/10 px-[1.1rem] py-2 backdrop-blur lg:block">
+            <DesktopNav dark />
           </nav>
 
+          <Link href={account.href} className="ml-auto hidden text-[11.5px] text-white/85 hover:text-white lg:ml-0 lg:block">
+            {account.label}
+          </Link>
           <Link href="/contact" className="pill pill-glass ml-auto lg:ml-0">
             Book Consultation <i>↗</i>
           </Link>
@@ -94,23 +214,14 @@ export default function Header() {
         </div>
 
         {open && (
-          <div className="wrap mt-3 rounded-xl border border-white/15 bg-[#061A3D]/95 p-3 backdrop-blur lg:hidden">
-            {NAV.map((n) => (
-              <Link
-                key={n.href}
-                href={n.href}
-                onClick={() => setOpen(false)}
-                className="block rounded-lg px-3 py-2.5 text-sm text-white/85 hover:bg-white/10"
-              >
-                {n.label}
-              </Link>
-            ))}
-            <div className="mt-2 flex gap-2 px-1">
-              <Link href={accountLink.href} onClick={() => setOpen(false)} className="pill pill-glass flex-1 justify-center">
-                {accountLink.label}
+          <nav aria-label="Main" className="wrap mt-3 rounded-xl border border-white/15 bg-[#061A3D]/95 p-3 backdrop-blur lg:hidden">
+            <MobileNav dark onNavigate={() => setOpen(false)} />
+            <div className="mt-3 px-1">
+              <Link href={account.href} onClick={() => setOpen(false)} className="pill pill-glass w-full justify-center">
+                {account.label}
               </Link>
             </div>
-          </div>
+          </nav>
         )}
       </header>
     );
@@ -136,27 +247,12 @@ export default function Header() {
           <img src="/logo.png" alt="SwisSchools — Study in Switzerland" className="h-9 w-auto sm:h-10" />
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex">
-          {NAV.map((n) => {
-            const active = n.href === "/" ? pathname === "/" : pathname.startsWith(n.href);
-            return (
-              <Link
-                key={n.href}
-                href={n.href}
-                className={`relative px-3.5 py-2 text-sm font-medium transition-colors ${
-                  active
-                    ? "text-navy after:absolute after:bottom-0 after:left-3.5 after:right-3.5 after:h-[2px] after:bg-brand"
-                    : "text-ink-muted hover:text-navy"
-                }`}
-              >
-                {n.label}
-              </Link>
-            );
-          })}
+        <nav aria-label="Main" className="hidden lg:block">
+          <DesktopNav dark={false} />
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
-          <Link href={accountLink.href} className="btn-ghost">{accountLink.label}</Link>
+          <Link href={account.href} className="btn-ghost">{account.label}</Link>
           <Link href="/contact" className="btn-primary">Free counselling</Link>
         </div>
 
@@ -171,26 +267,17 @@ export default function Header() {
       </div>
 
       {open && (
-        <div className="border-t border-line bg-white lg:hidden">
+        <nav aria-label="Main" className="border-t border-line bg-white lg:hidden">
           <div className="container-x flex flex-col py-3">
-            {NAV.map((n) => (
-              <Link
-                key={n.href}
-                href={n.href}
-                onClick={() => setOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-sm font-medium text-ink-muted hover:bg-paper"
-              >
-                {n.label}
-              </Link>
-            ))}
-            <div className="mt-2 flex gap-2 px-1">
-              <Link href={accountLink.href} onClick={() => setOpen(false)} className="btn-outline flex-1">
+            <MobileNav dark={false} onNavigate={() => setOpen(false)} />
+            <div className="mt-3 flex gap-2 px-1">
+              <Link href={account.href} onClick={() => setOpen(false)} className="btn-outline flex-1">
                 {student ? "Dashboard" : "Log in"}
               </Link>
               <Link href="/contact" onClick={() => setOpen(false)} className="btn-primary flex-1">Counselling</Link>
             </div>
           </div>
-        </div>
+        </nav>
       )}
     </header>
   );
