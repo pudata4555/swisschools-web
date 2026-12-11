@@ -29,7 +29,7 @@ export default async function GuideDetail({ params }: { params: { slug: string }
             <span className="mx-2 text-ink-soft">/</span>
             <span className="text-navy">{b.title}</span>
           </nav>
-          <h1 className="mt-6 font-display text-4xl font-bold leading-[1.02] tracking-tightest text-navy sm:text-5xl lg:text-6xl">
+          <h1 className="mt-6 font-display text-4xl font-light italic leading-[1.02] tracking-tightest text-navy sm:text-5xl lg:text-6xl">
             {b.title}
           </h1>
           {b.excerpt && (
@@ -62,7 +62,7 @@ export default async function GuideDetail({ params }: { params: { slug: string }
         </div>
 
         <aside className="mt-14 border-t-2 border-navy pt-8">
-          <h2 className="font-display text-2xl font-bold text-navy">
+          <h2 className="font-display text-2xl font-light italic text-navy">
             Thinking about studying in Switzerland?
           </h2>
           <p className="mt-3 max-w-xl text-[16px] leading-relaxed text-ink-muted">

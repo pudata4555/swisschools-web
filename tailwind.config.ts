@@ -21,16 +21,17 @@ const config: Config = {
           50: "#FEECEC",
         },
         ink: {
-          DEFAULT: "#15233F", // body text (navy-grey)
-          muted: "#51607C",
+          DEFAULT: "#34435F", // body text (navy-grey)
+          muted: "#4A5A78",
           soft: "#8793A8",
         },
-        line: "#E4E8F0",
-        paper: "#F5F7FA",
+        line: "rgba(9,39,89,.18)",
+        paper: "#E8EEF6",
+        stone: "#F4F7FB", // page ground, from the design demo
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        display: ["var(--font-archivo)", "system-ui", "sans-serif"],
+        sans: ["var(--font-jakarta)", "system-ui", "sans-serif"],
+        display: ["var(--font-fraunces)", "Georgia", "serif"],
       },
       maxWidth: {
         container: "1220px",

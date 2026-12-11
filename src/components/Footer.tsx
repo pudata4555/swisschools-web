@@ -49,7 +49,7 @@ export default function Footer() {
 
         {COLS.map((col) => (
           <div key={col.title}>
-            <h4 className="font-display text-sm font-semibold text-white">{col.title}</h4>
+            <h4 className="font-display text-sm font-medium text-white">{col.title}</h4>
             <ul className="mt-4 space-y-2.5">
               {col.links.map((l) => (
                 <li key={l.href}>

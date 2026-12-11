@@ -22,7 +22,7 @@ export default function UniversityCard({ u, count }: { u: University; count?: nu
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
         ) : (
-          <div className="grid h-full place-items-center font-display text-4xl font-bold text-navy/30">
+          <div className="grid h-full place-items-center font-display text-4xl font-light italic text-navy/30">
             {name.charAt(0)}
           </div>
         )}
@@ -32,7 +32,7 @@ export default function UniversityCard({ u, count }: { u: University; count?: nu
           </span>
         )}
       </div>
-      <h3 className="mt-4 font-display text-[17px] font-bold leading-snug text-navy">
+      <h3 className="mt-4 font-display text-[17px] font-light italic leading-snug text-navy">
         <span className="bg-gradient-to-r from-brand to-brand bg-[length:0%_2px] bg-left-bottom bg-no-repeat transition-[background-size] duration-300 group-hover:bg-[length:100%_2px]">
           {name}
         </span>

@@ -1,0 +1,160 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+
+/** Ported from the approved design demo, behaviour included: the step advances
+ *  with scroll while the panel is pinned, the titles stay clickable at any
+ *  width, and the card cross-fades rather than snapping. */
+const STEPS = [
+  {
+    n: "01",
+    t: "Profile Assessment",
+    d: "We review your marks, test scores and budget against what Swiss universities ask for, so you know where you stand before you apply.",
+    c: ["#3E5D8F", "#07173A"],
+    a: "135deg",
+    s: "13px",
+  },
+  {
+    n: "02",
+    t: "Building Your Shortlist",
+    d: "A handful of programmes worth applying to, with intakes, deadlines and the total cost set out side by side.",
+    c: ["#7B8CA8", "#13233F"],
+    a: "45deg",
+    s: "22px",
+  },
+  {
+    n: "03",
+    t: "Application & Documents",
+    d: "Transcripts, statements and recommendations prepared, submitted and tracked until each decision lands.",
+    c: ["#B03A3E", "#3A0A0E"],
+    a: "90deg",
+    s: "9px",
+  },
+  {
+    n: "04",
+    t: "Funding & Student Visa",
+    d: "Scholarships, education loans and the Type D student visa, including the proof of funds the consulate expects.",
+    c: ["#5C7BA6", "#0B1E42"],
+    a: "160deg",
+    s: "30px",
+  },
+  {
+    n: "05",
+    t: "Arrival in Switzerland",
+    d: "Accommodation, health insurance and the residence permit you register for in your first two weeks.",
+    c: ["#AEC0D8", "#2A3C5C"],
+    a: "0deg",
+    s: "16px",
+  },
+];
+
+export default function JourneyStepper() {
+  const secRef = useRef<HTMLElement>(null);
+  const [at, setAt] = useState(0);
+  const [drawn, setDrawn] = useState(0);
+  const [swapping, setSwapping] = useState(false);
+
+  // Cross-fade the card: fade out, repaint, fade back in.
+  useEffect(() => {
+    if (at === drawn) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setDrawn(at);
+      return;
+    }
+    setSwapping(true);
+    const id = window.setTimeout(() => {
+      setDrawn(at);
+      setSwapping(false);
+    }, 170);
+    return () => window.clearTimeout(id);
+  }, [at, drawn]);
+
+  useEffect(() => {
+    const sec = secRef.current;
+    if (!sec) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const span = sec.offsetHeight - window.innerHeight;
+      if (span <= 0) return; // short section: tap the titles instead
+      const p = Math.min(Math.max(-sec.getBoundingClientRect().top / span, 0), 1);
+      setAt(Math.min(STEPS.length - 1, Math.floor(p * STEPS.length * 0.999)));
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  const step = STEPS[drawn];
+
+  return (
+    <section className="journey" id="journey" ref={secRef}>
+      <div className="jstage">
+        <div className="wrap">
+          <p className="eyebrow">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 19c0-7 5-12 14-13-1 9-6 13-14 13z" />
+              <path d="M5 19c3-4 6-6 10-8" />
+            </svg>{" "}
+            Your Application Journey
+          </p>
+          <div className="jgrid">
+            <div className="jleft">
+              <h2 className="serif">Your personalised path forward</h2>
+              <p>Five stages of guided support, shaped by what Swiss universities actually ask for.</p>
+              <Link className="pill pill-dark" href="/contact">
+                Begin Your Journey <i>↗</i>
+              </Link>
+            </div>
+
+            <div className="jmid">
+              <p className="jcount">{at + 1} / {STEPS.length} steps</p>
+              <ul className="jsteps">
+                {STEPS.map((s, i) => (
+                  <li key={s.n} className={i === at ? "on" : undefined}>
+                    <button type="button" onClick={() => setAt(i)} aria-current={i === at ? "step" : undefined}>
+                      <small>({s.n})</small>
+                      <b>{s.t}</b>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <p className="jdesc">{STEPS[at].d}</p>
+            </div>
+
+            <div>
+              <div
+                className={`jcard${swapping ? " is-swapping" : ""}`}
+                style={
+                  {
+                    "--c1": step.c[0],
+                    "--c2": step.c[1],
+                    "--a": step.a,
+                    "--s": step.s,
+                  } as CSSProperties
+                }
+              >
+                <div className="ph swap" aria-hidden="true" />
+                <div className="frame" aria-hidden="true" />
+                <div className="no serif swap">
+                  <span>{step.n}</span> <sup>step</sup>
+                </div>
+                <div className="ttl serif swap">{step.t}</div>
+                <div className="jtag">Image</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

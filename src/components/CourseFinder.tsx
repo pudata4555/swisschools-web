@@ -102,7 +102,7 @@ export default function CourseFinder({ courses, initialQuery = "" }: { courses: 
       </div>
 
       <p className="mt-6 text-sm text-ink-muted" role="status">
-        <span className="font-display text-lg font-bold text-navy">{filtered.length.toLocaleString()}</span>{" "}
+        <span className="font-display text-lg font-light italic text-navy">{filtered.length.toLocaleString()}</span>{" "}
         programme{filtered.length === 1 ? "" : "s"}
         {level !== "All" ? ` at ${level} level` : ""}
         {language !== "All" ? `, taught in ${language}` : ""}
@@ -132,7 +132,7 @@ export default function CourseFinder({ courses, initialQuery = "" }: { courses: 
                 {shown.map((c) => (
                   <tr key={c._id} className="group border-b border-line last:border-0 hover:bg-paper">
                     <td className="px-5 py-4">
-                      <Link href={`/courses/${c._id}`} className="font-display text-[15px] font-semibold text-navy group-hover:text-brand">
+                      <Link href={`/courses/${c._id}`} className="font-display text-[15px] font-medium text-navy group-hover:text-brand">
                         {clean(c.programName)}
                       </Link>
                       {c.duration && <div className="mt-0.5 text-[13px] text-ink-soft">{clean(c.duration)}</div>}

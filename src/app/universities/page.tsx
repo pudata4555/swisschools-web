@@ -25,7 +25,7 @@ export default async function UniversitiesPage() {
       <section className="border-b border-line">
         <div className="container-x py-14 lg:py-20">
           <span className="rule" />
-          <h1 className="mt-5 max-w-3xl font-display text-4xl font-bold leading-[1.05] text-navy sm:text-5xl">
+          <h1 className="mt-5 max-w-3xl font-display text-4xl font-light italic leading-[1.05] text-navy sm:text-5xl">
             Swiss universities, in one place.
           </h1>
           <p className="measure mt-5 text-lg text-ink-muted">

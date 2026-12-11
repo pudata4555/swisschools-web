@@ -36,7 +36,7 @@ export default function UniversityGrid({
 
       {list.length === 0 ? (
         <div className="py-16 text-center">
-          <p className="font-display text-lg font-semibold text-navy">No universities match “{q}”.</p>
+          <p className="font-display text-lg font-medium text-navy">No universities match “{q}”.</p>
           <p className="mt-1 text-sm text-ink-muted">Try a shorter name or a city.</p>
         </div>
       ) : (

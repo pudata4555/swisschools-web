@@ -84,7 +84,7 @@ export default async function UniversityDetail({ params }: { params: { id: strin
             <span className="mx-2 text-ink-soft">/</span>
             <span className="text-navy">{name}</span>
           </nav>
-          <h1 className="mt-6 max-w-5xl font-display text-4xl font-bold leading-[0.98] tracking-tightest text-navy sm:text-6xl lg:text-7xl">
+          <h1 className="mt-6 max-w-5xl font-display text-4xl font-light italic leading-[0.98] tracking-tightest text-navy sm:text-6xl lg:text-7xl">
             {name}
           </h1>
           {lead && (
@@ -106,7 +106,7 @@ export default async function UniversityDetail({ params }: { params: { id: strin
             // eslint-disable-next-line @next/next/no-img-element
             <img src={u.universityImage} alt={`${name} campus`} className="h-full w-full object-cover" />
           ) : (
-            <div className="grid h-full place-items-center font-display text-7xl font-bold text-navy/15">
+            <div className="grid h-full place-items-center font-display text-7xl font-light italic text-navy/15">
               {name.charAt(0)}
             </div>
           )}
@@ -117,7 +117,7 @@ export default async function UniversityDetail({ params }: { params: { id: strin
       <section className="container-x grid gap-12 py-16 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-20 lg:py-20">
         <div>
           <span className="rule" />
-          <h2 className="mt-4 font-display text-3xl font-bold text-navy">About {name}</h2>
+          <h2 className="mt-4 font-display text-3xl font-light italic text-navy">About {name}</h2>
           {u.description ? (
             <div
               className="prose-rich measure mt-6 text-[17px] leading-[1.75] text-ink"
@@ -131,7 +131,7 @@ export default async function UniversityDetail({ params }: { params: { id: strin
         </div>
 
         <aside className="h-fit lg:sticky lg:top-32">
-          <h2 className="font-display text-sm font-bold uppercase tracking-wide text-navy">At a glance</h2>
+          <h2 className="font-display text-sm font-light italic uppercase tracking-wide text-navy">At a glance</h2>
           <dl className="mt-4">
             {facts.map(([k, v]) => (
               <div key={k} className="border-t border-line py-4">
@@ -142,7 +142,7 @@ export default async function UniversityDetail({ params }: { params: { id: strin
           </dl>
 
           <div className="mt-8 border-t-2 border-navy pt-6">
-            <h3 className="font-display text-lg font-bold text-navy">Thinking about {name}?</h3>
+            <h3 className="font-display text-lg font-light italic text-navy">Thinking about {name}?</h3>
             <p className="mt-2 text-sm leading-relaxed text-ink-muted">
               A counsellor can check your eligibility, explain the fees and intakes, and walk you through
               the application.
@@ -157,13 +157,13 @@ export default async function UniversityDetail({ params }: { params: { id: strin
       <section className="border-y border-line bg-paper">
         <div className="container-x py-16 lg:py-20">
           <span className="rule" />
-          <h2 className="mt-4 max-w-3xl font-display text-3xl font-bold leading-tight text-navy sm:text-4xl">
+          <h2 className="mt-4 max-w-3xl font-display text-3xl font-light italic leading-tight text-navy sm:text-4xl">
             How to apply, in plain words.
           </h2>
           <div className="mt-12 grid gap-10 md:grid-cols-3 lg:gap-14">
             {APPLY_STEPS.map((s) => (
               <div key={s.title}>
-                <h3 className="font-display text-xl font-bold text-navy">{s.title}</h3>
+                <h3 className="font-display text-xl font-light italic text-navy">{s.title}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">{s.body}</p>
               </div>
             ))}
@@ -175,7 +175,7 @@ export default async function UniversityDetail({ params }: { params: { id: strin
       <section id="programmes" className="bg-white">
         <div className="container-x py-16 lg:py-20">
           <span className="rule" />
-          <h2 className="mt-4 font-display text-3xl font-bold text-navy">Programmes at {name}</h2>
+          <h2 className="mt-4 font-display text-3xl font-light italic text-navy">Programmes at {name}</h2>
           {programmes.length === 0 ? (
             <p className="mt-6 text-ink-muted">Programme listings for this university are being updated.</p>
           ) : (
@@ -185,7 +185,7 @@ export default async function UniversityDetail({ params }: { params: { id: strin
                 return (
                   <div key={lvl} className="grid gap-6 lg:grid-cols-[200px_minmax(0,1fr)]">
                     <div>
-                      <h3 className="font-display text-xl font-bold text-navy">{lvl}</h3>
+                      <h3 className="font-display text-xl font-light italic text-navy">{lvl}</h3>
                       <p className="mt-1 text-sm text-ink-muted">{items.length} programme{items.length === 1 ? "" : "s"}</p>
                     </div>
                     <ul className="divide-y divide-line rounded-lg border border-line bg-white">
@@ -193,7 +193,7 @@ export default async function UniversityDetail({ params }: { params: { id: strin
                         <li key={c._id}>
                           <Link href={`/courses/${c._id}`} className="group grid gap-1 px-5 py-4 transition-colors hover:bg-paper sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-6">
                             <div>
-                              <div className="font-display text-[15px] font-semibold text-navy group-hover:text-brand">{clean(c.programName)}</div>
+                              <div className="font-display text-[15px] font-medium text-navy group-hover:text-brand">{clean(c.programName)}</div>
                               <div className="mt-0.5 flex flex-wrap gap-x-4 text-[13px] text-ink-muted">
                                 {c.duration && <span>{clean(c.duration)}</span>}
                                 {c.location && <span>{clean(c.location)}</span>}

@@ -24,7 +24,7 @@ export default function ToolsPage() {
       <section className="bg-white">
         <div className="container-x py-12 lg:py-16">
           <span className="rule" />
-          <h1 className="mt-6 max-w-3xl font-display text-4xl font-bold leading-[1.05] text-navy sm:text-5xl">
+          <h1 className="mt-6 max-w-3xl font-display text-4xl font-light italic leading-[1.05] text-navy sm:text-5xl">
             Work out the numbers before you apply.
           </h1>
           <p className="measure mt-5 text-[17px] leading-relaxed text-ink-muted">
@@ -38,7 +38,7 @@ export default function ToolsPage() {
       <section className="border-y border-line bg-paper">
         <div className="container-x py-14 lg:py-16">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className="font-display text-2xl font-bold text-navy sm:text-3xl">Cost calculator</h2>
+            <h2 className="font-display text-2xl font-light italic text-navy sm:text-3xl">Cost calculator</h2>
             <Link href="/tools/cost-calculator" className="text-sm font-semibold text-navy underline decoration-brand decoration-2 underline-offset-8 hover:text-brand">
               Open on its own page
             </Link>
@@ -52,7 +52,7 @@ export default function ToolsPage() {
       {/* All tools, with honest status */}
       <section className="container-x py-14 lg:py-20">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 className="font-display text-2xl font-bold text-navy sm:text-3xl">All tools</h2>
+          <h2 className="font-display text-2xl font-light italic text-navy sm:text-3xl">All tools</h2>
           <p className="text-sm text-ink-muted">{ready} of {TOOLS.length} ready so far</p>
         </div>
 
@@ -63,7 +63,7 @@ export default function ToolsPage() {
                 href={t.href}
                 className="group grid gap-2 py-6 sm:grid-cols-[minmax(0,260px)_minmax(0,1fr)_auto] sm:items-baseline sm:gap-8"
               >
-                <span className="font-display text-lg font-bold text-navy group-hover:text-brand">{t.title}</span>
+                <span className="font-display text-lg font-light italic text-navy group-hover:text-brand">{t.title}</span>
                 <span className="text-[15px] leading-relaxed text-ink-muted">{t.body}</span>
                 <span className={`text-sm font-semibold ${t.ready ? "text-brand" : "text-ink-soft"}`}>
                   {t.ready ? "Open" : "In progress"}

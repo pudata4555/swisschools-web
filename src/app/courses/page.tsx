@@ -18,7 +18,7 @@ export default async function CoursesPage({ searchParams }: { searchParams: { q?
       <section className="bg-white">
         <div className="container-x py-12 lg:py-14">
           <span className="rule" />
-          <h1 className="mt-6 font-display text-4xl font-bold leading-[1.05] text-navy sm:text-5xl">
+          <h1 className="mt-6 font-display text-4xl font-light italic leading-[1.05] text-navy sm:text-5xl">
             Find your programme
           </h1>
           <p className="measure mt-5 text-[17px] leading-relaxed text-ink-muted">
