@@ -37,8 +37,11 @@ export default async function HomePage() {
     if (name) perUniversity.set(name, (perUniversity.get(name) || 0) + 1);
   }
 
+  // The institution list is the university records only. Course rows carry
+  // spelling variants of the same university, so unioning the two sources
+  // inflates the count (51 rather than 31).
   const uniByName = new Map(universities.map((u) => [clean(u.universityName), u]));
-  const names = Array.from(new Set([...uniByName.keys(), ...perUniversity.keys()]))
+  const names = Array.from(uniByName.keys())
     .filter(Boolean)
     .sort((a, b) => a.localeCompare(b));
 
