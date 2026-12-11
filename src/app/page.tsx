@@ -64,13 +64,19 @@ export default async function HomePage() {
   // so counting those would read 51 where the catalogue holds 31.
   const institutionCount = universities.length;
 
-  // A real campus photograph for the statement band, rather than a placeholder.
-  const statementPhoto = universities.find((u) => u.universityImage)?.universityImage;
-
   const featured = [...perUniversity.entries()]
     .sort((a, b) => b[1] - a[1])
     .slice(0, 3)
     .map(([name, count]) => ({ name, count, u: findUni(name) }));
+
+  // A real campus photograph for the statement band. Prefer the institutions
+  // with the largest catalogues — their photographs are the strongest — and
+  // fall back to any university that has one.
+  const statementPhoto =
+    [...perUniversity.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .map(([name]) => findUni(name)?.universityImage)
+      .find(Boolean) ?? universities.find((u) => u.universityImage)?.universityImage;
 
   const rail: RailItem[] = blogs.map((b) => ({
     slug: b.slug,
