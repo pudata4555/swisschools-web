@@ -22,6 +22,7 @@ const COLS = [
   {
     title: "SwisSchools",
     links: [
+      { href: "/students", label: "For students" },
       { href: "/about", label: "About us" },
       { href: "/contact", label: "Contact" },
       { href: "/partners", label: "Partners" },

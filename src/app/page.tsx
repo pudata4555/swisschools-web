@@ -78,11 +78,15 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* HERO */}
+      {/* HERO — the clip plays uncovered; the copy sits in the card below it */}
       <section className="hero">
         <div className="ph ph-bg" aria-hidden="true"><span>Banner video</span></div>
         <HeroVideo className="hero-video" />
+      </section>
+
+      <div className="hero-card-wrap">
         <div className="wrap">
+          <div className="hero-card">
           <h1 className="serif">Swiss education, planned with care.</h1>
           <div className="hero-row">
             <div className="creds">
@@ -123,15 +127,15 @@ export default async function HomePage() {
                 marks and budget — then guides them through the application, funding and visa, with a
                 counsellor they can reach.
               </p>
-              <Link className="pill pill-glass" href="/courses">Find Your Programme <i>↗</i></Link>
+              <Link className="pill pill-dark" href="/courses">Find Your Programme <i>↗</i></Link>
             </div>
           </div>
+          </div>
         </div>
-      </section>
+      </div>
 
       {/* WHY SWITZERLAND */}
       <section className="quote" id="why">
-        <div className="ph ph-dark ph-bg" aria-hidden="true"><span>Image — mountains or lecture hall</span></div>
         <div className="wrap">
           <div className="inner">
             <p className="eyebrow"><Leaf /> Why Switzerland</p>
