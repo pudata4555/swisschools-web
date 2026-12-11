@@ -64,6 +64,9 @@ export default async function HomePage() {
   // so counting those would read 51 where the catalogue holds 31.
   const institutionCount = universities.length;
 
+  // A real campus photograph for the statement band, rather than a placeholder.
+  const statementPhoto = universities.find((u) => u.universityImage)?.universityImage;
+
   const featured = [...perUniversity.entries()]
     .sort((a, b) => b[1] - a[1])
     .slice(0, 3)
@@ -144,6 +147,14 @@ export default async function HomePage() {
               where you want to end up.
             </p>
           </div>
+          <figure>
+            {statementPhoto ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={statementPhoto} alt="" />
+            ) : (
+              <div className="ph" aria-hidden="true"><span>Image</span></div>
+            )}
+          </figure>
         </div>
       </section>
 
