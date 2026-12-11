@@ -4,23 +4,58 @@ import { getUniversities, getCourses, getBlogs } from "@/lib/api";
 import UniversityCard from "@/components/UniversityCard";
 import CourseCard from "@/components/CourseCard";
 import FaqAccordion, { Faq } from "@/components/FaqAccordion";
+import PathwayStepper, { PathwayStep } from "@/components/PathwayStepper";
+import CostStack, { CostCard } from "@/components/CostStack";
 import { formatDate } from "@/lib/format";
 
 export const revalidate = 300;
 
 const FAQS: Faq[] = [
   { q: "Why should I choose Switzerland for higher education?", a: "Switzerland is known for its world-class education system, high academic standards, multicultural environment, and strong career opportunities in global industries like hospitality, business, engineering, finance and diplomacy." },
-  { q: "What languages are the programmes taught in?", a: "Most Bachelor and Master programmes at private universities and business schools are offered in English. Some public universities teach in German, French or Italian depending on the region." },
+  { q: "What languages are the programmes taught in?", a: "Most Bachelor and Masters programmes at private universities and business schools are offered in English. Some public universities teach in German, French or Italian depending on the region." },
   { q: "What is the cost of living for students?", a: "Roughly CHF 1,500–2,500 per month, covering accommodation, food, transport and insurance." },
   { q: "Are scholarships available for international students?", a: "Yes — many universities and the Swiss Government offer merit-based scholarships for international students." },
   { q: "What visa do I need to study in Switzerland?", a: "A Swiss Student Visa (Type D) is required for programmes longer than three months. You must show proof of roughly CHF 21,000–25,000 per year for living expenses and tuition." },
   { q: "Can I work while studying?", a: "Yes — international students can work up to 15 hours per week during term and full-time during holidays, with the required permission." },
 ];
 
-const PILLARS = [
-  { title: "Find the right programme", body: "Compare English-taught and local-language programmes across business, hospitality, engineering, finance and technology." },
-  { title: "Know the real cost", body: "Tuition and living costs in CHF, with an INR view for families planning from India and South Asia." },
-  { title: "Get the paperwork right", body: "Document checklists, application tracking, and help with scholarships and the Swiss student visa." },
+const STEPS: PathwayStep[] = [
+  { title: "Research", body: "Compare universities and programmes against your marks, your subject and what you can afford. Shortlist the ones worth applying to." },
+  { title: "Eligibility", body: "Check your CGPA, your English score and your entry route against each school before you spend anything on an application." },
+  { title: "Application", body: "Upload your documents once, then track every application and its deadline from a single dashboard." },
+  { title: "Visa", body: "Work through the Swiss student visa and residence permit in the right order, with the proof of funds each step expects." },
+  { title: "Arrival", body: "Accommodation, health insurance and the rules on working while you study — settled before you land, not after." },
+];
+
+const COSTS: CostCard[] = [
+  {
+    label: "Tuition",
+    figure: "From CHF 1,500 a year",
+    inr: "about ₹1.4 lakh a year",
+    note: "Public universities charge comparatively little. Private and hospitality schools charge a great deal more. Every programme page carries its own fee.",
+    accent: "bg-brand",
+  },
+  {
+    label: "Living costs",
+    figure: "CHF 1,500–2,500 a month",
+    inr: "about ₹1.4–2.4 lakh a month",
+    note: "Accommodation, food, transport and insurance. Zurich and Geneva sit at the top of that range; smaller cantons are cheaper.",
+    accent: "bg-navy",
+  },
+  {
+    label: "Proof of funds",
+    figure: "CHF 21,000–25,000 a year",
+    inr: "about ₹20–24 lakh a year",
+    note: "What the student visa expects you to show for living costs and tuition before it is granted.",
+    accent: "bg-navy-500",
+  },
+  {
+    label: "In rupees",
+    figure: "≈ ₹95 per franc",
+    inr: "rates move — set your own in the calculator",
+    note: "Every figure above is converted at roughly ninety-five rupees to the franc. Put your real numbers into the calculator for a total you can plan against.",
+    accent: "bg-ink-soft",
+  },
 ];
 
 const FACTS = [
@@ -40,121 +75,157 @@ const TOOLS = [
 ];
 
 export default async function HomePage() {
-  const [universities, { courses }, blogs] = await Promise.all([
-    getUniversities(8),
+  const [universities, { courses, total: courseTotal }, blogs] = await Promise.all([
+    getUniversities(60),
     getCourses(8),
     getBlogs(3),
   ]);
 
+  // Only show a figure we actually have. Nothing here is rounded up or invented.
+  const stats: [string, string][] = [];
+  if (universities.length > 0) stats.push([String(universities.length), "Universities and schools profiled"]);
+  if (courseTotal > 0) stats.push([courseTotal.toLocaleString(), "Programmes you can filter"]);
+  stats.push(["4", "Languages of instruction: English, German, French, Italian"]);
+  stats.push(["Free", "Counselling, with one advisor who stays with you"]);
+
   return (
     <>
-      {/* HERO: full-screen banner video, one headline, search bar */}
-      <section className="relative flex min-h-[88vh] items-end overflow-hidden bg-ink text-white">
-        <HeroVideo />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-ink/25" />
-        <div className="container-x relative pb-16 pt-40 sm:pb-20">
-          <span className="rule" />
-          <h1 className="mt-6 max-w-3xl font-display text-4xl font-bold leading-[1.04] text-white sm:text-5xl lg:text-[4.25rem]">
-            Study in Switzerland, planned properly from the start.
-          </h1>
-          <form action="/courses" method="get" role="search" className="mt-10 flex max-w-2xl flex-col gap-3 sm:flex-row">
-            <label htmlFor="hero-search" className="sr-only">Search programmes</label>
-            <input
-              id="hero-search"
-              name="q"
-              type="search"
-              placeholder="Subject, university or city"
-              className="h-14 flex-1 rounded-md border border-white/20 bg-white px-5 text-base text-ink placeholder:text-ink-soft focus:border-brand focus:outline-none"
-            />
-            <button type="submit" className="btn-primary h-14 px-8 text-base">Search programmes</button>
-          </form>
-          <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/80">
-            <Link href="/contact" className="font-semibold text-white underline decoration-brand decoration-2 underline-offset-8 hover:decoration-white">
-              Book free counselling
-            </Link>
-            <Link href="/tools/cost-calculator" className="font-semibold text-white underline decoration-white/30 underline-offset-8 hover:decoration-white">
-              Calculate costs in CHF and INR
-            </Link>
+      {/* HERO — white, copy on the left, banner video framed on the right */}
+      <section className="bg-white">
+        <div className="container-x grid items-center gap-10 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:py-20">
+          <div>
+            <span className="rule" />
+            <h1 className="mt-6 font-display text-4xl font-bold leading-[1.04] text-navy sm:text-5xl lg:text-[3.75rem]">
+              Study in Switzerland, shortlisted for you.
+            </h1>
+            <p className="measure mt-6 text-[17px] leading-relaxed text-ink-muted">
+              Swiss universities, universities of applied sciences and hospitality schools, with the
+              entry requirements, costs and deadlines set out plainly — and an advisor who knows the system.
+            </p>
+
+            <form action="/courses" method="get" role="search" className="mt-9 flex max-w-xl flex-col gap-3 sm:flex-row">
+              <label htmlFor="hero-search" className="sr-only">Search programmes</label>
+              <input
+                id="hero-search"
+                name="q"
+                type="search"
+                placeholder="Subject, university or city"
+                className="h-14 flex-1 rounded-md border border-line bg-white px-5 text-base text-ink placeholder:text-ink-soft focus:border-brand focus:outline-none"
+              />
+              <button type="submit" className="btn-primary h-14 px-8 text-base">Search programmes</button>
+            </form>
+
+            <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-sm">
+              <Link href="/contact" className="font-semibold text-navy underline decoration-brand decoration-2 underline-offset-8 hover:text-brand">
+                Book free counselling
+              </Link>
+              <Link href="/tools/cost-calculator" className="font-semibold text-navy underline decoration-line decoration-2 underline-offset-8 hover:decoration-navy">
+                Calculate costs in CHF and INR
+              </Link>
+            </div>
+          </div>
+
+          <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-line bg-paper lg:aspect-[4/5]">
+            <HeroVideo />
           </div>
         </div>
       </section>
 
-      {/* PILLARS */}
-      <section className="container-x grid gap-10 py-20 md:grid-cols-3 lg:py-24">
-        {PILLARS.map((p) => (
-          <div key={p.title} className="border-t-2 border-navy pt-6">
-            <h2 className="font-display text-xl font-bold text-navy">{p.title}</h2>
-            <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-ink-muted">{p.body}</p>
+      {/* VERIFIED FIGURES */}
+      <section className="border-y border-line bg-white">
+        <div className="container-x grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
+          {stats.map(([figure, label]) => (
+            <div key={label}>
+              <div className="font-display text-4xl font-bold leading-none text-navy">{figure}</div>
+              <div className="mt-3 text-[14px] leading-relaxed text-ink-muted">{label}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* THE SWISS PATHWAY — pinned, scroll-driven */}
+      <PathwayStepper steps={STEPS} />
+
+      {/* WHAT IT REALLY COSTS — sticky card stack */}
+      <section className="border-y border-line bg-paper">
+        <div className="container-x py-20 lg:py-24">
+          <span className="rule" />
+          <h2 className="mt-4 font-display text-3xl font-bold text-navy sm:text-4xl">What it really costs</h2>
+          <p className="measure mt-5 text-[16px] leading-relaxed text-ink-muted">
+            Typical figures for one year, in francs and rupees. Tuition varies a great deal between a
+            public university and a hospitality school, so treat these as a starting point and check the
+            programme page for an exact fee.
+          </p>
+          <div className="mt-12">
+            <CostStack items={COSTS} />
           </div>
-        ))}
+        </div>
       </section>
 
       {/* WHY SWITZERLAND */}
-      <section className="border-y border-line bg-paper">
-        <div className="container-x grid gap-14 py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:py-24">
-          <div>
-            <span className="rule" />
-            <h2 className="mt-4 font-display text-3xl font-bold text-navy sm:text-4xl">
-              Higher education in Switzerland, explained step by step.
-            </h2>
-            <p className="measure mt-5 text-[16px] leading-relaxed text-ink-muted">
-              We help you find programmes that fit your marks, interests and career plans. From shortlisting
-              universities to preparing applications and visa paperwork, each step is laid out clearly.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/about" className="btn-outline">About us</Link>
-              <Link href="/guides" className="btn-ghost">Read the guides</Link>
-            </div>
+      <section className="container-x grid gap-14 py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:py-24">
+        <div>
+          <span className="rule" />
+          <h2 className="mt-4 font-display text-3xl font-bold text-navy sm:text-4xl">
+            Higher education in Switzerland, explained step by step.
+          </h2>
+          <p className="measure mt-5 text-[16px] leading-relaxed text-ink-muted">
+            We help you find programmes that fit your marks, interests and career plans. From shortlisting
+            universities to preparing applications and visa paperwork, each step is laid out clearly.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/about" className="btn-outline">About us</Link>
+            <Link href="/guides" className="btn-ghost">Read the guides</Link>
           </div>
-          <dl className="facts self-start">
-            {FACTS.map(([t, b]) => (
-              <div key={t} className="block">
-                <dt className="text-[15px] font-semibold text-navy">{t}</dt>
-                <dd className="mt-1 text-left text-[15px] font-normal leading-relaxed text-ink-muted">{b}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
+        <dl className="facts self-start">
+          {FACTS.map(([t, b]) => (
+            <div key={t} className="block">
+              <dt className="text-[15px] font-semibold text-navy">{t}</dt>
+              <dd className="mt-1 text-left text-[15px] font-normal leading-relaxed text-ink-muted">{b}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       {/* FEATURED UNIVERSITIES */}
       {universities.length > 0 && (
-        <section className="container-x py-20 lg:py-24">
-          <div className="flex items-end justify-between gap-6">
-            <div>
-              <span className="rule" />
-              <h2 className="mt-4 font-display text-3xl font-bold text-navy sm:text-4xl">Swiss universities</h2>
+        <section className="border-t border-line bg-paper py-20 lg:py-24">
+          <div className="container-x">
+            <div className="flex items-end justify-between gap-6">
+              <div>
+                <span className="rule" />
+                <h2 className="mt-4 font-display text-3xl font-bold text-navy sm:text-4xl">Swiss universities</h2>
+              </div>
+              <Link href="/universities" className="hidden text-sm font-semibold text-navy underline decoration-brand decoration-2 underline-offset-8 hover:text-brand sm:inline">
+                All {universities.length} universities
+              </Link>
             </div>
-            <Link href="/universities" className="hidden text-sm font-semibold text-navy underline decoration-brand decoration-2 underline-offset-8 hover:text-brand sm:inline">
-              All universities
-            </Link>
-          </div>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {universities.slice(0, 8).map((u) => (
-              <UniversityCard key={u._id} u={u} />
-            ))}
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {universities.slice(0, 8).map((u) => (
+                <UniversityCard key={u._id} u={u} />
+              ))}
+            </div>
           </div>
         </section>
       )}
 
       {/* POPULAR COURSES */}
       {courses.length > 0 && (
-        <section className="bg-paper py-20 lg:py-24">
-          <div className="container-x">
-            <div className="flex items-end justify-between gap-6">
-              <div>
-                <span className="rule" />
-                <h2 className="mt-4 font-display text-3xl font-bold text-navy sm:text-4xl">Programmes to look at</h2>
-              </div>
-              <Link href="/courses" className="hidden text-sm font-semibold text-navy underline decoration-brand decoration-2 underline-offset-8 hover:text-brand sm:inline">
-                Browse all programmes
-              </Link>
+        <section className="container-x py-20 lg:py-24">
+          <div className="flex items-end justify-between gap-6">
+            <div>
+              <span className="rule" />
+              <h2 className="mt-4 font-display text-3xl font-bold text-navy sm:text-4xl">Programmes to look at</h2>
             </div>
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {courses.slice(0, 8).map((c) => (
-                <CourseCard key={c._id} c={c} />
-              ))}
-            </div>
+            <Link href="/courses" className="hidden text-sm font-semibold text-navy underline decoration-brand decoration-2 underline-offset-8 hover:text-brand sm:inline">
+              Browse all programmes
+            </Link>
+          </div>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {courses.slice(0, 8).map((c) => (
+              <CourseCard key={c._id} c={c} />
+            ))}
           </div>
         </section>
       )}
