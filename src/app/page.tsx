@@ -37,18 +37,37 @@ export default async function HomePage() {
     if (name) perUniversity.set(name, (perUniversity.get(name) || 0) + 1);
   }
 
-  // The institution list is the university records only. Course rows carry
-  // spelling variants of the same university, so unioning the two sources
-  // inflates the count (51 rather than 31).
-  const uniByName = new Map(universities.map((u) => [clean(u.universityName), u]));
-  const names = Array.from(uniByName.keys())
-    .filter(Boolean)
-    .sort((a, b) => a.localeCompare(b));
+  // Course rows and university records spell the same institution differently
+  // — "ETH Zurich" on a course, "ETH Zurich (Swiss Federal Institute of
+  // Technology)" on the record — so match on a squashed key, and on whatever
+  // sits in brackets, rather than on the name as written. Without this the
+  // record is missed and the tile falls back to a placeholder image.
+  const keysFor = (name: string) => {
+    const lower = name.toLowerCase();
+    const squash = (s: string) => s.replace(/[^a-z0-9]/g, "");
+    const out = new Set<string>();
+    out.add(squash(lower));
+    out.add(squash(lower.replace(/\([^)]*\)/g, " ")));
+    const bracketed = lower.match(/\(([^)]+)\)/);
+    if (bracketed) out.add(squash(bracketed[1]));
+    out.delete("");
+    return Array.from(out);
+  };
+
+  const uniByKey = new Map<string, (typeof universities)[number]>();
+  for (const u of universities) {
+    for (const k of keysFor(clean(u.universityName))) if (!uniByKey.has(k)) uniByKey.set(k, u);
+  }
+  const findUni = (name: string) => keysFor(name).map((k) => uniByKey.get(k)).find(Boolean);
+
+  // Counted from the university records: course rows carry spelling variants,
+  // so counting those would read 51 where the catalogue holds 31.
+  const institutionCount = universities.length;
 
   const featured = [...perUniversity.entries()]
     .sort((a, b) => b[1] - a[1])
     .slice(0, 3)
-    .map(([name, count]) => ({ name, count, u: uniByName.get(name) }));
+    .map(([name, count]) => ({ name, count, u: findUni(name) }));
 
   const rail: RailItem[] = blogs.map((b) => ({
     slug: b.slug,
@@ -73,7 +92,7 @@ export default async function HomePage() {
                   <path d="M6.5 11.5V16c0 1.9 2.7 3.2 5.5 3.2S17.5 17.9 17.5 16v-4.5" />
                 </svg>
                 <div>
-                  <b>{names.length} Swiss Institutions</b>
+                  <b>{institutionCount} Swiss Institutions</b>
                   <span>ETH Zurich, EPFL, cantonal universities, applied sciences and hospitality schools</span>
                 </div>
               </div>
@@ -157,7 +176,7 @@ export default async function HomePage() {
           </div>
           <div className="center">
             <Link className="pill pill-line" href="/universities">
-              See All {names.length} Universities <i>↗</i>
+              See All {institutionCount} Universities <i>↗</i>
             </Link>
           </div>
         </div>
@@ -165,34 +184,6 @@ export default async function HomePage() {
 
       {/* APPLICATION JOURNEY */}
       <JourneyStepper />
-
-      {/* THE FULL LIST */}
-      <section className="unis" id="universities">
-        <div className="wrap">
-          <p className="eyebrow"><Leaf /> The Full List</p>
-          <h2 className="serif" style={{ fontSize: "clamp(1.9rem,4vw,3rem)", maxWidth: "20ch", marginTop: "1.2rem" }}>
-            Every university on the platform
-          </h2>
-          <ul className="ulist">
-            {names.map((name) => {
-              const count = perUniversity.get(name);
-              const u = uniByName.get(name);
-              return (
-                <li key={name}>
-                  <span className="u-name">
-                    {u ? <Link href={`/universities/${u._id}`}>{name}</Link> : name}
-                  </span>
-                  <span className="u-no">{count ? count : "·"}</span>
-                </li>
-              );
-            })}
-          </ul>
-          <p className="unote">
-            Figures show the number of programmes listed for each institution. A dot means programmes are
-            still being added.
-          </p>
-        </div>
-      </section>
 
       {/* THE ESSENTIALS */}
       <section className="glass-wrap" id="essentials">
@@ -242,7 +233,7 @@ export default async function HomePage() {
           <div className="glass">
             <div>
               <p className="eyebrow"><Leaf /> The Essentials</p>
-              <h3>{names.length} Institutions</h3>
+              <h3>{institutionCount} Institutions</h3>
             </div>
             <div className="glass-side">
               <div className="ph" aria-hidden="true"><span>Image</span></div>
