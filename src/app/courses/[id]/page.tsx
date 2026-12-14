@@ -21,10 +21,25 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
   };
 }
 
-function Items({ items }: { items: string[] }) {
+/**
+ * The legacy catalogue is inconsistent: a field that is an array on one record
+ * is a plain string on another, and calling .join or .map on the string throws.
+ * Everything coming from it goes through here first.
+ */
+function toList(value: unknown): string[] {
+  if (Array.isArray(value)) return value.filter((v) => typeof v === "string" && v.trim() !== "");
+  if (typeof value === "string" && value.trim() !== "") {
+    return value.split(/\s*[;|·]\s*|\s*,\s*(?=[A-Z])/).map((s) => s.trim()).filter(Boolean);
+  }
+  return [];
+}
+
+function Items({ items }: { items: unknown }) {
+  const list = toList(items);
+  if (!list.length) return null;
   return (
     <ul className="divide-y divide-line border-y border-line">
-      {items.map((it, i) => (
+      {list.map((it, i) => (
         <li key={i} className="py-3 text-[15px] leading-relaxed text-ink">
           {clean(it)}
         </li>
@@ -48,8 +63,10 @@ function Lead({ text }: { text?: string }) {
   return <p className="measure mb-5 text-[16px] leading-relaxed text-ink-muted">{clean(text)}</p>;
 }
 
-function Groups({ groups }: { groups?: Record<string, string[]> }) {
-  const entries = Object.entries(groups || {}).filter(([, v]) => v?.length);
+function Groups({ groups }: { groups?: Record<string, unknown> }) {
+  const entries = Object.entries(groups || {})
+    .map(([k, v]) => [k, toList(v)] as const)
+    .filter(([, v]) => v.length);
   if (!entries.length) return null;
   return (
     <div className="space-y-8">
@@ -85,8 +102,15 @@ export default async function ProgramDetail({ params }: { params: { id: string }
   const level = normalizeLevel(c.levelOfStudy);
   const d: ProgrammeDetails | null = await getProgrammeDetails(name, uni);
 
-  const campuses = c.campuses?.join(" · ");
-  const intakes = c.intakes?.join(", ");
+  const campuses = toList(c.campuses).join(" · ");
+  const intakes = toList(c.intakes).join(", ");
+  const legacySpecialisations = toList(c.specialisations);
+  const legacyHighlights = toList(c.highlights);
+  const legacyRoles = toList(c.careers?.roles);
+  const legacyEmployers = toList(c.careers?.employers);
+  const legacyOutcomes = toList(c.learningOutcomes);
+  const legacyAcademic = toList(c.admissionRequirements?.academic);
+  const legacyDocuments = toList(c.admissionRequirements?.documents);
   const eng = c.admissionRequirements?.english;
   const engEntries = eng
     ? Object.entries(eng).filter(([, v]) => v !== undefined && v !== null && String(v) !== "")
@@ -122,20 +146,20 @@ export default async function ProgramDetail({ params }: { params: { id: string }
   const specialisations = d?.specialisations;
   const hasSpecialisations =
     Boolean(specialisations?.items?.length || Object.keys(specialisations?.groups || {}).length) ||
-    Boolean(c.specialisations?.length);
+    Boolean(legacySpecialisations.length);
   const structure = d?.structure;
   const hasStructure = Boolean(structure?.items?.length || Object.keys(structure?.groups || {}).length);
-  const highlights = d?.highlights?.length ? d.highlights : c.highlights || [];
-  const careerRoles = d?.careers?.roles?.length ? d.careers.roles : c.careers?.roles || [];
+  const highlights = d?.highlights?.length ? d.highlights : legacyHighlights;
+  const careerRoles = d?.careers?.roles?.length ? d.careers.roles : legacyRoles;
   const careerGroups = d?.careers?.groups || {};
-  const hasCareers = Boolean(careerRoles.length || Object.keys(careerGroups).length || c.careers?.employers?.length);
-  const outcomes = d?.outcomes?.items?.length ? d.outcomes.items : c.learningOutcomes || [];
+  const hasCareers = Boolean(careerRoles.length || Object.keys(careerGroups).length || legacyEmployers.length);
+  const outcomes = d?.outcomes?.items?.length ? d.outcomes.items : legacyOutcomes;
 
   const adm = d?.admission;
-  const admAcademic = adm?.academic?.length ? adm.academic : c.admissionRequirements?.academic || [];
+  const admAcademic = adm?.academic?.length ? adm.academic : legacyAcademic;
   const admGeneral = adm?.items || [];
   const admLanguage = adm?.language || [];
-  const admDocuments = adm?.documents?.length ? adm.documents : c.admissionRequirements?.documents || [];
+  const admDocuments = adm?.documents?.length ? adm.documents : legacyDocuments;
   const admOther = Object.entries(adm?.other || {}).filter(([, v]) => v?.length);
   const hasAdmission = Boolean(
     admAcademic.length || admGeneral.length || admLanguage.length || engEntries.length ||
@@ -237,7 +261,7 @@ export default async function ProgramDetail({ params }: { params: { id: string }
               <Lead text={specialisations?.lead} />
               {specialisations?.items?.length ? <Items items={specialisations.items} /> : null}
               <Groups groups={specialisations?.groups} />
-              {!specialisations && c.specialisations?.length ? <Items items={c.specialisations} /> : null}
+              {!specialisations && legacySpecialisations.length ? <Items items={legacySpecialisations} /> : null}
             </Section>
           )}
 
@@ -266,10 +290,10 @@ export default async function ProgramDetail({ params }: { params: { id: string }
                   </div>
                 ) : null}
                 <Groups groups={careerGroups} />
-                {c.careers?.employers?.length ? (
+                {legacyEmployers.length ? (
                   <div>
                     <h3 className="font-display text-base font-medium text-navy">Employers and industries</h3>
-                    <Items items={c.careers.employers} />
+                    <Items items={legacyEmployers} />
                   </div>
                 ) : null}
               </div>
