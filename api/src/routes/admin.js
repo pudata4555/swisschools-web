@@ -393,6 +393,55 @@ router.patch('/enquiries/:id', async (req, res) => {
 
 // -------------------------------------------------------------- catalogue
 
+// GET /api/admin/universities — full records, including the fields the public
+// listing leaves out, so the admin screen can edit them.
+router.get('/universities', async (_req, res) => {
+  const universities = await prisma.university.findMany({
+    orderBy: { name: 'asc' },
+    include: { _count: { select: { programmes: true } } },
+  });
+  res.json({ universities });
+});
+
+// GET /api/admin/programmes — the admin listing, which unlike the public one
+// includes programmes that are hidden from the site.
+router.get('/programmes', async (req, res) => {
+  const { page, perPage, skip, take } = pageArgs(req.query);
+  const q = trimmed(req.query.q, 120);
+  const where = q
+    ? {
+        OR: [
+          { name: { contains: q } },
+          { fieldOfStudy: { contains: q } },
+          { university: { is: { name: { contains: q } } } },
+        ],
+      }
+    : {};
+
+  const [total, items] = await Promise.all([
+    prisma.programme.count({ where }),
+    prisma.programme.findMany({
+      where,
+      skip,
+      take,
+      orderBy: [{ university: { name: 'asc' } }, { name: 'asc' }],
+      include: { university: { select: { id: true, name: true } } },
+    }),
+  ]);
+
+  res.json({ items, meta: { total, page, perPage } });
+});
+
+// GET /api/admin/programmes/:id — the whole programme, for the edit form.
+router.get('/programmes/:id', async (req, res) => {
+  const programme = await prisma.programme.findUnique({
+    where: { id: Number(req.params.id) || 0 },
+    include: { university: { select: { id: true, name: true } } },
+  });
+  if (!programme) return res.status(404).json({ error: 'Programme not found.' });
+  res.json({ programme });
+});
+
 // POST /api/admin/universities
 router.post('/universities', adminOnly, async (req, res) => {
   const name = trimmed(req.body?.name, 180);
