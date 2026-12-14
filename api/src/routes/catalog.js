@@ -157,6 +157,76 @@ router.post('/enquiries', async (req, res) => {
 });
 
 
+// ------------------------------------- full programme content (public)
+// The public pages still read their listings from the legacy catalogue, which
+// carries only a name, level and duration. This looks the same programme up
+// here by university and name, and returns the full content when we hold it.
+// No match is not an error: the page simply renders what it already had.
+const squash = (s) =>
+  String(s ?? '')
+    .normalize('NFKD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '');
+
+router.get('/programme-details', async (req, res) => {
+  const name = String(req.query.name || '').slice(0, 250);
+  const university = String(req.query.university || '').slice(0, 250);
+  if (!name) return res.status(400).json({ error: 'name is required' });
+
+  const wanted = squash(name);
+  const wantedUni = squash(university);
+  if (!wanted) return res.json({ found: false });
+
+  const rows = await prisma.programme.findMany({
+    where: { details: { not: null }, active: true },
+    select: {
+      id: true, name: true, slug: true, degreeAwarded: true, department: true,
+      applicationDeadline: true, details: true, detailsSource: true,
+      detailsUpdatedAt: true, university: { select: { name: true, slug: true } },
+    },
+  });
+
+  const sameName = rows.filter((r) => squash(r.name) === wanted);
+  const hit =
+    (wantedUni && sameName.find((r) => squash(r.university.name) === wantedUni)) ||
+    (wantedUni && sameName.find((r) => {
+      const u = squash(r.university.name);
+      return u.includes(wantedUni) || wantedUni.includes(u);
+    })) ||
+    sameName[0];
+
+  if (!hit) {
+    res.set('Cache-Control', 'public, max-age=120');
+    return res.json({ found: false });
+  }
+
+  let details = null;
+  try {
+    details = JSON.parse(hit.details);
+  } catch {
+    return res.json({ found: false });
+  }
+
+  res.set('Cache-Control', 'public, max-age=120');
+  res.json({
+    found: true,
+    programme: {
+      name: hit.name,
+      slug: hit.slug,
+      university: hit.university.name,
+      universitySlug: hit.university.slug,
+      degreeAwarded: hit.degreeAwarded,
+      department: hit.department,
+      applicationDeadline: hit.applicationDeadline,
+      source: hit.detailsSource,
+      updatedAt: hit.detailsUpdatedAt,
+      ...details,
+    },
+  });
+});
+
+
 // ------------------------------------------------------- site copy (public)
 // Only the keys an admin has overridden. The frontend merges these over the
 // defaults that ship in the code, so an empty table is a working site.

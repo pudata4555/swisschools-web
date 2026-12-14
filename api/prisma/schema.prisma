@@ -97,6 +97,14 @@ model Programme {
   tuitionPeriod  String?  @db.VarChar(40)
   ects           Int?
   about          String?  @db.Text
+  degreeAwarded  String?  @db.VarChar(200)
+  department     String?  @db.VarChar(200)
+  applicationDeadline String? @db.Text
+  // Full programme content (specialisations, highlights, careers, outcomes,
+  // admission requirements, tuition and living costs) as JSON.
+  details        String?  @db.LongText
+  detailsSource  String?  @db.VarChar(160)
+  detailsUpdatedAt DateTime?
   active         Boolean  @default(true)
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
