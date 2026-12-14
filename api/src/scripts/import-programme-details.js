@@ -89,10 +89,25 @@ async function main() {
 
   const uniName = value("university", records[0].university);
   if (!uniName) throw new Error("No university named, in the file or with --university");
-  const unis = await prisma.university.findMany({ select: { id: true, name: true } });
-  const uni = unis.find((u) => squash(u.name) === squash(uniName)) ||
-    unis.find((u) => squash(u.name).includes(squash(uniName)) || squash(uniName).includes(squash(u.name)));
+  const unis = await prisma.university.findMany({
+    select: { id: true, name: true, _count: { select: { programmes: true } } },
+  });
+  const want = squash(uniName);
+  // The catalogue holds a few near-duplicate universities, one of each pair
+  // usually empty. Prefer an exact name, then the record that actually holds
+  // programmes, so content lands beside the rows it belongs with.
+  const exact = unis.filter((u) => squash(u.name) === want);
+  const loose = unis.filter((u) => {
+    const s = squash(u.name);
+    return s !== want && (s.includes(want) || want.includes(s));
+  });
+  const bySize = (a, b) => b._count.programmes - a._count.programmes;
+  const uni = [...exact.sort(bySize), ...loose.sort(bySize)][0];
   if (!uni) throw new Error(`University not found: ${uniName}`);
+  const alsoMatched = [...exact, ...loose].filter((u) => u.id !== uni.id);
+  if (alsoMatched.length) {
+    console.log(`Note       : also matches ${alsoMatched.map((u) => `${u.name} (${u._count.programmes})`).join(", ")}`);
+  }
 
   const rows = await prisma.programme.findMany({
     where: { universityId: uni.id },
