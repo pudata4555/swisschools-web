@@ -156,4 +156,16 @@ router.post('/enquiries', async (req, res) => {
   res.status(201).json({ ok: true, message: 'Thank you. A counsellor will contact you shortly.' });
 });
 
+
+// ------------------------------------------------------- site copy (public)
+// Only the keys an admin has overridden. The frontend merges these over the
+// defaults that ship in the code, so an empty table is a working site.
+router.get('/site-text', async (_req, res) => {
+  const rows = await prisma.siteText.findMany({ select: { key: true, value: true } });
+  const out = {};
+  for (const r of rows) out[r.key] = r.value;
+  res.set('Cache-Control', 'public, max-age=30');
+  res.json(out);
+});
+
 export default router;

@@ -49,7 +49,28 @@ const STEPS = [
   },
 ];
 
-export default function JourneyStepper({ photos = [] }: { photos?: string[] }) {
+export type JourneyText = {
+  eyebrow: string;
+  title: string;
+  body: string;
+  cta: string;
+  steps: { title: string; body: string }[];
+};
+
+export default function JourneyStepper({
+  photos = [],
+  text,
+}: {
+  photos?: string[];
+  text?: JourneyText;
+}) {
+  // The stage copy is editable from the admin panel; the artwork and numbering
+  // stay here, paired by position.
+  const steps = STEPS.map((s, i) => ({
+    ...s,
+    t: text?.steps?.[i]?.title ?? s.t,
+    d: text?.steps?.[i]?.body ?? s.d,
+  }));
   const secRef = useRef<HTMLElement>(null);
   const [at, setAt] = useState(0);
   const [drawn, setDrawn] = useState(0);
@@ -79,7 +100,7 @@ export default function JourneyStepper({ photos = [] }: { photos?: string[] }) {
       const span = sec.offsetHeight - window.innerHeight;
       if (span <= 0) return; // short section: tap the titles instead
       const p = Math.min(Math.max(-sec.getBoundingClientRect().top / span, 0), 1);
-      setAt(Math.min(STEPS.length - 1, Math.floor(p * STEPS.length * 0.999)));
+      setAt(Math.min(steps.length - 1, Math.floor(p * steps.length * 0.999)));
     };
     const onScroll = () => {
       if (!frame) frame = window.requestAnimationFrame(update);
@@ -94,7 +115,7 @@ export default function JourneyStepper({ photos = [] }: { photos?: string[] }) {
     };
   }, []);
 
-  const step = STEPS[drawn];
+  const step = steps[drawn];
 
   return (
     <section className="journey" id="journey" ref={secRef}>
@@ -105,24 +126,24 @@ export default function JourneyStepper({ photos = [] }: { photos?: string[] }) {
               <path d="M5 19c0-7 5-12 14-13-1 9-6 13-14 13z" />
               <path d="M5 19c3-4 6-6 10-8" />
             </svg>{" "}
-            Your Application Journey
+            {text?.eyebrow ?? "Your Application Journey"}
           </p>
           <div className="jgrid">
             <div className="jleft">
-              <h2>Your personalised path forward</h2>
-              <p>Five stages of guided support, shaped by what Swiss universities actually ask for.</p>
+              <h2>{text?.title ?? "Your personalised path forward"}</h2>
+              <p>{text?.body ?? "Five stages of guided support, shaped by what Swiss universities actually ask for."}</p>
               <Link className="pill pill-dark" href="/contact">
-                Begin Your Journey <i>↗</i>
+                {text?.cta ?? "Begin Your Journey"} <i>↗</i>
               </Link>
             </div>
 
             <div className="jmid">
-              <p className="jcount">{at + 1} / {STEPS.length} steps</p>
+              <p className="jcount">{at + 1} / {steps.length} steps</p>
               <p className="jactive">
-                <small>({STEPS[at].n})</small>
-                <b>{STEPS[at].t}</b>
+                <small>({steps[at].n})</small>
+                <b>{steps[at].t}</b>
               </p>
-              <p className="jdesc">{STEPS[at].d}</p>
+              <p className="jdesc">{steps[at].d}</p>
             </div>
 
             <div>

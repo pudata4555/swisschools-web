@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getUniversities, getCourses } from "@/lib/api";
+import { getSiteText, textReader } from "@/lib/site-text";
 
 export const metadata: Metadata = {
   title: "Students",
@@ -66,19 +67,30 @@ function Leaf() {
 }
 
 export default async function StudentsPage() {
-  const [universities, { total }] = await Promise.all([getUniversities(60), getCourses(1)]);
+  const [universities, { total }, siteText] = await Promise.all([
+    getUniversities(60),
+    getCourses(1),
+    getSiteText(),
+  ]);
+  const t = textReader(siteText);
+  const steps = STEPS.map((s, i) => ({
+    ...s,
+    t: t(`students.step${i + 1}.title`),
+    b: t(`students.step${i + 1}.body`),
+  }));
 
   return (
     <>
       <section className="band" style={{ paddingBottom: 0 }}>
         <div className="wrap">
           <div className="intro">
-            <p className="eyebrow"><Leaf /> For Students</p>
-            <h2 className="serif">Six steps to studying in Switzerland</h2>
+            <p className="eyebrow"><Leaf /> {t("students.eyebrow")}</p>
+            <h2 className="serif">{t("students.title")}</h2>
             <p>
-              {total > 0 ? `${total.toLocaleString()} programmes across ` : ""}
-              {universities.length > 0 ? `${universities.length} institutions` : "Swiss institutions"} — and a
-              counsellor you can reach at every stage. Nothing here costs anything.
+              {t("students.intro", {
+                programmes: total > 0 ? total.toLocaleString() : "Swiss",
+                institutions: universities.length > 0 ? universities.length : "many",
+              })}
             </p>
           </div>
         </div>
@@ -88,7 +100,7 @@ export default async function StudentsPage() {
       <section className="band" style={{ paddingTop: "2rem" }}>
         <div className="wrap">
           <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: "1.1rem" }}>
-            {STEPS.map((s, i) => (
+            {steps.map((s, i) => (
               <li key={s.t}>
                 <div className="panel" style={{ padding: "1.6rem 1.75rem" }}>
                   <div className="grid gap-5 sm:grid-cols-[3.5rem_minmax(0,1fr)_auto] sm:items-center">
@@ -118,8 +130,8 @@ export default async function StudentsPage() {
       <section className="band" style={{ background: "var(--paper, #F6F6F7)" }}>
         <div className="wrap">
           <div className="intro">
-            <p className="eyebrow"><Leaf /> Explore</p>
-            <h2 className="serif">Everything you need, in one place</h2>
+            <p className="eyebrow"><Leaf /> {t("students.explore.eyebrow")}</p>
+            <h2 className="serif">{t("students.explore.title")}</h2>
           </div>
           <div className="tiles" style={{ gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))" }}>
             {EXPLORE.map((e) => (
@@ -141,13 +153,10 @@ export default async function StudentsPage() {
       {/* CTA */}
       <section className="cta-band">
         <div className="wrap">
-          <h2 className="serif">Start with a free consultation</h2>
-          <p>
-            Tell us your marks and what you want to study, and we will come back with a shortlist you can
-            actually apply to.
-          </p>
+          <h2 className="serif">{t("students.cta.title")}</h2>
+          <p>{t("students.cta.body")}</p>
           <Link className="pill pill-glass" href="/contact">
-            Book your free session <i>↗</i>
+            {t("students.cta.button")} <i>↗</i>
           </Link>
         </div>
       </section>

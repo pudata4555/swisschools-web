@@ -556,4 +556,51 @@ router.patch('/users/:id', adminOnly, async (req, res) => {
   res.json({ user: publicUser(updated) });
 });
 
+
+// ---------------------------------------------------------------- site copy
+// Admins read and write the overrides; the defaults themselves live in the
+// frontend, so an empty value here means "use the shipped default".
+router.get('/site-text', async (_req, res) => {
+  const rows = await prisma.siteText.findMany({ orderBy: { key: 'asc' } });
+  res.json({ items: rows });
+});
+
+router.put('/site-text', adminOnly, async (req, res) => {
+  const entries = req.body && req.body.entries;
+  if (!entries || typeof entries !== 'object' || Array.isArray(entries)) {
+    return res.status(400).json({ error: 'Send { entries: { key: value } }.' });
+  }
+  const keys = Object.keys(entries);
+  if (keys.length > 300) return res.status(400).json({ error: 'Too many entries in one save.' });
+
+  const by = req.user && (req.user.fullName || req.user.email);
+  let saved = 0;
+  let reset = 0;
+
+  for (const key of keys) {
+    if (typeof key !== 'string' || key.length > 160) {
+      return res.status(400).json({ error: `Bad key: ${String(key).slice(0, 40)}` });
+    }
+    const raw = entries[key];
+    const value = raw == null ? '' : String(raw);
+    if (value.length > 8000) {
+      return res.status(400).json({ error: `Too long for ${key} (limit 8000 characters).` });
+    }
+    // An empty value clears the override and restores the shipped default.
+    if (value.trim() === '') {
+      await prisma.siteText.deleteMany({ where: { key } });
+      reset += 1;
+    } else {
+      await prisma.siteText.upsert({
+        where: { key },
+        create: { key, value, updatedByName: by },
+        update: { value, updatedByName: by },
+      });
+      saved += 1;
+    }
+  }
+
+  res.json({ saved, reset });
+});
+
 export default router;
