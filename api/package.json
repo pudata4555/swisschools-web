@@ -8,7 +8,8 @@
     "start": "node src/index.js",
     "db:push": "prisma db push",
     "db:generate": "prisma generate",
-    "create-admin": "node src/scripts/create-admin.js"
+    "create-admin": "node src/scripts/create-admin.js",
+    "import-catalogue": "node src/scripts/import-catalogue.js"
   },
   "engines": {
     "node": ">=20"

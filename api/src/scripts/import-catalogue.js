@@ -1,0 +1,200 @@
+/**
+ * Copy the catalogue from the legacy API into this database.
+ *
+ *   npm run import-catalogue           # add and update, leave nothing out
+ *   npm run import-catalogue -- --dry  # report what would change, write nothing
+ *
+ * Safe to run again: universities match on name and programmes on slug, so a
+ * second run updates rather than duplicates. The legacy API is only read.
+ */
+import { prisma } from '../prisma.js';
+
+const SOURCE = process.env.LEGACY_API_BASE || 'https://api.swisschools.com';
+const DRY = process.argv.includes('--dry');
+
+const clean = (s) =>
+  String(s ?? '')
+    .replace(/�/g, '')       // encoding damage in the legacy rows
+    .replace(/\s+/g, ' ')
+    .trim();
+
+const slugify = (s, fallback) => {
+  const out = clean(s)
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+    .slice(0, 200);
+  return out || fallback;
+};
+
+// Mirrors normalizeLevel() in src/lib/format.ts and levelBucket() in catalog.js.
+const LEVEL_RULES = [
+  ['phd', 'Doctorate'], ['doctor', 'Doctorate'], ['mba', 'MBA'], ['master', 'Masters'],
+  ['bachelor', 'Bachelor'], ['diploma', 'Diploma'], ['certificate', 'Certificate'],
+  ['foundation', 'Foundation'], ['minor', 'Minor'],
+];
+const levelOf = (raw) => {
+  const l = clean(raw).toLowerCase();
+  const hit = LEVEL_RULES.find(([k]) => l.includes(k));
+  return hit ? hit[1] : (clean(raw) || 'Programme');
+};
+
+async function fetchJson(path) {
+  const res = await fetch(`${SOURCE}${path}`, { headers: { accept: 'application/json' } });
+  if (!res.ok) throw new Error(`${path} -> HTTP ${res.status}`);
+  return res.json();
+}
+
+/** The legacy list endpoints page; pull until a short page comes back. */
+async function fetchAll(path, key, pageSize = 200) {
+  const out = [];
+  for (let page = 1; page <= 50; page += 1) {
+    const sep = path.includes('?') ? '&' : '?';
+    const data = await fetchJson(`${path}${sep}page=${page}&limit=${pageSize}`);
+    const batch = Array.isArray(data) ? data : (data[key] || []);
+    out.push(...batch);
+    if (batch.length < pageSize) break;
+  }
+  return out;
+}
+
+const tuitionOf = (c) => {
+  const t = c.tuition || {};
+  const amount = t.amount ?? (typeof c.tuitionFeePerSemester === 'number' ? c.tuitionFeePerSemester : null);
+  return {
+    tuitionAmount: amount == null || Number.isNaN(Number(amount)) ? null : Number(amount),
+    tuitionCurrency: clean(t.currency || c.currency) || null,
+    tuitionPeriod: clean(t.period) || null,
+  };
+};
+
+async function main() {
+  console.log(`Source: ${SOURCE}${DRY ? '  (dry run — nothing will be written)' : ''}`);
+
+  const [universities, courses] = await Promise.all([
+    fetchAll('/api/universities', 'universities'),
+    fetchAll('/api/courses', 'courses'),
+  ]);
+  console.log(`Legacy: ${universities.length} universities, ${courses.length} programmes`);
+  if (universities.length === 0) throw new Error('No universities came back — refusing to run.');
+
+  // ----------------------------------------------------------- universities
+  const idByName = new Map();
+  let uniAdded = 0;
+  let uniUpdated = 0;
+
+  for (const u of universities) {
+    const name = clean(u.universityName || u.name);
+    if (!name) continue;
+    const data = {
+      name,
+      slug: slugify(u.slug || name, `university-${u._id}`),
+      imageUrl: clean(u.universityImage || u.imageUrl) || null,
+      description: clean(u.description) || null,
+      website: clean(u.website) || null,
+      city: clean(u.city) || null,
+      canton: clean(u.canton) || null,
+      kind: clean(u.kind || u.type) || null,
+    };
+
+    const existing = await prisma.university.findFirst({ where: { name }, select: { id: true } });
+    if (DRY) {
+      existing ? (uniUpdated += 1) : (uniAdded += 1);
+      if (existing) idByName.set(name.toLowerCase(), existing.id);
+      continue;
+    }
+    if (existing) {
+      const row = await prisma.university.update({ where: { id: existing.id }, data });
+      idByName.set(name.toLowerCase(), row.id);
+      uniUpdated += 1;
+    } else {
+      const row = await prisma.university.create({ data });
+      idByName.set(name.toLowerCase(), row.id);
+      uniAdded += 1;
+    }
+  }
+  console.log(`Universities: ${uniAdded} added, ${uniUpdated} updated`);
+
+  // -------------------------------------------------------------- programmes
+  let added = 0;
+  let updated = 0;
+  let orphaned = 0;
+  const missingUniversities = new Set();
+
+  for (const c of courses) {
+    const name = clean(c.programName || c.name);
+    const uniName = clean(c.universityName);
+    if (!name || !uniName) continue;
+
+    let universityId = idByName.get(uniName.toLowerCase());
+    if (!universityId && !DRY) {
+      // A programme naming a university the list endpoint did not return still
+      // belongs somewhere, so create a minimal record for it.
+      const row = await prisma.university.upsert({
+        where: { name: uniName },
+        create: { name: uniName, slug: slugify(uniName, `university-${c._id}`) },
+        update: {},
+      });
+      universityId = row.id;
+      idByName.set(uniName.toLowerCase(), universityId);
+      missingUniversities.add(uniName);
+    }
+    if (!universityId) {
+      orphaned += 1;
+      missingUniversities.add(uniName);
+      continue;
+    }
+
+    const data = {
+      universityId,
+      name,
+      slug: slugify(c.slug || `${name}-${uniName}`, `programme-${c._id}`),
+      level: levelOf(c.levelOfStudy || c.degreeAwarded),
+      fieldOfStudy: clean(c.fieldOfStudy) || null,
+      duration: clean(c.duration) || null,
+      studyMode: clean(c.studyMode) || null,
+      language: clean(c.language) || null,
+      location: clean(c.location) || null,
+      intakes: Array.isArray(c.intakes) ? c.intakes.map(clean).filter(Boolean).join(', ').slice(0, 200) || null : clean(c.intakes) || null,
+      ects: Number.isInteger(c.ects) ? c.ects : (Number.isInteger(c.credits) ? c.credits : null),
+      about: clean(c.about) || null,
+      ...tuitionOf(c),
+    };
+
+    if (DRY) {
+      added += 1;
+      continue;
+    }
+    const existing = await prisma.programme.findUnique({ where: { slug: data.slug }, select: { id: true } });
+    if (existing) {
+      await prisma.programme.update({ where: { id: existing.id }, data });
+      updated += 1;
+    } else {
+      await prisma.programme.create({ data });
+      added += 1;
+    }
+  }
+
+  console.log(`Programmes: ${added} added, ${updated} updated${orphaned ? `, ${orphaned} skipped with no university` : ''}`);
+  if (missingUniversities.size > 0) {
+    console.log(`Universities created from programme rows only: ${missingUniversities.size}`);
+    for (const n of [...missingUniversities].slice(0, 10)) console.log(`  - ${n}`);
+  }
+
+  if (!DRY) {
+    const [uniCount, progCount] = await Promise.all([
+      prisma.university.count(),
+      prisma.programme.count(),
+    ]);
+    console.log(`Now in the database: ${uniCount} universities, ${progCount} programmes`);
+  }
+}
+
+main()
+  .catch((err) => {
+    console.error('Import failed:', err.message);
+    process.exitCode = 1;
+  })
+  .finally(() => prisma.$disconnect());
