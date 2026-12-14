@@ -36,6 +36,9 @@ const STOP = new Set([
   "and", "degree", "programme", "program", "msc", "ma", "mba", "science", "arts",
 ]);
 
+// Light stem so "agricultural" and "agriculture" meet, and plurals match.
+const stem = (w) => w.replace(/(ical|ally|al|ics|ies|es|s|e)$/, "").replace(/i$/, "y");
+
 const words = (s) =>
   (s || "")
     .normalize("NFKD")
@@ -44,7 +47,18 @@ const words = (s) =>
     .replace(/\([^)]*\)/g, " ")
     .replace(/[^a-z ]/g, " ")
     .split(/\s+/)
-    .filter((w) => w.length > 2 && !STOP.has(w));
+    .filter((w) => w.length > 2 && !STOP.has(w))
+    .map(stem)
+    .filter(Boolean);
+
+// The document's own token list was built elsewhere, so put it through the
+// same sieve as the catalogue names before comparing the two.
+const resieve = (list) =>
+  (list || [])
+    .map((w) => String(w).toLowerCase())
+    .filter((w) => w.length > 2 && !STOP.has(w))
+    .map(stem)
+    .filter(Boolean);
 
 const overlap = (a, b) => {
   const A = new Set(a);
@@ -109,14 +123,36 @@ async function main() {
     }
   }
 
-  // pass 2: best word overlap, needs a clear majority of shared words
-  const still = [];
+  // pass 2: one name contains the other, e.g. "MSc Materials Science" against
+  // "MSc Materials Science and Engineering"
+  const afterContains = [];
   for (const rec of unmatched) {
+    let hit = null;
+    for (const key of rec.matchKeys || []) {
+      if (key.length < 12) continue;
+      hit = indexed.find(
+        (r) => !taken.has(r.id) && r.key.length >= 12 &&
+          (r.key.startsWith(key) || key.startsWith(r.key)),
+      );
+      if (hit) break;
+    }
+    if (hit) {
+      taken.add(hit.id);
+      matched.push({ rec, row: hit, how: "contains" });
+    } else {
+      afterContains.push(rec);
+    }
+  }
+
+  // pass 3: best word overlap, needs a clear majority of shared words
+  const still = [];
+  for (const rec of afterContains) {
+    const recWords = resieve(rec.tokens);
     let best = null;
     let score = 0;
     for (const r of indexed) {
       if (taken.has(r.id)) continue;
-      const s = overlap(rec.tokens || [], r.words);
+      const s = overlap(recWords, r.words);
       if (s > score) {
         score = s;
         best = r;
