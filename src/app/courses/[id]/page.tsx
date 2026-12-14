@@ -218,7 +218,7 @@ export default async function ProgramDetail({ params }: { params: { id: string }
           )}
 
           {d?.about ? (
-            <Section title={`About the ${level.toLowerCase()}`}>
+            <Section title="About the programme">
               <div className="measure space-y-4 text-[16px] leading-relaxed text-ink">
                 {d.about.split(/\n{2,}/).map((p, i) => (
                   <p key={i}>{clean(p)}</p>
@@ -226,7 +226,7 @@ export default async function ProgramDetail({ params }: { params: { id: string }
               </div>
             </Section>
           ) : c.about ? (
-            <Section title={`About the ${level.toLowerCase()}`}>
+            <Section title="About the programme">
               <div className="prose-rich measure text-[16px] leading-relaxed text-ink" dangerouslySetInnerHTML={{ __html: c.about }} />
             </Section>
           ) : null}
