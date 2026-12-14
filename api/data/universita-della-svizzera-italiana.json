@@ -1,0 +1,3887 @@
+[
+ {
+  "matchKeys": [
+   "masterofscienceinarchitecture",
+   "inarchitecture"
+  ],
+  "tokens": [
+   "architecture",
+   "science"
+  ],
+  "docTitle": "Master of Science in Architecture",
+  "programmeName": "Master of Science in Architecture",
+  "university": "Università della Svizzera italiana",
+  "degreeAwarded": "Master of Science (MSc) in Architecture",
+  "department": null,
+  "duration": "2 years (4 semesters) plus a mandatory 9-month consecutive professional internship",
+  "credits": null,
+  "language": "Primarily Italian (some courses are offered in English)",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Mendrisio, Switzerland",
+  "intake": "September (Autumn Semester) only",
+  "applicationDeadline": "15 February (for international applicants requiring a Swiss study visa) and 15 April (for international applicants who do not require a study visa). (Università della Svizzera italiana)",
+  "internship": null,
+  "otherFacts": {
+   "Faculty": "Academy of Architecture",
+   "ECTS Credits": "120 ECTS"
+  },
+  "about": "The Master of Science in Architecture at the Academy of Architecture, USI is a professionally oriented programme that provides advanced theoretical knowledge and practical skills for the practice of contemporary architecture. The curriculum integrates architectural design with technological innovation, sustainability, territorial planning, restoration, and the conservation of architectural and environmental heritage.\n\nStudents develop their design abilities through studio-based learning while exploring social, environmental, cultural, and technological aspects of architecture. The programme culminates in the internationally recognised MSc in Architecture, and graduates must also complete a 9-month consecutive certified internship to fulfil the programme requirements. (Università della Svizzera italiana)",
+  "specialisations": {
+   "lead": "The programme includes advanced study in:",
+   "items": [],
+   "groups": {
+    "Architectural Design": [
+     "Architectural Design Studios",
+     "Contemporary Design Practice",
+     "Urban Design"
+    ],
+    "Technology and Construction": [
+     "Building Technology",
+     "Construction Systems",
+     "Sustainable Architecture",
+     "Environmental Design"
+    ],
+    "Urban and Territorial Studies": [
+     "Urban Planning",
+     "Territorial Management",
+     "Landscape Studies"
+    ],
+    "Heritage and Restoration": [
+     "Architectural Conservation",
+     "Restoration of Historic Buildings",
+     "Cultural Heritage Preservation"
+    ],
+    "Theory and Representation": [
+     "History of Architecture",
+     "Architectural Theory",
+     "Architectural Criticism",
+     "Visual Representation"
+    ]
+   }
+  },
+  "structure": {
+   "lead": "The programme comprises 120 ECTS over 4 semesters.",
+   "items": [],
+   "groups": {
+    "Core Components": [
+     "Students complete:",
+     "Design Studios",
+     "Architectural Theory",
+     "Technology and Construction",
+     "Urban and Landscape Studies",
+     "Restoration and Conservation",
+     "Elective Courses"
+    ],
+    "Practical Training": [
+     "Mandatory 9-month consecutive certified internship in an architectural practice.",
+     "Students without prior professional experience normally complete the internship after the first year of the Master's programme. (arc.usi.ch)"
+    ],
+    "Final Project": [
+     "Students complete:",
+     "Master's Thesis",
+     "Architectural Design Project",
+     "Final Examination"
+    ]
+   }
+  },
+  "highlights": [
+   "Internationally recognised 120 ECTS Master's degree.",
+   "Studio-based architectural education.",
+   "Strong emphasis on design, sustainability, and innovation.",
+   "Integration of architecture with environmental and territorial planning.",
+   "Mandatory professional internship to enhance practical experience.",
+   "International faculty and multicultural learning environment.",
+   "Excellent preparation for professional architectural practice and doctoral studies. (Università della Svizzera italiana)"
+  ],
+  "careers": {
+   "lead": "Graduates may pursue careers in:",
+   "roles": [
+    "Architectural Firms",
+    "Urban Planning Consultancies",
+    "Landscape Design Practices",
+    "Heritage Conservation Organisations",
+    "Construction and Real Estate Companies",
+    "Public Planning Authorities",
+    "Sustainable Design Consultancies",
+    "Research Institutes",
+    "Universities",
+    "Independent Architectural Practice (subject to local professional registration requirements)"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "Upon completion of the programme, graduates will be able to:",
+   "items": [
+    "Design innovative and sustainable architectural projects.",
+    "Integrate environmental, technological, and social considerations into architectural design.",
+    "Apply advanced construction and restoration techniques.",
+    "Analyse urban and territorial development challenges.",
+    "Conduct independent architectural research.",
+    "Communicate architectural concepts effectively through drawings, models, and presentations.",
+    "Work professionally in multidisciplinary and international environments. (Università della Svizzera italiana)"
+   ]
+  },
+  "admission": {
+   "lead": "Applicants should normally have:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A recognised Bachelor's degree in Architecture (minimum 180 ECTS) from an accredited university.",
+    "At least 80% of the credits must have been earned at a recognised higher education institution.",
+    "At least 50% of the credits must have been earned at the degree-awarding institution.",
+    "A portfolio showcasing academic and/or professional architectural work.",
+    "A Curriculum Vitae (CV).",
+    "A motivation letter.",
+    "Two recommendation letters (required for most international applicants).",
+    "Official academic transcripts.",
+    "A copy of passport or identification.",
+    "Applicants who already hold a Master's degree in Architecture are not eligible for admission.",
+    "Formal Italian language certification is not required, although students are encouraged to attend the University's optional Italian language course before the programme begins. (Università della Svizzera italiana)"
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "Students domiciled in Switzerland (including Liechtenstein)",
+     "value": "CHF 2,000 per semester"
+    },
+    {
+     "label": "Other International Students",
+     "value": "CHF 4,000 per semester"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "Università della Svizzera italiana (USI)"
+ },
+ {
+  "matchKeys": [
+   "masterofmedicine"
+  ],
+  "tokens": [
+   "medicine"
+  ],
+  "docTitle": "Master of Medicine",
+  "programmeName": "Master of Medicine",
+  "university": "Università della Svizzera italiana",
+  "degreeAwarded": "Master of Medicine (MMed)",
+  "department": null,
+  "duration": "3 years (6 semesters)",
+  "credits": null,
+  "language": "English (clinical training also includes Italian)",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Lugano, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "Admission is highly restricted; entry is generally through Swiss medical education pathway (no standard open international application deadline for external students)",
+  "internship": null,
+  "otherFacts": {
+   "Faculty": "Faculty of Biomedical Sciences",
+   "ECTS Credits": "180 ECTS",
+   "Programme Type": "Clinical, research-integrated medical degree"
+  },
+  "about": "The Master of Medicine at USI is a clinical, hospital-based medical training programme designed to prepare students for professional medical practice in Switzerland and for the Swiss Federal Medical Licensing Examination.\n\nThe programme focuses on practical, patient-centred learning in real hospital environments, where students develop clinical reasoning, diagnostic skills, and hands-on medical experience.\n\nIt is part of the Swiss medical education system and is mainly designed for students who have already completed a Bachelor of Medicine at Swiss partner universities (such as the University of Basel, University of Bern, or ETH Zurich). The programme acts as the final phase of their medical training before licensing as physicians in Switzerland.",
+  "specialisations": {
+   "lead": "",
+   "items": [],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "The curriculum consists of 180 ECTS completed over 6 semesters.",
+   "items": [],
+   "groups": {
+    "Clinical Training Phase (Semesters 1–4)": [
+     "Students undergo intensive hospital-based training including:",
+     "Clinical rotations in teaching hospitals",
+     "Small-group learning (20–25 students)",
+     "Direct patient interaction",
+     "Case-based and problem-based learning",
+     "Continuous assessment and end-of-semester exams",
+     "Training in internal medicine, surgery, pediatrics, and other core specialties"
+    ],
+    "Elective Internship (Semester 5)": [
+     "Students complete:",
+     "A 6-month full-time hospital internship",
+     "Rotations in chosen specialties",
+     "Practical clinical responsibility under supervision",
+     "Exposure to real-world medical decision-making"
+    ],
+    "Master Thesis & Final Assessment (Semester 6)": [
+     "Students complete:",
+     "Master’s thesis (research project in medicine or clinical sciences)",
+     "Final revision period for licensing preparation",
+     "Simulation-based assessments",
+     "Preparation for the Swiss Federal Medical Exam"
+    ]
+   }
+  },
+  "highlights": [
+   "Fully integrated clinical training programme",
+   "Strong emphasis on hospital-based learning",
+   "Early exposure to real patients and clinical decision-making",
+   "Small-group teaching for intensive supervision",
+   "Direct preparation for Swiss medical licensing system",
+   "Combination of English instruction and Italian clinical practice",
+   "Structured pathway within the Swiss medical education system"
+  ],
+  "careers": {
+   "lead": "Graduates may pursue careers in:",
+   "roles": [
+    "Hospital Physician (after licensing)",
+    "Medical Residency / Specialisation Training",
+    "General Practice (Family Medicine)",
+    "Surgery",
+    "Internal Medicine",
+    "Pediatrics",
+    "Psychiatry",
+    "Emergency Medicine",
+    "Medical Research",
+    "Academic Medicine",
+    "Public Health Services",
+    "Healthcare Administration"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "Upon completion of the programme, students will be able to:",
+   "items": [
+    "Diagnose and manage common and complex medical conditions",
+    "Apply clinical reasoning in patient care",
+    "Perform supervised clinical procedures",
+    "Work effectively in hospital and multidisciplinary teams",
+    "Apply evidence-based medicine in clinical practice",
+    "Communicate effectively with patients and healthcare professionals",
+    "Prepare for and pass the Swiss Federal Medical Licensing Examination"
+   ]
+  },
+  "admission": {
+   "lead": "Admission to the USI Master of Medicine is highly selective and not open as a standard international entry programme. Applicants typically must:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "Have completed a Bachelor of Medicine in Switzerland (e.g., University of Basel, Bern, or ETH Zurich partner track)",
+    "Be part of the Swiss medical education progression system",
+    "Meet academic and clinical performance requirements from the Bachelor programme",
+    "Be eligible for continuation into Master-level clinical training at USI",
+    "International direct entry into this programme is generally not available, as it is part of Switzerland’s structured national medical training pathway."
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "Swiss / Domestic Medical Students",
+     "value": "Approximately CHF 1,000 – CHF 1,500 per semester (varies under Swiss university regulations)"
+    },
+    {
+     "label": "International Students",
+     "value": "Not separately applicable (admission is generally not open to external international applicants)"
+    }
+   ],
+   "living": [],
+   "total": "Accommodation Health insurance (mandatory in Switzerland) Study materials Living expenses in Lugano",
+   "note": "Students should also budget for:"
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "Università della Svizzera italiana (USI)"
+ },
+ {
+  "matchKeys": [
+   "masterofscienceincognitivepsychologyinhealthcommunication",
+   "incognitivepsychologyinhealthcommunication",
+   "mscognitivepsychologyinhealthcommunication"
+  ],
+  "tokens": [
+   "cognitive",
+   "communication",
+   "health",
+   "psychology",
+   "science"
+  ],
+  "docTitle": "MS Cognitive Psychology in Health Communication",
+  "programmeName": "Master of Science in Cognitive Psychology in Health Communication",
+  "university": "Università della Svizzera italiana",
+  "degreeAwarded": "Master of Science (MSc) in Cognitive Psychology in Health Communication",
+  "department": null,
+  "duration": "2 years (4 semesters)",
+  "credits": null,
+  "language": "English (some clinical/internship components may require Italian)",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Lugano (Switzerland) + Milan (Italy)",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "Typically 30 April (non-EU/extra-EU applicants) and 30 June (EU/Swiss applicants)",
+  "internship": null,
+  "otherFacts": {
+   "Faculty": "Faculty of Biomedical Sciences (USI) & Faculty of Psychology (UniSR)",
+   "ECTS Credits": "120 ECTS",
+   "Programme Type": "Joint interdisciplinary Master’s programme"
+  },
+  "about": "The Master in Cognitive Psychology in Health Communication is a joint degree programme offered by USI (Switzerland) and UniSR (Italy). It focuses on the intersection of cognitive psychology, neuroscience, communication, and health behaviour, with a strong emphasis on how people perceive, process, and respond to health-related information.\n\nThe programme trains students to understand human cognition (such as memory, attention, decision-making, and behaviour) and apply this knowledge to health communication, behavioural change, public health campaigns, and psychological interventions.\n\nGraduates receive a joint Master’s degree recognized in both Switzerland and Italy, enabling access to professional psychology pathways in both countries (subject to local licensing requirements).",
+  "specialisations": {
+   "lead": "",
+   "items": [],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "The programme consists of 120 ECTS over 4 semesters.",
+   "items": [],
+   "groups": {
+    "First Semester (USI – Switzerland)": [
+     "Students study core foundations such as:",
+     "Health Communication",
+     "Learning and Memory",
+     "Experimental Design and Psychological Data Analysis",
+     "Global and Public Health",
+     "Health Campaign Development and Evaluation",
+     "Electives + Language course (Italian/French/German optional)"
+    ],
+    "Second Semester (UniSR – Italy)": [
+     "Focus on advanced psychology and neuroscience:",
+     "Advanced Cognitive Psychology",
+     "Behavioural Neurosciences",
+     "Decision Making",
+     "Internal internship in psychology",
+     "External internship in healthcare/communication settings"
+    ],
+    "Third Semester (USI + UniSR)": [
+     "Focus on management, applied psychology, and research:",
+     "Advanced Research Design",
+     "Organizational Behavior",
+     "Accounting / Management modules",
+     "Further internships (Italy or Switzerland)"
+    ],
+    "Fourth Semester": [
+     "Final stage includes:",
+     "Advanced modelling in psychology",
+     "Health & clinical psychology modules",
+     "Social psychology",
+     "Master’s thesis (joint supervision USI & UniSR)",
+     "Before graduation, students also complete a professional qualification exam (Italy) depending on regulatory requirements."
+    ]
+   }
+  },
+  "highlights": [
+   "Joint degree between Switzerland (USI) and Italy (UniSR)",
+   "Strong integration of psychology, neuroscience, and communication",
+   "Focus on health behaviour change and public health communication",
+   "Multiple internships in Switzerland and Italy",
+   "Training in advanced research methods and statistics",
+   "Strong clinical and applied psychology orientation",
+   "Degree recognized in Switzerland, Italy, and EU psychology frameworks"
+  ],
+  "careers": {
+   "lead": "Graduates may work in:",
+   "roles": [
+    "Clinical psychology pathways (after licensing requirements)",
+    "Health communication and public health agencies",
+    "Hospitals and healthcare organizations",
+    "Behavioural research institutes",
+    "Marketing and consumer behaviour analysis",
+    "NGOs and international health organizations",
+    "Policy and health campaign development",
+    "Academic and research careers in psychology/neuroscience"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "Upon completion, students will be able to:",
+   "items": [
+    "Analyse human cognition and behaviour in health contexts",
+    "Design effective health communication strategies",
+    "Apply experimental and statistical research methods in psychology",
+    "Understand neurological and cognitive mechanisms of behaviour",
+    "Conduct applied psychological research in health settings",
+    "Develop interventions for behaviour change and public health improvement",
+    "Work across clinical, research, and communication environments"
+   ]
+  },
+  "admission": {
+   "lead": "Applicants typically need:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A Bachelor’s degree in Psychology (or closely related field)",
+    "Minimum required ECTS in psychology subjects (including statistics & research methods)",
+    "Proof of English proficiency (B2 level or higher, e.g., IELTS/TOEFL)",
+    "Academic transcripts and CV",
+    "Motivation letter (and sometimes recommendation letters)",
+    "Strong foundation in psychological theory and quantitative methods",
+    "Additional notes:",
+    "Admission is selective (limited number of students)",
+    "Strong background in statistics and research methods is required",
+    "Italian language learning is recommended for internships and professional licensing in Italy"
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "USI Tuition Fee",
+     "value": "Approx. CHF 4,000 per year (USI standard master tuition)"
+    },
+    {
+     "label": "Additional Costs",
+     "value": "Living costs in Switzerland & Italy (housing, insurance, transport, etc.)"
+    },
+    {
+     "label": "Other Fees",
+     "value": "May include application/admin fees depending on nationality"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "Università della Svizzera italiana (USI) + Università Vita-Salute San Raffaele (UniSR)"
+ },
+ {
+  "matchKeys": [
+   "masterofscienceinhealthmajorindigitalpublichealth",
+   "inhealthmajorindigitalpublichealth",
+   "masterofscienceinhealth",
+   "inhealth"
+  ],
+  "tokens": [
+   "digital",
+   "health",
+   "major",
+   "public",
+   "science"
+  ],
+  "docTitle": "Master of Science in Health",
+  "programmeName": "Master of Science in Health – Major in Digital Public Health",
+  "university": "Università della Svizzera italiana",
+  "degreeAwarded": "Master of Science (MSc) in Health",
+  "department": null,
+  "duration": "2 years (4 semesters)",
+  "credits": null,
+  "language": "English",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Lugano, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "Varies by intake and applicant type (typically Spring–Summer deadlines; selection is competitive and programme-specific)",
+  "internship": null,
+  "otherFacts": {
+   "Faculty": "Faculty of Biomedical Sciences",
+   "Institute": "Institute of Public Health (IPH)",
+   "ECTS Credits": "120 ECTS",
+   "Programme Type": "Interdisciplinary Master’s with specialization in Digital Public Health"
+  },
+  "about": "The Master of Science in Health – Major in Digital Public Health at USI is an interdisciplinary programme that combines public health, epidemiology, digital technologies, data science, and health policy.\n\nIt focuses on how digital transformation is reshaping health systems, disease prevention, health promotion, and healthcare delivery. Students learn to critically evaluate and use digital tools, health data, and technological innovations to improve population health outcomes.\n\nThe programme is part of USI’s broader Master in Health, which integrates knowledge from biomedical sciences, communication, economics, and social sciences to address modern health challenges. (usi.ch)",
+  "specialisations": {
+   "lead": "",
+   "items": [],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "The programme consists of 120 ECTS over 4 semesters, including coursework, electives, and applied projects. (usi.ch)",
+   "items": [],
+   "groups": {}
+  },
+  "highlights": [
+   "Strong focus on digital transformation in healthcare systems",
+   "Integration of public health + data science + policy",
+   "Training in epidemiology, health informatics, and AI in health",
+   "Field project + real-world public health experience",
+   "Thesis based on applied or research-oriented public health problems",
+   "Part of the Institute of Public Health (IPH), USI",
+   "The programme is designed to prepare students for modern roles in data-driven public health systems and digital health innovation."
+  ],
+  "careers": {
+   "lead": "Graduates may work in:",
+   "roles": [
+    "Public health agencies (national & international)",
+    "WHO and global health organizations",
+    "Health data analytics and epidemiology roles",
+    "Digital health companies and startups",
+    "Hospital and healthcare system management",
+    "Health policy and planning institutions",
+    "Research institutes and universities",
+    "NGOs working in global health and health technology"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completing the programme, students will be able to:",
+   "items": [
+    "Analyse population health using digital and epidemiological methods",
+    "Design and evaluate digital health interventions",
+    "Apply health data analytics and informatics tools",
+    "Understand health systems, policy, and governance",
+    "Evaluate risks and benefits of digital health technologies",
+    "Conduct independent research in public health",
+    "Translate data into evidence-based health decisions"
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally need:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A Bachelor’s degree (180 ECTS) in a relevant field such as:",
+    "Public health",
+    "Life sciences / biomedical sciences",
+    "Psychology or social sciences",
+    "Economics, data science, engineering, or related fields",
+    "Strong interest in public health and/or digital health systems",
+    "English proficiency (typically B2+ level or equivalent such as IELTS ~6.5) (usi.ch)",
+    "CV, motivation letter, and academic transcripts",
+    "Some quantitative or analytical background is highly recommended"
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "USI Master Tuition Fee",
+     "value": "~CHF 4,000 per year (approx.)"
+    },
+    {
+     "label": "Total Programme Cost",
+     "value": "~CHF 8,000 (2 years, excluding living costs)"
+    },
+    {
+     "label": "Additional Costs",
+     "value": "Housing, insurance, transport, study materials"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "Università della Svizzera italiana (USI)"
+ },
+ {
+  "matchKeys": [
+   "masterofscienceinhealthmajorinhealthcommunication",
+   "inhealthmajorinhealthcommunication",
+   "mshealthmajorinhealthcommunication"
+  ],
+  "tokens": [
+   "communication",
+   "health",
+   "major",
+   "science"
+  ],
+  "docTitle": "MS Health – Major in Health Communication",
+  "programmeName": "Master of Science in Health – Major in Health Communication",
+  "university": "Università della Svizzera italiana",
+  "degreeAwarded": "Master of Science (MSc) in Health",
+  "department": null,
+  "duration": "2 years (4 semesters)",
+  "credits": null,
+  "language": "English",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Lugano, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "Varies by intake and nationality (generally Spring–Summer; competitive admission)",
+  "internship": null,
+  "otherFacts": {
+   "Faculty": "Faculty of Communication, Culture and Society",
+   "Institute": "Institute of Communication and Public Policy",
+   "ECTS Credits": "120 ECTS",
+   "Programme Type": "Interdisciplinary Master’s programme"
+  },
+  "about": "The Master in Health – Major in Health Communication at USI is an interdisciplinary programme that focuses on how communication strategies influence health outcomes, behaviours, and public health policies.\n\nIt prepares students to design, manage, and evaluate health communication campaigns, working across public health systems, governments, NGOs, and private sector organisations.\n\nThe programme is part of USI’s Master in Health, where students choose a major after a shared foundational semester in public health, research methods, and health systems. (usi.ch)\n\nHealth communication is understood as the use of communication theory, evidence, and strategy to improve health behaviours and health systems at population level. (usi.ch)",
+  "specialisations": {
+   "lead": "",
+   "items": [],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "The programme consists of 120 ECTS over 4 semesters. (usi.ch)",
+   "items": [],
+   "groups": {}
+  },
+  "highlights": [
+   "Focus on health communication, behaviour change, and public health messaging",
+   "Strong integration of communication science + public health + policy",
+   "Training in social marketing, risk communication, and health campaigns",
+   "Elective tracks such as:",
+   "Cultural & Social Dimensions",
+   "Sustainability (usi.ch)",
+   "Strong industry exposure via field projects with hospitals, NGOs, and global organisations",
+   "Prepares students for both public sector and private sector communication roles"
+  ],
+  "careers": {
+   "lead": "Graduates may work in:",
+   "roles": [
+    "Public health communication agencies",
+    "Government health departments",
+    "NGOs and international organisations (e.g., WHO-related work)",
+    "Health campaign and marketing agencies",
+    "Hospitals and healthcare networks",
+    "Pharmaceutical and biotech companies",
+    "Health journalism and science communication",
+    "Digital health and behavioural strategy roles",
+    "Research institutes and universities"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completing the programme, students will be able to:",
+   "items": [
+    "Design and evaluate health communication strategies",
+    "Develop public health campaigns based on behavioural science",
+    "Apply qualitative and quantitative research methods",
+    "Analyse health information systems and communication risks",
+    "Understand policy, ethics, and regulation in health communication",
+    "Translate scientific health data into public-facing communication",
+    "Work in multicultural and interdisciplinary health environments"
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally need:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A Bachelor’s degree (180 ECTS) in relevant fields such as:",
+    "Communication sciences",
+    "Psychology",
+    "Sociology",
+    "Public health / health sciences",
+    "Economics, political science, or related disciplines (usi.ch)",
+    "Strong interest in health, communication, or behavioural science",
+    "English proficiency (B2+ level minimum; IELTS ~6.5 or equivalent)",
+    "CV, motivation letter, academic transcripts",
+    "Some quantitative or analytical background is preferred"
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "USI Tuition (approx.)",
+     "value": "~CHF 4,000 per year"
+    },
+    {
+     "label": "Total Programme Cost",
+     "value": "~CHF 8,000 (2 years)"
+    },
+    {
+     "label": "Additional Costs",
+     "value": "Living expenses in Switzerland (housing, insurance, transport)"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "Università della Svizzera italiana (USI)"
+ },
+ {
+  "matchKeys": [
+   "masterofscienceinmarketingandtransformativeeconomy",
+   "inmarketingandtransformativeeconomy",
+   "msmarketingandtransformativeeconomy"
+  ],
+  "tokens": [
+   "economy",
+   "marketing",
+   "science",
+   "transformative"
+  ],
+  "docTitle": "MS Marketing and Transformative Economy",
+  "programmeName": "Master of Science in Marketing and Transformative Economy",
+  "university": "Università della Svizzera italiana",
+  "degreeAwarded": "Master of Science (MSc)",
+  "department": null,
+  "duration": "2 years (4 semesters)",
+  "credits": null,
+  "language": "English",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Lugano, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "Typically Spring–Summer (varies by applicant category and selection round)",
+  "internship": null,
+  "otherFacts": {
+   "Faculty": "Faculty of Communication, Culture and Society (in collaboration with Faculty of Economics)",
+   "ECTS Credits": "120 ECTS",
+   "Programme Type": "Interdisciplinary Master’s programme"
+  },
+  "about": "The Master in Marketing and Transformative Economy (MMTE) is a modern and critical marketing programme that goes beyond traditional business-focused marketing. It explores how markets, consumption, and business practices are shaped by social, cultural, technological, and environmental transformations.\n\nThe programme trains students to understand marketing not only as a business tool, but also as a social system influencing society, sustainability, ethics, and consumer behaviour. It combines marketing, strategy, communication, economics, and social sciences with a strong focus on real-world transformation and societal impact. (search.usi.ch)",
+  "specialisations": {
+   "lead": "",
+   "items": [],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "The programme consists of 120 ECTS over 4 semesters. (usi.ch) Key courses include:",
+   "items": [
+    "Orthodox and Critical Perspectives in Marketing",
+    "Corporate Strategy",
+    "Digital Challenges in Marketing and Big Data",
+    "Qualitative Marketing Research and Data Analysis",
+    "Marketing Metrics and Social Impact Measurement",
+    "Business Communication Laws in the Digital Age (usi.ch)",
+    "Focus: Understanding marketing theory, strategy, and data-driven decision-making with a critical perspective.",
+    "Key courses include:",
+    "Market System Dynamics",
+    "Post-Growth Marketing",
+    "Critical Consumer Behaviour",
+    "Business Markets and Industrial Relations",
+    "Quantitative Marketing Research and Statistical Data Analysis",
+    "Economics of Well-being (usi.ch)",
+    "Focus: Consumer behaviour, sustainability, and economic systems beyond traditional growth models.",
+    "Students choose one thematic area (18 ECTS), such as:",
+    "Customer Experience and Value",
+    "Visual and Material Culture",
+    "Corporate Social Responsibility and the Common Good",
+    "Crossmedia, Transmedia and Multimodal Communication",
+    "Strategy and Entrepreneurship",
+    "Organisation and Human Resource Management",
+    "Cinema and Audiovisual Futures (usi.ch)",
+    "Focus: Personalised specialisation aligned with career interests.",
+    "Students choose one applied or academic pathway:",
+    "Field project (industry consulting project) or internship",
+    "Master’s thesis or professional skills modules (usi.ch)",
+    "Focus: Real-world application through consulting, internships, or research work."
+   ],
+   "groups": {}
+  },
+  "highlights": [
+   "Strong focus on ethical, sustainable, and transformative marketing",
+   "Combines economics + communication + sociology + management",
+   "Heavy use of real-world consulting projects and fieldwork",
+   "Emphasis on social impact, digital transformation, and consumer culture",
+   "Opportunity to specialise in areas like branding, CSR, media, or entrepreneurship",
+   "Designed for careers in both corporate and non-profit sectors"
+  ],
+  "careers": {
+   "lead": "Graduates typically work in:",
+   "roles": [
+    "Marketing and Brand Management",
+    "Digital Marketing and E-commerce",
+    "Consulting and Strategy Roles",
+    "Advertising and Media Agencies",
+    "Corporate Social Responsibility (CSR)",
+    "Market Research and Consumer Insights",
+    "Start-ups and Entrepreneurship",
+    "NGOs and international organisations",
+    "Public policy and sustainability-related roles (usi.ch)"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completing the programme, students will be able to:",
+   "items": [
+    "Analyse markets using both economic and cultural perspectives",
+    "Design marketing strategies with social and environmental impact",
+    "Conduct advanced qualitative and quantitative marketing research",
+    "Understand consumer behaviour in digital and global contexts",
+    "Develop sustainable and ethical business models",
+    "Manage real-world marketing and consulting projects",
+    "Apply critical thinking to modern marketing systems"
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally need:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A Bachelor’s degree (180 ECTS) in fields such as:",
+    "Business / Economics",
+    "Communication / Media Studies",
+    "Social Sciences",
+    "Marketing or related disciplines",
+    "Strong academic performance",
+    "English proficiency (typically B2–C1 level)",
+    "CV, motivation letter, and transcripts",
+    "Some analytical or research background is preferred"
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "USI Tuition Fee",
+     "value": "~CHF 4,000 per year"
+    },
+    {
+     "label": "Total Programme Cost",
+     "value": "~CHF 8,000 (2 years)"
+    },
+    {
+     "label": "Additional Costs",
+     "value": "Living expenses in Lugano, insurance, transport"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "Università della Svizzera italiana (USI)"
+ },
+ {
+  "matchKeys": [
+   "masterofscienceinmediamanagement",
+   "inmediamanagement",
+   "msmediamanagement"
+  ],
+  "tokens": [
+   "management",
+   "media",
+   "science"
+  ],
+  "docTitle": "MS Media Management",
+  "programmeName": "Master of Science in Media Management",
+  "university": "Università della Svizzera italiana",
+  "degreeAwarded": "Master of Science (MSc)",
+  "department": null,
+  "duration": "2 years (4 semesters)",
+  "credits": null,
+  "language": "English",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Lugano, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "Typically Spring–Summer (varies by applicant category and selection round)",
+  "internship": null,
+  "otherFacts": {
+   "Faculty": "Institute of Media and Journalism (IMeG), Faculty of Communication, Culture and Society",
+   "ECTS Credits": "120 ECTS",
+   "Programme Type": "Interdisciplinary Master’s programme"
+  },
+  "about": "The Master in Media Management (MMM) at USI prepares students to understand and manage the rapidly evolving global media and communication industry.\n\nIt focuses on how digital transformation, social media, streaming platforms, and AI-driven communication systems are reshaping journalism, advertising, entertainment, and corporate communication.\n\nThe programme combines media studies, economics, management, communication theory, and digital strategy, helping students understand both the creative and business sides of media industries. (usi.ch)\n\nStudents also gain exposure to real-world media environments through internships and collaborations with media companies, NGOs, government organisations, and international communication firms. (usi.ch)",
+  "specialisations": {
+   "lead": "",
+   "items": [],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "The programme consists of 120 ECTS over 4 semesters. (usi.ch) Key courses include:",
+   "items": [
+    "Communication Law",
+    "Media Economics and Policy",
+    "Journalism, Innovation & Datafication",
+    "Social Media Management",
+    "Swiss Media System",
+    "Platform Society",
+    "Transmedia Narratives",
+    "Orthodox and Critical Perspectives in Marketing",
+    "Focus: Understanding how modern media systems function economically, legally, and technologically.",
+    "Key courses include:",
+    "International Strategic Management",
+    "Reputation, Crisis and Media Industries",
+    "Strategies in Screen Industries",
+    "Environmental Management and Communication",
+    "Research Methods and Thesis Writing",
+    "Digital Archives",
+    "Argumentation in Media",
+    "Focus: Managing media organisations and understanding global media strategy and production systems.",
+    "Students select elective modules across areas such as:",
+    "Journalism and digital innovation",
+    "Media industries and entertainment",
+    "Communication strategy",
+    "Platform and data-driven media systems",
+    "Cross-media storytelling",
+    "Focus: Developing a personalised academic and professional focus in media industries.",
+    "Students complete one of the following:",
+    "Industry internship (TV, radio, media companies, NGOs, government, etc.)",
+    "Academic exchange semester at partner universities",
+    "Master’s thesis",
+    "Focus: Real-world application of media management knowledge in professional environments."
+   ],
+   "groups": {}
+  },
+  "highlights": [
+   "Strong focus on digital media transformation and platform economy",
+   "Integration of media, business, communication, and technology",
+   "Direct exposure to industry through internships and field projects",
+   "Study of global media giants and digital platforms (Netflix, social media ecosystems, etc.)",
+   "Opportunities in journalism, advertising, PR, and corporate communication",
+   "International, interdisciplinary learning environment"
+  ],
+  "careers": {
+   "lead": "Graduates typically work in:",
+   "roles": [
+    "Media companies (TV, radio, digital platforms)",
+    "Journalism and news organisations",
+    "Digital marketing and communication agencies",
+    "Corporate communication departments",
+    "Advertising and branding agencies",
+    "Social media strategy and content management",
+    "NGOs and international organisations",
+    "Entertainment and streaming industries",
+    "Public relations and crisis communication"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completing the programme, students will be able to:",
+   "items": [
+    "Analyse modern media ecosystems and platform economies",
+    "Manage digital communication strategies and media campaigns",
+    "Understand media law, policy, and regulation",
+    "Evaluate media business models in the digital age",
+    "Design and manage cross-media content strategies",
+    "Conduct media research using qualitative and quantitative methods",
+    "Work effectively in global media organisations"
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally need:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A Bachelor’s degree (180 ECTS) in:",
+    "Communication sciences",
+    "Media studies",
+    "Journalism",
+    "Social sciences",
+    "Economics or related fields",
+    "Strong academic performance",
+    "English proficiency (B2–C1 level)",
+    "CV, motivation letter, academic transcripts",
+    "Interest in media, communication, or digital industries"
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "USI Tuition Fee",
+     "value": "~CHF 4,000 per year"
+    },
+    {
+     "label": "Total Programme Cost",
+     "value": "~CHF 8,000 (2 years)"
+    },
+    {
+     "label": "Additional Costs",
+     "value": "Living expenses in Lugano, insurance, transport"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "Università della Svizzera italiana (USI)"
+ },
+ {
+  "matchKeys": [
+   "masterofscienceineconomics",
+   "ineconomics"
+  ],
+  "tokens": [
+   "economics",
+   "science"
+  ],
+  "docTitle": "Master of Science in Economics",
+  "programmeName": "Master of Science in Economics",
+  "university": "Università della Svizzera italiana",
+  "degreeAwarded": "Master of Science (MSc) in Economics",
+  "department": null,
+  "duration": "2 years (3–4 semesters depending on track)",
+  "credits": null,
+  "language": "English",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Lugano, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "April 30 (non-EU candidates) / June 30 (general deadline)",
+  "internship": null,
+  "otherFacts": {
+   "Faculty": "Faculty of Economics",
+   "ECTS Credits": "90–120 ECTS",
+   "Programme Type": "Advanced theoretical + applied economics Master’s programme"
+  },
+  "about": "The Master in Economics (ME) at USI is a rigorous and internationally oriented programme designed to train students in advanced economic theory, quantitative methods, and applied policy analysis.\n\nIt prepares graduates to analyse and solve real-world economic problems at national and international levels, especially in areas such as:\n\nPublic policy\n\nCentral banking\n\nDevelopment economics\n\nInternational trade\n\nLabour markets\n\nFinancial and data-driven economic analysis (usi.ch)\n\nThe programme combines microeconomics, macroeconomics, econometrics, and applied economics, with strong emphasis on data-driven decision-making and policy evaluation. (usi.ch)",
+  "specialisations": {
+   "lead": "",
+   "items": [],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "The programme is flexible and usually offered in 90 ECTS (standard track) or 120 ECTS (extended track). Students build strong analytical foundations in:",
+   "items": [
+    "Microeconomics I & II",
+    "Macroeconomics I & II",
+    "Econometrics I & II",
+    "Political Economy & Public Finance",
+    "Quantitative economic modelling",
+    "genui{\"economics_markets_learning_block_staging\":{\"type_id\":\"SUPPLY_AND_DEMAND\"}}",
+    "Focus: Understanding how markets, policy, and economic agents interact in equilibrium.",
+    "Students choose electives and applied fields such as:",
+    "Labour Economics and Policy",
+    "Development Economics",
+    "Public Policy and Welfare Economics",
+    "Industrial Organisation",
+    "Trade and Globalisation",
+    "Health and Pension Economics",
+    "Data Science for Economists (coding & programming track)",
+    "Students may choose between two minors:",
+    "Public Policy Minor (policy + institutions + regulation)",
+    "Data Science Minor (programming + econometrics + machine learning tools)"
+   ],
+   "groups": {}
+  },
+  "highlights": [
+   "Strong training in microeconomics, macroeconomics, and econometrics",
+   "Very quantitative and research-oriented",
+   "Option to specialise in policy or data science",
+   "Exposure to real-world economic policy problems",
+   "Internship opportunities in public and private sector institutions",
+   "Pathway to PhD in Economics or Finance",
+   "International faculty and small-class teaching environment"
+  ],
+  "careers": {
+   "lead": "Graduates typically work in:",
+   "roles": [
+    "Central banks (policy analyst, economist roles)",
+    "Government ministries and public policy institutions",
+    "International organisations (IMF, World Bank, OECD)",
+    "Economic consulting firms",
+    "Data science / analytics roles",
+    "Research institutes and think tanks",
+    "Financial sector (risk, macro analysis)",
+    "PhD / academic careers"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completing the programme, students will be able to:",
+   "items": [
+    "Model and analyse economic systems using advanced theory",
+    "Evaluate public policies using econometric tools",
+    "Conduct independent economic research",
+    "Apply data science methods to economic problems",
+    "Interpret macroeconomic and microeconomic dynamics",
+    "Support evidence-based policy decision-making"
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally need:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A Bachelor’s degree (180 ECTS) in:",
+    "Economics",
+    "Business / Business Economics",
+    "Quantitative fields (mathematics, engineering, statistics, etc.)",
+    "Strong background in:",
+    "Microeconomics",
+    "Macroeconomics",
+    "Econometrics / Mathematics",
+    "English proficiency (B2+ / IELTS ~6.5 or equivalent)",
+    "CV, motivation letter, academic transcripts",
+    "Strong quantitative ability is highly preferred",
+    "Admissions are selective and evaluated case-by-case for non-standard backgrounds. (usi.ch)"
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "USI Tuition Fee",
+     "value": "~CHF 4,000 per year"
+    },
+    {
+     "label": "Total Programme Cost",
+     "value": "~CHF 6,000–8,000 (depending on 90 or 120 ECTS track)"
+    },
+    {
+     "label": "Additional Costs",
+     "value": "Living expenses in Lugano, insurance, transport"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "Università della Svizzera italiana (USI)"
+ },
+ {
+  "matchKeys": [
+   "masterofscienceinfinance",
+   "infinance"
+  ],
+  "tokens": [
+   "finance",
+   "science"
+  ],
+  "docTitle": "Master of Science in Finance",
+  "programmeName": "Master of Science in Finance",
+  "university": "Università della Svizzera italiana",
+  "degreeAwarded": "Master of Science (MSc) in Finance",
+  "department": null,
+  "duration": "2 years (90–120 ECTS depending on track)",
+  "credits": null,
+  "language": "English",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Lugano, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "30 April (non-EU candidates), 30 June (EU/Swiss candidates)",
+  "internship": null,
+  "otherFacts": {
+   "Faculty": "Faculty of Economics",
+   "ECTS Credits": "90–120 ECTS",
+   "Programme Type": "Quantitative + applied finance Master’s programme"
+  },
+  "about": "The Master in Finance (MiF) at USI is a highly quantitative and career-oriented programme designed to prepare students for careers in banking, investment management, fintech, risk management, and financial analytics.\n\nIt combines theoretical finance, econometrics, programming, and real-world financial applications, and is closely aligned with industry needs in Switzerland’s strong financial sector. (Università della Svizzera italiana)\n\nStudents gain skills in:\n\nFinancial markets and instruments\n\nPortfolio management\n\nRisk management\n\nFinancial modelling\n\nData analytics and programming\n\nBanking regulation and fintech systems (USI)",
+  "specialisations": {
+   "lead": "",
+   "items": [],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "The programme is structured around three specialisation tracks (minors): (Università della Svizzera italiana)",
+   "items": [
+    "Students start with common foundational courses in:",
+    "Finance fundamentals",
+    "Statistics",
+    "Accounting",
+    "Programming (Python-based tools)",
+    "Econometrics",
+    "genui{\"finance_accounting_operations_learning_block_staging\":{\"type_id\":\"PRESENT_VALUE_DISCOUNTING\",\"content\":\"PV = \\frac{FV}{(1 + r)^n}\"}}",
+    "Focus: Understanding how future cash flows are valued in today’s terms, which is the basis of all investment decisions.",
+    "Students move into their chosen minor and electives such as:",
+    "Advanced portfolio theory",
+    "Financial econometrics",
+    "Banking regulation",
+    "Machine learning for finance",
+    "Crypto-assets and fintech systems",
+    "Risk management systems",
+    "Students may also choose:",
+    "Internship (industry experience)",
+    "Field project (consulting with financial firms)",
+    "Master’s thesis (research track)"
+   ],
+   "groups": {
+    "1. Quantitative Finance": [
+     "Mathematical finance",
+     "Financial engineering",
+     "Risk modelling",
+     "Derivatives pricing"
+    ],
+    "2. Banking and Finance": [
+     "Corporate finance",
+     "Banking systems",
+     "Asset management",
+     "Financial institutions"
+    ],
+    "3. Digital Finance": [
+     "Fintech systems",
+     "Cryptocurrencies",
+     "Data-driven finance",
+     "Financial technology platforms"
+    ]
+   }
+  },
+  "highlights": [
+   "Accredited by the Swiss Finance Institute (SFI)",
+   "Strong industry connections in Swiss banking sector",
+   "High focus on quantitative and data-driven finance",
+   "Optional internship and thesis pathways",
+   "Small class size and international faculty",
+   "Strong reputation in Switzerland (especially Ticino & finance sector) (Università della Svizzera italiana)",
+   "Flexible 90–120 ECTS structure depending on career goal (Università della Svizzera italiana)"
+  ],
+  "careers": {
+   "lead": "Graduates typically work in:",
+   "roles": [
+    "Investment banking",
+    "Asset management",
+    "Risk management",
+    "Financial consulting",
+    "Fintech companies",
+    "Central banks and financial regulators",
+    "Data analytics / financial modelling roles",
+    "Trading and portfolio management"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completing the programme, students will be able to:",
+   "items": [
+    "Value financial assets using quantitative models",
+    "Analyse financial markets and risks",
+    "Build financial models using programming tools",
+    "Understand banking and regulatory systems",
+    "Apply econometrics and data science in finance",
+    "Make investment and portfolio decisions using theory + data"
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally need:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A Bachelor’s degree (180 ECTS) in:",
+    "Economics",
+    "Finance",
+    "Business / Management",
+    "Mathematics / Engineering / Quantitative fields",
+    "Strong background in:",
+    "Mathematics",
+    "Statistics",
+    "Economics",
+    "English proficiency (B2–C1 level)",
+    "CV, motivation letter, transcripts",
+    "GRE/GMAT may be required in some cases (especially non-EU backgrounds) (Università della Svizzera italiana)",
+    "Selection is competitive and based on:",
+    "Academic performance",
+    "Quantitative background",
+    "Motivation letter",
+    "CV and experience",
+    "Test scores (if required)"
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "USI Tuition Fee",
+     "value": "~CHF 4,000 per year"
+    },
+    {
+     "label": "Total Programme Cost",
+     "value": "~CHF 6,000–8,000 (depending on 90/120 ECTS path)"
+    },
+    {
+     "label": "Additional Costs",
+     "value": "Living expenses, insurance, transport"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "Università della Svizzera italiana (USI)"
+ },
+ {
+  "matchKeys": [
+   "masterofscienceinmanagement",
+   "inmanagement"
+  ],
+  "tokens": [
+   "management",
+   "science"
+  ],
+  "docTitle": "Master of Science in Management",
+  "programmeName": "Master of Science in Management",
+  "university": "Università della Svizzera italiana",
+  "degreeAwarded": "Master of Science (MSc) in Management",
+  "department": null,
+  "duration": "2 years (4 semesters)",
+  "credits": null,
+  "language": "English",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Lugano, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "Typically Spring–Summer (selection rounds: Feb / Apr / Jun deadlines)",
+  "internship": null,
+  "otherFacts": {
+   "Faculty": "Faculty of Economics",
+   "ECTS Credits": "120 ECTS",
+   "Programme Type": "General + specialised management Master’s programme"
+  },
+  "about": "The Master in Management (MiM) at USI is a broad, internationally oriented programme designed to prepare students for careers in business, consulting, entrepreneurship, and organisational leadership.\n\nIt focuses on understanding how modern organisations operate across different contexts, from start-ups to multinational corporations, and how managers make strategic, financial, and operational decisions.\n\nThe programme is both theoretical and applied, combining management theory with case studies, group work, and real-world business projects. (USI)\n\nA key feature is its interdisciplinary intake, meaning students can come from economics, business, engineering, or other backgrounds and are brought to a common managerial foundation.",
+  "specialisations": {
+   "lead": "",
+   "items": [],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "The programme consists of 120 ECTS over 4 semesters. (Università della Svizzera italiana) Students follow foundational courses depending on background:",
+   "items": [
+    "Corporate Finance Essentials",
+    "Industrial Organization",
+    "Managerial Economics",
+    "Financial Accounting (for non-business backgrounds)",
+    "Organizational Behavior",
+    "Corporate Strategy",
+    "Marketing Perspectives",
+    "Focus: Building core business and management foundations.",
+    "Key courses include:",
+    "Business Analytics",
+    "Business Dynamics",
+    "Entrepreneurship: Theory and Practice",
+    "Advanced Corporate Strategy",
+    "Data-driven decision-making tools",
+    "Focus: Analytical and strategic thinking in business environments.",
+    "Students choose one of three specialization tracks:",
+    "Strategy and Entrepreneurship",
+    "Organization and Human Resources Management",
+    "Socially Responsible Management",
+    "Each track includes focused courses (18 ECTS) to build expertise in a chosen career direction.",
+    "Students complete:",
+    "Master’s thesis or",
+    "Internship in industry or",
+    "Applied field project with companies",
+    "Focus: Real-world application of management knowledge."
+   ],
+   "groups": {}
+  },
+  "highlights": [
+   "Strong general management foundation",
+   "Flexible entry for students from different academic backgrounds",
+   "Specialisation in:",
+   "Entrepreneurship",
+   "HR and organisational behaviour",
+   "Sustainable and responsible management",
+   "Case study and project-based learning approach",
+   "Exposure to real business environments and consulting-style projects",
+   "Prepares students for both corporate and startup careers"
+  ],
+  "careers": {
+   "lead": "Graduates typically work in:",
+   "roles": [
+    "Management consulting",
+    "Business development",
+    "Corporate strategy roles",
+    "Human resources management",
+    "Entrepreneurship / startups",
+    "Marketing and operations roles",
+    "International organisations",
+    "Project management"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completing the programme, students will be able to:",
+   "items": [
+    "Understand and manage organisational processes",
+    "Analyse business problems using economic and strategic tools",
+    "Make data-driven managerial decisions",
+    "Develop and implement business strategies",
+    "Lead teams and manage organisational change",
+    "Apply management concepts in real-world contexts"
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally need:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A Bachelor’s degree (180 ECTS) in:",
+    "Business / Economics (preferred but not required)",
+    "Engineering, social sciences, or related fields",
+    "Strong academic performance",
+    "English proficiency (B2–C1 level)",
+    "CV, motivation letter, transcripts",
+    "Some quantitative or analytical background is helpful",
+    "Selection is competitive (limited intake) and based on academic record and motivation. (Università della Svizzera italiana)"
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "USI Tuition Fee",
+     "value": "~CHF 4,000 per year"
+    },
+    {
+     "label": "Total Programme Cost",
+     "value": "~CHF 8,000 (2 years)"
+    },
+    {
+     "label": "Additional Costs",
+     "value": "Living expenses in Lugano, insurance, transport"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "Università della Svizzera italiana (USI)"
+ },
+ {
+  "matchKeys": [
+   "masterofscienceinartificialintelligence",
+   "inartificialintelligence",
+   "msartificialintelligence"
+  ],
+  "tokens": [
+   "artificial",
+   "intelligence",
+   "science"
+  ],
+  "docTitle": "MS Artificial Intelligence",
+  "programmeName": "Master of Science in Artificial Intelligence",
+  "university": "Università della Svizzera italiana",
+  "degreeAwarded": "Master of Science (MSc) in Artificial Intelligence",
+  "department": null,
+  "duration": "2 years (4 semesters)",
+  "credits": null,
+  "language": "English",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Lugano, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "Typically Spring–Summer (varies by nationality and round)",
+  "internship": null,
+  "otherFacts": {
+   "Faculty": "Faculty of Informatics + IDSIA (Swiss AI Lab)",
+   "ECTS Credits": "120 ECTS",
+   "Programme Type": "Highly technical, research-oriented AI Master’s programme"
+  },
+  "about": "The Master in Artificial Intelligence (AI) at USI is a highly technical and research-intensive programme jointly run by the Faculty of Informatics and the Swiss AI Lab IDSIA, one of Europe’s leading AI research institutes.\n\nIt focuses on building intelligent systems capable of learning, reasoning, perception, and decision-making using modern AI techniques. The programme is strongly aligned with cutting-edge research in machine learning, deep learning, robotics, computer vision, and intelligent systems. (Università della Svizzera italiana)\n\nStudents are trained to design AI systems used in:\n\nautonomous systems and robotics\n\ncomputer vision (image recognition, object detection)\n\nnatural language processing\n\ndata mining and predictive systems\n\nintelligent decision-making systems",
+  "specialisations": {
+   "lead": "",
+   "items": [],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "The programme consists of 120 ECTS over 4 semesters with a strong mix of core AI theory, lab work, and electives. (Università della Svizzera italiana) Key courses include:",
+   "items": [
+    "Machine Learning",
+    "Algorithms & Complexity",
+    "Deep Learning Lab",
+    "Numerical Algorithms",
+    "Electives",
+    "Focus: Mathematical foundations + introduction to machine learning and neural networks.",
+    "Key courses include:",
+    "Computer Vision & Pattern Recognition",
+    "Data Analytics",
+    "Robotics",
+    "Stochastic Methods",
+    "Electives",
+    "Focus: Building real AI systems for perception, prediction, and robotics.",
+    "Key courses include:",
+    "Graph Deep Learning",
+    "Natural Language Processing",
+    "Advanced Machine Learning Topics",
+    "Master Thesis (start)",
+    "Electives",
+    "Focus: Deep specialization in modern AI domains like NLP and graph learning.",
+    "Key courses include:",
+    "Advanced Topics in Machine Learning",
+    "Master Thesis continuation",
+    "Electives (e.g., AI software testing, bioinformatics, high-performance computing)",
+    "Focus: Research-level specialization and thesis completion."
+   ],
+   "groups": {}
+  },
+  "highlights": [
+   "One of the most technical USI Master’s programmes",
+   "Strong collaboration with IDSIA (world-class AI research lab)",
+   "Heavy focus on math, algorithms, and machine learning theory",
+   "Strong lab-based training with real datasets and robotics systems",
+   "Direct pathway to PhD and AI research careers",
+   "Exposure to cutting-edge AI research environments",
+   "Strong industry relevance in global AI job market"
+  ],
+  "careers": {
+   "lead": "Graduates typically work in:",
+   "roles": [
+    "Machine Learning Engineer",
+    "AI Researcher (PhD pathway common)",
+    "Data Scientist",
+    "Computer Vision Engineer",
+    "Robotics Engineer",
+    "NLP Engineer",
+    "AI Software Developer",
+    "Quantitative/algorithmic roles in tech and finance"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completing the programme, students will be able to:",
+   "items": [
+    "Design and train advanced machine learning models",
+    "Build AI systems for vision, language, and robotics",
+    "Apply optimization and probabilistic methods",
+    "Develop intelligent decision-making systems",
+    "Work with large-scale data and AI architectures",
+    "Conduct independent AI research (thesis-level)"
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally need:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A Bachelor’s degree (180 ECTS) in:",
+    "Computer Science (preferred)",
+    "Informatics",
+    "Software Engineering",
+    "Mathematics / Engineering / Physics (if strong CS background)",
+    "Strong background in:",
+    "Programming (Python/C++)",
+    "Algorithms & Data Structures",
+    "Mathematics (linear algebra, calculus, probability)",
+    "English proficiency (B2+ / IELTS ~6.5 or equivalent) (Università della Svizzera italiana)",
+    "CV, motivation letter, transcripts",
+    "Important: This is a selective and mathematically heavy programme, not suitable for non-technical backgrounds."
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "USI Tuition Fee",
+     "value": "~CHF 4,000 per year"
+    },
+    {
+     "label": "Total Programme Cost",
+     "value": "~CHF 8,000 (2 years)"
+    },
+    {
+     "label": "Additional Costs",
+     "value": "Living expenses in Lugano, insurance, transport"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "Università della Svizzera italiana (USI)"
+ },
+ {
+  "matchKeys": [
+   "masterofscienceindatascience",
+   "indatascience"
+  ],
+  "tokens": [
+   "data",
+   "science"
+  ],
+  "docTitle": "Master of Science in Data Science",
+  "programmeName": "Master of Science in Data Science",
+  "university": "Università della Svizzera italiana",
+  "degreeAwarded": "Master of Science (MSc) in Data Science",
+  "department": null,
+  "duration": "2 years (4 semesters)",
+  "credits": null,
+  "language": "English",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Lugano, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "Typically April–June (varies by applicant category)",
+  "internship": null,
+  "otherFacts": {
+   "Faculty": "Faculty of Informatics",
+   "ECTS Credits": "120 ECTS",
+   "Programme Type": "Highly technical, computational + AI-focused Master’s programme"
+  },
+  "about": "The Master in Data Science (MDS) at USI is a highly technical and interdisciplinary programme that focuses on extracting knowledge from large and complex datasets using statistics, machine learning, and high-performance computing.\n\nIt prepares students to design and implement data-driven models, algorithms, and scalable computing systems used in modern AI, scientific computing, and industry-level analytics. (Università della Svizzera italiana)\n\nThe programme is closely linked to advanced computational science and AI research, and it includes a strong component of mathematical modelling, programming, and large-scale data analysis systems. (Università della Svizzera italiana)",
+  "specialisations": {
+   "lead": "Students can choose between:",
+   "items": [
+    "High-Performance Computing (HPC)",
+    "Statistical Modelling & Machine Learning / Data Science track",
+    "These allow focus on either:",
+    "Large-scale computing systems",
+    "Or advanced statistical/AI modelling"
+   ],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "The programme is 120 ECTS over 4 semesters, combining core technical foundations with advanced specialisation. (Università della Svizzera italiana) Core subjects include:",
+   "items": [
+    "Introduction to Data Science",
+    "Introduction to Programming (Python)",
+    "Numerical Algorithms",
+    "High-Performance Computing",
+    "Mathematical foundations (ODEs, Fourier analysis, approximation methods)",
+    "genui{\"biology_cellular_molecular_metabolism_learning_block_staging\":{\"type_id\":\"DIFFUSION\"}}",
+    "Focus: Understanding how data “flows” through systems — from raw input to structured information — and building computational foundations.",
+    "Key subjects include:",
+    "Machine Learning",
+    "Advanced Topics in Machine Learning",
+    "Graphical Models and Network Science",
+    "Stochastic Methods",
+    "Computer Vision & Pattern Recognition",
+    "Graph Deep Learning",
+    "Focus: Learning how algorithms extract patterns, relationships, and predictions from data.",
+    "Students deepen expertise through electives such as:",
+    "Deep Learning Lab",
+    "Software Atelier (Simulation & Supercomputing)",
+    "Graph Deep Learning",
+    "Machine Learning (advanced modules)",
+    "Distributed systems / computational science electives",
+    "Includes:",
+    "Master’s thesis (major research project)",
+    "Applied topics such as:",
+    "Fraud detection analytics",
+    "Social network analysis",
+    "Bioinformatics",
+    "Computational biology",
+    "Optional industry or research collaboration"
+   ],
+   "groups": {}
+  },
+  "highlights": [
+   "Strong focus on AI, machine learning, and computational science",
+   "One of the most mathematically intensive USI programmes",
+   "Strong integration with IDSIA (Swiss AI research lab ecosystem)",
+   "Training in Python, algorithms, numerical methods, and HPC",
+   "Research-oriented thesis with real datasets or industrial problems",
+   "Strong pathway to AI/ML jobs or PhD research"
+  ],
+  "careers": {
+   "lead": "Graduates typically work in:",
+   "roles": [
+    "Data Scientist",
+    "Machine Learning Engineer",
+    "AI Researcher",
+    "Data Engineer",
+    "Computational Scientist",
+    "Quantitative Analyst (finance/tech)",
+    "Research roles in universities or labs",
+    "AI/analytics roles in tech companies"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completing the programme, students will be able to:",
+   "items": [
+    "Build machine learning and AI models from scratch",
+    "Design scalable data systems and algorithms",
+    "Apply statistical and computational methods to real data",
+    "Work with high-performance computing systems",
+    "Analyse complex datasets in science, finance, and industry",
+    "Conduct independent research in data science or AI"
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally need:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A Bachelor’s degree (180 ECTS) in:",
+    "Computer Science",
+    "Mathematics",
+    "Physics",
+    "Engineering (Electrical, Mechanical, etc.)",
+    "Statistics or related quantitative fields",
+    "Strong background in:",
+    "Mathematics (linear algebra, calculus, probability)",
+    "Programming (preferably Python/C++)",
+    "English proficiency (B2+ / IELTS ~6.5 or equivalent) (Università della Svizzera italiana)",
+    "CV, motivation letter, transcripts",
+    "⚠️ Students from non-CS backgrounds may need additional preparation or bridging courses."
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "USI Tuition Fee",
+     "value": "~CHF 4,000 per year"
+    },
+    {
+     "label": "Total Programme Cost",
+     "value": "~CHF 8,000 (2 years)"
+    },
+    {
+     "label": "Additional Costs",
+     "value": "Living expenses, insurance, transport"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "Università della Svizzera italiana (USI)"
+ },
+ {
+  "matchKeys": [
+   "masterofscienceinmanagementandinformaticsmmi",
+   "inmanagementandinformaticsmmi",
+   "masterofscienceinmanagementandinformatics",
+   "inmanagementandinformatics",
+   "msmanagementandinformatics"
+  ],
+  "tokens": [
+   "informatics",
+   "management",
+   "science"
+  ],
+  "docTitle": "MS Management and Informatics",
+  "programmeName": "Master of Science in Management and Informatics (MMI)",
+  "university": "Università della Svizzera italiana",
+  "degreeAwarded": "Master of Science (MSc) in Management and Informatics",
+  "department": null,
+  "duration": "2 years (4 semesters)",
+  "credits": null,
+  "language": "English",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Lugano, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "Typically April–June (varies by applicant category and round)",
+  "internship": null,
+  "otherFacts": {
+   "Faculty": "Faculty of Economics + Faculty of Informatics",
+   "ECTS Credits": "120 ECTS",
+   "Programme Type": "Interdisciplinary programme (Business + IT / Informatics)"
+  },
+  "about": "The Master in Management and Informatics (MMI) at USI is a bridge programme between business and technology.\n\nIt is designed for students who want to understand both:\n\nhow modern organisations function (management, strategy, finance, operations)\nAND\n\nhow information systems, software, and digital technologies work (informatics, data systems, programming)\n\nThe programme solves a real industry problem: companies need professionals who can translate between technical IT teams and business decision-makers. (Università della Svizzera italiana)\n\nIt prepares graduates to manage digital transformation, enterprise systems, IT projects, and data-driven organisations. (Università della Svizzera italiana)",
+  "specialisations": {
+   "lead": "",
+   "items": [],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "The programme consists of 120 ECTS over 4 semesters with two entry tracks:",
+   "items": [
+    "Informatics Track (for CS / engineering / math backgrounds)",
+    "Management Track (for business / economics backgrounds)",
+    "Both tracks converge in advanced interdisciplinary courses.",
+    "Key subjects include:",
+    "Business Intelligence & Analytics",
+    "Business Process Modeling & Management",
+    "Operations Management",
+    "Entrepreneurship",
+    "Business Dynamics",
+    "Information Security (elective option)",
+    "Robotics / NLP / Software testing (electives)",
+    "Focus: Connecting IT systems with real business decision-making.",
+    "Students can choose from:",
+    "Machine Learning (MSc level)",
+    "Distributed Systems",
+    "System Security",
+    "User Experience Design",
+    "Innovation & Digital Transformation",
+    "Mobile & Wearable Computing",
+    "Organizational Design",
+    "Service Design & Marketing",
+    "Focus: Deep specialization in digital systems + business innovation.",
+    "Students complete:",
+    "Master’s thesis (research track) OR",
+    "Field project with a company (industry track)",
+    "Optional electives depending on track"
+   ],
+   "groups": {
+    "Management Track focus:": [
+     "Databases",
+     "Enterprise Information Systems",
+     "Programming (Python)",
+     "Fundamentals of Informatics",
+     "Project Management",
+     "Enterprise Information Systems Modeling"
+    ],
+    "Informatics Track focus:": [
+     "Corporate Strategy",
+     "Financial Accounting",
+     "Managerial Accounting",
+     "Marketing perspectives",
+     "Project Management",
+     "Focus: Building missing foundations depending on your background."
+    ]
+   }
+  },
+  "highlights": [
+   "Strong business + computer science hybrid degree",
+   "Focus on digital transformation and enterprise IT systems",
+   "Ideal for roles that combine tech + management",
+   "Real company field projects (hands-on industry exposure)",
+   "Strong preparation for consulting and IT management roles",
+   "Suitable for students from either:",
+   "Business background → learn IT",
+   "IT background → learn management"
+  ],
+  "careers": {
+   "lead": "Graduates typically work in:",
+   "roles": [
+    "IT Project Manager",
+    "Business Analyst",
+    "Technology Consultant",
+    "Digital Transformation Manager",
+    "ERP / Enterprise Systems Specialist",
+    "Product Manager (tech companies)",
+    "Data-driven business roles",
+    "Consulting firms (IT + strategy hybrid roles)",
+    "Corporate innovation departments"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completion, students can:",
+   "items": [
+    "Manage IT projects in real organisations",
+    "Understand enterprise software systems",
+    "Analyse business problems using data systems",
+    "Bridge communication between IT and business teams",
+    "Design and evaluate digital transformation strategies",
+    "Work in cross-functional international teams"
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally need:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A Bachelor’s degree (180 ECTS) in:",
+    "Informatics / Computer Science",
+    "Economics / Business / Management",
+    "Engineering / Mathematics",
+    "Depending on background:",
+    "Missing foundational courses may be required (bridging) (Università della Svizzera italiana)",
+    "English proficiency (B2+ / IELTS ~6.5 equivalent)",
+    "CV, motivation letter, transcripts"
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "USI Tuition Fee",
+     "value": "~CHF 4,000 per year"
+    },
+    {
+     "label": "Total Programme Cost",
+     "value": "~CHF 8,000 (2 years)"
+    },
+    {
+     "label": "Additional Costs",
+     "value": "Living expenses in Lugano, insurance, transport"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "Università della Svizzera italiana (USI)"
+ },
+ {
+  "matchKeys": [
+   "masterofscienceinsoftwareengineeringwithai",
+   "insoftwareengineeringwithai",
+   "mssoftwareengineering"
+  ],
+  "tokens": [
+   "engineering",
+   "science",
+   "software",
+   "with"
+  ],
+  "docTitle": "MS Software Engineering",
+  "programmeName": "Master of Science in Software Engineering with AI",
+  "university": "Università della Svizzera italiana",
+  "degreeAwarded": "Master of Science (MSc) in Software Engineering with AI",
+  "department": null,
+  "duration": "2 years (4 semesters)",
+  "credits": null,
+  "language": "English",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Lugano, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "Typically April–June (varies by applicant category)",
+  "internship": null,
+  "otherFacts": {
+   "Faculty": "Faculty of Informatics",
+   "Institute": "Software Institute (USI)",
+   "ECTS Credits": "120 ECTS",
+   "Programme Type": "Advanced Software Engineering + Artificial Intelligence"
+  },
+  "about": "The Master in Software Engineering with AI (MAISE) is a highly technical programme designed to train students to build large-scale, complex, AI-powered software systems.\n\nIt focuses on how modern software is no longer just “code”, but a combination of:\n\nsoftware systems\n\ndata pipelines\n\nmachine learning models\n\nAI-assisted development tools\n\nThe programme prepares students to use AI in three key ways:\n\nAI for software development (e.g., code generation, GitHub Copilot-style tools)\n\nAI as part of software systems (embedding ML models into applications)\n\nAI for software engineering tasks (testing, debugging, optimisation) (Università della Svizzera italiana)\n\nIt is closely linked to the USI Software Institute, which is known for research in scalable systems and software architecture.",
+  "specialisations": {
+   "lead": "",
+   "items": [],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "The programme consists of 120 ECTS over 4 semesters and is split into four main components: Software Engineering, AI, Electives, and Master’s Thesis. (Università della Svizzera italiana) Key subjects include:",
+   "items": [
+    "Data Design & Modeling",
+    "Software Design & Modeling",
+    "Programming Styles",
+    "Software Architecture basics",
+    "Domain-Specific Languages",
+    "Design 101 (project-based learning)",
+    "Electives may include:",
+    "Advanced Java Programming",
+    "Distributed Systems",
+    "High-Performance Computing",
+    "Mobile & Wearable Computing",
+    "Focus: Strong software engineering foundations + system design thinking.",
+    "Key subjects include:",
+    "Machine Learning for Software Engineering",
+    "Software Analysis",
+    "Software Architecture",
+    "Visual Analytics",
+    "Software Quality & Testing",
+    "Security aspects of ML",
+    "Focus: Connecting AI with real software development processes.",
+    "Key subjects include:",
+    "AI-Based Software Testing",
+    "Natural Language Processing for Software Engineering",
+    "Neural Code Analysis",
+    "Software Performance",
+    "Software Engineering Research Seminar",
+    "Electives continue (systems, security, distributed computing, etc.)",
+    "Focus: Advanced AI applications in coding, testing, and system optimisation.",
+    "Full-time research thesis (30 ECTS)",
+    "Conducted within a USI research group",
+    "Strong emphasis on:",
+    "AI-driven software systems",
+    "large-scale system engineering",
+    "real-world software + AI integration"
+   ],
+   "groups": {}
+  },
+  "highlights": [
+   "One of the most industry-relevant AI + software hybrid degrees",
+   "Strong focus on real-world large-scale software systems",
+   "Heavy use of AI in software engineering workflows",
+   "Project-based learning (ateliers and labs)",
+   "Strong research environment via Software Institute",
+   "High relevance for modern tech jobs (AI + backend + systems)"
+  ],
+  "careers": {
+   "lead": "Graduates typically work in:",
+   "roles": [
+    "Software Engineer (advanced / AI-integrated systems)",
+    "Machine Learning Engineer (applied systems focus)",
+    "Backend / Systems Engineer",
+    "AI Software Developer",
+    "DevOps / MLOps Engineer",
+    "Software Architect",
+    "Tech Consultant (AI + systems)",
+    "Research Engineer / PhD track"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completing the programme, students will be able to:",
+   "items": [
+    "Design large-scale software systems",
+    "Integrate AI models into production software",
+    "Use AI tools to improve development workflows",
+    "Build and test complex distributed systems",
+    "Analyse software performance and scalability",
+    "Apply machine learning in software engineering contexts",
+    "Conduct research in AI-driven software systems"
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally need:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A Bachelor’s degree (180 ECTS) in:",
+    "Computer Science (preferred)",
+    "Software Engineering",
+    "Informatics",
+    "Mathematics / Engineering (with strong CS background)",
+    "Strong preparation in:",
+    "Programming (Python, Java, C++)",
+    "Algorithms & data structures",
+    "Mathematics (linear algebra, probability, discrete math)",
+    "English proficiency (B2+ / IELTS ~6.5 or equivalent)",
+    "CV, motivation letter, transcripts"
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "USI Tuition Fee",
+     "value": "~CHF 4,000 per year"
+    },
+    {
+     "label": "Total Programme Cost",
+     "value": "~CHF 8,000 (2 years)"
+    },
+    {
+     "label": "Additional Costs",
+     "value": "Living expenses in Lugano, insurance, transport"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "Università della Svizzera italiana (USI)"
+ },
+ {
+  "matchKeys": [
+   "masterinphilosophy"
+  ],
+  "tokens": [
+   "philosophy"
+  ],
+  "docTitle": "Master in Philosophy",
+  "programmeName": "Master in Philosophy",
+  "university": "Università della Svizzera italiana",
+  "degreeAwarded": "Master of Arts in Philosophy",
+  "department": null,
+  "duration": "2 years (4 semesters)",
+  "credits": null,
+  "language": "English",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Lugano, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "Typically Spring–Summer (varies by intake)",
+  "internship": null,
+  "otherFacts": {
+   "Faculty": "Facoltà di Teologia di Lugano (affiliated institute of USI)",
+   "ECTS Credits": "120 ECTS",
+   "Programme Type": "Highly research-oriented philosophy Master’s programme"
+  },
+  "about": "The Master in Philosophy at USI is a small, elite, research-focused programme designed primarily to prepare students for top international PhD programmes in philosophy.\n\nIt is strongly analytical and structured around four core areas:\n\nMetaphysics\n\nPhilosophy of Mind\n\nLogic\n\nPhilosophy of Physics (Università della Svizzera italiana)\n\nThe programme is known for:\n\nvery small cohort size (around ~20 students per year)\n\nintensive seminar-based teaching\n\nstrong interaction with internationally renowned philosophers\n\ncontinuous writing and research-based evaluation (USI)\n\nIt is explicitly designed as a PhD preparation programme, not a general career-oriented humanities degree.",
+  "specialisations": {
+   "lead": "",
+   "items": [],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "The Master consists of 120 ECTS over 2 years with mandatory core and advanced courses. (Università della Svizzera italiana)",
+   "items": [],
+   "groups": {
+    "Core Subjects": [
+     "Metaphysics",
+     "Logic",
+     "Philosophy of Mind",
+     "Philosophy of Physics",
+     "Advanced Logic & Metaphysics",
+     "Philosophy and Artificial Intelligence"
+    ],
+    "Advanced / Seminar Courses": [
+     "Ancient Philosophy",
+     "Medieval Philosophy",
+     "Contemporary Philosophy",
+     "Social Ontology",
+     "Philosophy Colloquia (guest lectures)",
+     "Summer School in Metaphysics",
+     "Students continuously:",
+     "write research papers",
+     "present arguments in seminars",
+     "receive one-to-one academic supervision"
+    ]
+   }
+  },
+  "highlights": [
+   "One of the most research-intensive philosophy Master’s programmes in Europe",
+   "Strong focus on analytic philosophy",
+   "Very small class size (~20 students)",
+   "Personal tutor system (close supervision)",
+   "High-level international faculty",
+   "Designed almost entirely for PhD preparation",
+   "Strong publication-style academic training"
+  ],
+  "careers": {
+   "lead": "This programme is not industry-oriented. Most graduates go into:",
+   "roles": [
+    "PhD in Philosophy (top global universities)",
+    "Academic research careers",
+    "Teaching in higher education (after PhD)",
+    "Research institutions / think tanks (rare)",
+    "👉 Unlike other USI programmes, this one is not designed for corporate jobs, PR pathways, or industry roles."
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completing the programme, students will be able to:",
+   "items": [
+    "Develop advanced philosophical arguments in analytic philosophy",
+    "Conduct independent academic research",
+    "Write publishable-level philosophical papers",
+    "Engage in high-level academic debate",
+    "Prepare competitive PhD applications internationally"
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally need:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A Bachelor’s degree (180 ECTS) in Philosophy or related humanities field",
+    "Strong academic record in philosophy",
+    "High-level English proficiency",
+    "Writing sample / academic essays",
+    "Motivation letter",
+    "Prior exposure to logic or analytic philosophy is strongly preferred",
+    "⚠️ This is a very selective programme, especially because of small intake and academic intensity."
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "Tuition Fee",
+     "value": "~CHF 2,000 per semester (Università della Svizzera italiana)"
+    },
+    {
+     "label": "Total Programme Cost",
+     "value": "~CHF 8,000 (approx. for 2 years)"
+    },
+    {
+     "label": "Additional Costs",
+     "value": "Living expenses in Lugano, insurance, transport"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "Università della Svizzera italiana (USI)"
+ },
+ {
+  "matchKeys": [
+   "bachelorinarchitecture"
+  ],
+  "tokens": [
+   "architecture"
+  ],
+  "docTitle": "Bachelor in Architecture",
+  "programmeName": "Bachelor in Architecture",
+  "university": "Università della Svizzera italiana",
+  "degreeAwarded": "Bachelor of Science (BSc) in Architecture",
+  "department": null,
+  "duration": "3 years (Bachelor) + 2 years (Master) + 1 year practice (professional training)",
+  "credits": null,
+  "language": "Mainly Italian (some courses may be in English)",
+  "studyMode": "Full-time, studio-based",
+  "campus": "Mendrisio, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "Typically spring–summer (varies each year)",
+  "internship": null,
+  "otherFacts": {
+   "School / Academy": "Academy of Architecture (Mendrisio campus)",
+   "ECTS Credits": "180 ECTS (Bachelor)",
+   "Programme Type": "Studio-based professional architecture training"
+  },
+  "about": "The Bachelor in Architecture at USI (Academy of Architecture, Mendrisio) is a highly design-intensive and studio-based programme aimed at forming a “generalist architect”.\n\nThe philosophy of the programme is to combine:\n\narchitectural design studios\n\nhumanities (history, theory, philosophy)\n\ntechnical and scientific subjects (construction, structures, materials)\n\nThis creates architects who are both creative designers and technically competent professionals. (Università della Svizzera italiana)\n\nThe programme is internationally oriented, with students and professors from many countries, but it is deeply rooted in the European architectural tradition, especially Italian and Swiss architectural culture.",
+  "specialisations": {
+   "lead": "",
+   "items": [],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "The Bachelor consists of 3 years (6 semesters, 180 ECTS). (USI)",
+   "items": [],
+   "groups": {
+    "Year 1 – Foundation Year": [
+     "Introduction to architectural design",
+     "Basic drawing and representation skills",
+     "Theory of art and architecture",
+     "Mathematics and technical basics",
+     "First design studio exercises",
+     "Focus: discovering aptitude for architecture + building foundational skills."
+    ],
+    "Year 2 – Development Phase": [
+     "Architectural design studios (central component)",
+     "History of architecture (Middle Ages, Renaissance, Modern)",
+     "Construction and structural systems",
+     "Philosophy and theory of architecture",
+     "Urban and territorial studies",
+     "Focus: integrating design thinking with historical + technical understanding."
+    ],
+    "Year 3 – Advanced Design & Specialisation": [
+     "Advanced design studios (major component)",
+     "Urban design and public space theory",
+     "Technical construction systems",
+     "Independent design projects",
+     "Preparation for Bachelor thesis/project",
+     "Focus: professional-level architectural design thinking."
+    ]
+   }
+  },
+  "highlights": [
+   "One of Europe’s most prestigious architecture schools (Academy of Mendrisio)",
+   "Strong studio culture (design-heavy learning)",
+   "International faculty and student diversity",
+   "Focus on humanistic + technical + artistic integration",
+   "Strong link to European architectural tradition",
+   "Located in a design-focused environment near Milan (strong architecture hub region)"
+  ],
+  "careers": {
+   "lead": "After Bachelor (and usually Master), graduates can work as:",
+   "roles": [
+    "Architect (after completing full qualification path)",
+    "Architectural designer",
+    "Urban designer",
+    "Construction and planning consultant",
+    "Interior and spatial designer",
+    "Landscape architecture assistant",
+    "Further studies (Master in Architecture required for full professional registration in most countries)",
+    "⚠️ Important:\nA Bachelor alone is NOT enough to become a licensed architect in Switzerland or most countries. You typically need:",
+    "Master in Architecture + practical training"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "Students will be able to:",
+   "items": [
+    "Develop architectural design projects from concept to execution",
+    "Understand construction systems and structural principles",
+    "Analyse urban and spatial environments",
+    "Apply historical and theoretical frameworks to design",
+    "Work in professional architectural studios",
+    "Develop critical thinking in spatial design"
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally need:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "Completed secondary education equivalent to Swiss Matura",
+    "Strong portfolio (very important for architecture)",
+    "Entrance assessment (may include exam/interview depending on year)",
+    "Basic artistic/design ability",
+    "Language:",
+    "primarily Italian required",
+    "some English possible in parts of curriculum"
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "USI Tuition Fee",
+     "value": "~CHF 4,000 per year"
+    },
+    {
+     "label": "Total Programme Cost",
+     "value": "~CHF 12,000 (3 years approx.)"
+    },
+    {
+     "label": "Additional Costs",
+     "value": "Materials, studio tools, living expenses, travel"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "Università della Svizzera italiana (USI)"
+ },
+ {
+  "matchKeys": [
+   "bachelorintheology"
+  ],
+  "tokens": [
+   "theology"
+  ],
+  "docTitle": "Bachelor in Theology",
+  "programmeName": "Bachelor in Theology",
+  "university": "Università della Svizzera italiana",
+  "degreeAwarded": "Bachelor of Theology",
+  "department": null,
+  "duration": "3 years (6 semesters)",
+  "credits": null,
+  "language": "Italian",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Lugano, Switzerland",
+  "intake": "Mid-September / Mid-February",
+  "applicationDeadline": "Varies by intake (typically spring/summer deadlines)",
+  "internship": null,
+  "otherFacts": {
+   "Faculty": "Faculty of Theology of Lugano (FTL)",
+   "ECTS Credits": "180 ECTS",
+   "Programme Type": "Academic + ecclesiastical theology programme"
+  },
+  "about": "The Bachelor in Theology at USI (Faculty of Theology of Lugano) is an academic programme focused on the study of Christian theology, philosophy, biblical sciences, ethics, and historical-cultural studies.\n\nIt aims to help students understand how European society and culture have been shaped by two millennia of Christian tradition, while also addressing broader philosophical and social questions in a structured academic way. (Università della Svizzera italiana)\n\nThe programme includes:\n\nTheology (dogmatic and systematic studies)\n\nBiblical sciences (Old and New Testament)\n\nPhilosophy and logic\n\nEthics\n\nChurch history\n\nSocial and cultural sciences (Università della Svizzera italiana)\n\nIt is both:\n\nAcademic (university-level humanities degree)\n\nEcclesiastical (linked to Catholic theological formation pathway)",
+  "specialisations": {
+   "lead": "",
+   "items": [],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "The Bachelor consists of 6 semesters (3 years).",
+   "items": [],
+   "groups": {
+    "Year 1 – Foundations": [
+     "Introduction to theology",
+     "Philosophy basics (logic, metaphysics)",
+     "Biblical studies introduction",
+     "Church history basics",
+     "Language and methodological foundations"
+    ],
+    "Year 2 – Core Theological Studies": [
+     "Dogmatic theology",
+     "Old and New Testament studies",
+     "Patristics (early Church fathers)",
+     "Ethics and moral theology",
+     "Historical theology"
+    ],
+    "Year 3 – Advanced Studies": [
+     "Advanced theology seminars",
+     "Philosophical theology",
+     "Contemporary theological issues",
+     "Research-oriented seminars",
+     "Bachelor thesis/project"
+    ]
+   }
+  },
+  "highlights": [
+   "Strong focus on Christian theology and philosophy",
+   "Interdisciplinary approach (history, ethics, social sciences included)",
+   "Strong academic and research orientation",
+   "Linked to ecclesiastical (church-related) academic tradition",
+   "Small faculty with close student–teacher interaction",
+   "Suitable for students interested in religion, philosophy, and cultural studies"
+  ],
+  "careers": {
+   "lead": "This degree is not industry-oriented, but graduates typically go into:",
+   "roles": [
+    "Further theological studies (Master in Theology)",
+    "Church-related roles (if pursuing ecclesiastical path)",
+    "Religious education / catechetics",
+    "Academic research in theology or philosophy",
+    "Cultural, ethical, or NGO-related work",
+    "Teaching (with further qualifications)",
+    "⚠️ Important:",
+    "This is not a business, tech, or high-salary professional degree",
+    "It is mainly for academic or religious career paths"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "Students will be able to:",
+   "items": [
+    "Understand Christian theology in historical and modern contexts",
+    "Analyse religious texts using academic methods",
+    "Study philosophical and ethical questions critically",
+    "Understand cultural and social development of European society",
+    "Engage in theological research and academic writing"
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally need:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "Completed secondary education equivalent to Swiss Matura",
+    "Interest in theology, philosophy, and humanities",
+    "Italian language proficiency (very important)",
+    "Motivation letter and academic documents",
+    "Sometimes ecclesiastical recommendation (depending on pathway)"
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "Tuition Fee",
+     "value": "~CHF 900 per semester"
+    },
+    {
+     "label": "Total Programme Cost",
+     "value": "~CHF 5,000–6,000 (3 years approx.)"
+    },
+    {
+     "label": "Additional Costs",
+     "value": "Living expenses, books, insurance"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "Università della Svizzera italiana (USI) – affiliated Faculty of Theology of Lugano"
+ },
+ {
+  "matchKeys": [
+   "bachelorinphilosophy"
+  ],
+  "tokens": [
+   "philosophy"
+  ],
+  "docTitle": "Bachelor in Philosophy",
+  "programmeName": "Bachelor in Philosophy",
+  "university": "Università della Svizzera italiana",
+  "degreeAwarded": "Bachelor of Arts (BA) in Philosophy",
+  "department": null,
+  "duration": "3 years (6 semesters)",
+  "credits": null,
+  "language": "Mainly Italian",
+  "studyMode": "Full-time, on-campus",
+  "campus": "Lugano, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "Typically spring–summer (varies by intake)",
+  "internship": null,
+  "otherFacts": {
+   "Faculty": "Faculty of Theology of Lugano",
+   "ECTS Credits": "180 ECTS",
+   "Programme Type": "Humanities / analytical philosophy + interdisciplinary tracks"
+  },
+  "about": "The Bachelor in Philosophy at USI (Institute of Philosophical Studies – ISFI) is a comprehensive humanities degree that focuses on developing deep skills in:\n\ncritical thinking\n\nlogical reasoning\n\nargumentation\n\nphilosophical analysis\n\nacademic writing\n\nIt is designed not only to study philosophy but to train students to think and argue like philosophers through structured analysis of classical and modern philosophical traditions. (search.usi.ch)\n\nThe programme is strongly international and interdisciplinary, and students are exposed to both historical and systematic philosophy, including ethics, metaphysics, logic, and philosophy of mind. (search.usi.ch)\n\nIt also offers interdisciplinary pathways, allowing students to combine philosophy with areas like:\n\ncommunication\n\neconomics\n\nliterature\n\nmathematics and programming\n\ntheology\n\nThis makes it more flexible compared to traditional philosophy degrees. (ftl.usi.ch)",
+  "specialisations": {
+   "lead": "",
+   "items": [],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "The Bachelor is structured over 3 years (180 ECTS):",
+   "items": [],
+   "groups": {
+    "Year 1 – Foundations": [
+     "Introduction to philosophy",
+     "Logic and argumentation",
+     "History of philosophy (ancient to modern)",
+     "Basic theoretical philosophy"
+    ],
+    "Year 2 – Core Areas": [
+     "Ethics",
+     "Metaphysics",
+     "Philosophy of mind",
+     "Epistemology",
+     "History of philosophy (modern & contemporary)"
+    ],
+    "Year 3 – Advanced Study": [
+     "Advanced seminars in selected topics",
+     "Research-oriented courses",
+     "Interdisciplinary modules",
+     "Bachelor thesis"
+    ]
+   }
+  },
+  "highlights": [
+   "Strong training in critical thinking and analytical reasoning",
+   "High academic quality in philosophy (analytic + historical traditions)",
+   "Close interaction with faculty due to small cohort size",
+   "Flexible interdisciplinary tracks for broader career options",
+   "Good preparation for Master’s and PhD studies"
+  ],
+  "careers": {
+   "lead": "This degree is not directly job-oriented, but graduates typically move into:",
+   "roles": [
+    "Master’s in Philosophy or Humanities",
+    "Academic research (PhD pathway)",
+    "Teaching (with further qualifications)",
+    "Journalism and writing",
+    "Public policy / NGOs",
+    "Communication and cultural sectors",
+    "Consulting (indirect path, usually after further studies)",
+    "⚠️ Important:",
+    "It does not directly lead to high-paying jobs",
+    "Career outcomes depend heavily on further studies (Master/PhD)"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completion, students will be able to:",
+   "items": [
+    "Construct logical and philosophical arguments",
+    "Analyse complex texts and theories",
+    "Develop critical and abstract thinking skills",
+    "Engage in academic research and writing",
+    "Understand major philosophical traditions"
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally need:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "Secondary school qualification equivalent to Swiss Matura",
+    "Strong academic performance",
+    "Interest in humanities and philosophy",
+    "Italian language knowledge (important, since teaching is mainly in Italian)",
+    "Motivation letter and academic documents"
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "Tuition Fee",
+     "value": "~CHF 2,000 per semester"
+    },
+    {
+     "label": "Total Programme Cost",
+     "value": "~CHF 12,000 (3 years approx.)"
+    },
+    {
+     "label": "Additional Costs",
+     "value": "Living expenses in Lugano, books, insurance"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "Università della Svizzera italiana (USI)"
+ },
+ {
+  "matchKeys": [
+   "bachelorineconomics"
+  ],
+  "tokens": [
+   "economics"
+  ],
+  "docTitle": "Bachelor in Economics",
+  "programmeName": "Bachelor in Economics",
+  "university": "Università della Svizzera italiana",
+  "degreeAwarded": "Bachelor of Science (BSc) in Economics",
+  "department": null,
+  "duration": "3 years (6 semesters)",
+  "credits": null,
+  "language": "English or Italian (students choose core stream)",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Lugano, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "30 April (non-EU), 30 June (EU/Swiss), late applications possible if seats remain",
+  "internship": null,
+  "otherFacts": {
+   "Faculty": "Faculty of Economics",
+   "ECTS Credits": "180 ECTS",
+   "Programme Type": "Quantitative + business + economics foundation degree"
+  },
+  "about": "The Bachelor in Economics at USI is a quantitative and interdisciplinary programme designed to train students in understanding how modern economies work and how economic decisions are made in real-world systems.\n\nIt combines:\n\nmicroeconomics (individual decision-making)\n\nmacroeconomics (national/global economy)\n\nfinance and accounting\n\nmanagement and business\n\nquantitative methods (mathematics + statistics)\n\nlaw and policy fundamentals\n\nThe programme is structured to help students understand global challenges such as financial crises, digitalisation, climate change, and economic development. (Università della Svizzera italiana)",
+  "specialisations": {
+   "lead": "",
+   "items": [],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "The degree consists of 180 ECTS over 3 years. Students build strong fundamentals in:",
+   "items": [
+    "Microeconomics",
+    "Macroeconomics",
+    "Mathematics (analysis)",
+    "Accounting principles",
+    "Political economy",
+    "Statistics foundations",
+    "Law basics",
+    "genui{\"economics_markets_learning_block_staging\":{\"type_id\":\"SUPPLY_AND_DEMAND\"}}",
+    "Focus: Understanding how markets form equilibrium and how prices coordinate economic activity.",
+    "Core areas include:",
+    "Intermediate microeconomics",
+    "Intermediate macroeconomics",
+    "Econometrics",
+    "Corporate finance",
+    "Organizational economics",
+    "Public economics",
+    "Data analysis methods",
+    "Students start applying theory to real-world economic problems.",
+    "Students choose a track:",
+    "Finance",
+    "Management",
+    "Political Economy",
+    "Quantitative Methods",
+    "They also complete:",
+    "advanced electives",
+    "research seminars",
+    "bachelor thesis",
+    "Focus: Deep specialization aligned with career direction."
+   ],
+   "groups": {}
+  },
+  "highlights": [
+   "Strong quantitative economics foundation",
+   "Flexible choice between English or Italian core stream",
+   "Combines economics with finance, management, and policy",
+   "Good preparation for both Master’s studies and finance/consulting careers",
+   "Exposure to real-world economic issues like climate change and global markets (Università della Svizzera italiana)",
+   "Located in Switzerland’s international academic environment (Lugano)"
+  ],
+  "careers": {
+   "lead": "Graduates typically move into:",
+   "roles": [
+    "Banking and finance roles",
+    "Economic consulting",
+    "Data analysis / business analytics",
+    "Government and public policy",
+    "International organisations",
+    "Insurance and risk analysis",
+    "Master’s studies in Economics, Finance, Data Science"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completing the programme, students can:",
+   "items": [
+    "Analyse micro and macroeconomic systems",
+    "Apply mathematical and statistical tools to economics",
+    "Understand financial and business decision-making",
+    "Interpret economic data and policy impacts",
+    "Work with quantitative economic models",
+    "Prepare for advanced Master’s programmes"
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally need:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "Secondary school qualification equivalent to Swiss Matura",
+    "Strong background in:",
+    "mathematics",
+    "economics or business (helpful but not mandatory)",
+    "English OR Italian proficiency depending on stream (Università della Svizzera italiana)",
+    "CV, transcripts, motivation letter",
+    "IELTS/TOEFL required if English stream is chosen"
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "Swiss/EU Students",
+     "value": "~CHF 4,000 per year (approx.)"
+    },
+    {
+     "label": "International Students",
+     "value": "~CHF 4,000 per year + small admin fees"
+    },
+    {
+     "label": "Additional Costs",
+     "value": "Living expenses in Lugano, insurance, transport"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "Università della Svizzera italiana (USI)"
+ },
+ {
+  "matchKeys": [
+   "bachelorininformatics"
+  ],
+  "tokens": [
+   "informatics"
+  ],
+  "docTitle": "Bachelor in Informatics",
+  "programmeName": "Bachelor in Informatics",
+  "university": "Università della Svizzera italiana",
+  "degreeAwarded": "Bachelor of Science (BSc) in Informatics (Computer Science)",
+  "department": null,
+  "duration": "3 years (6 semesters)",
+  "credits": null,
+  "language": "English",
+  "studyMode": "Full-time, on-campus",
+  "campus": "Lugano, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "Typically April–June (varies by intake)",
+  "internship": null,
+  "otherFacts": {
+   "Faculty": "Faculty of Informatics",
+   "ECTS Credits": "180 ECTS",
+   "Programme Type": "Computer Science / Software Engineering foundation degree"
+  },
+  "about": "The Bachelor in Informatics at USI is a modern Computer Science degree focused on software engineering, system design, and computational thinking.\n\nIt prepares students to understand and build:\n\nsoftware systems\n\nalgorithms and data structures\n\ncomputational models\n\nlarge-scale IT systems\n\nmodern digital technologies\n\nThe programme is strongly project-based and research-influenced, meaning students do not only study theory but also build real systems from the beginning. (USI)\n\nUSI emphasizes:\n\nstrong programming foundation\n\nsystem design thinking\n\nteamwork and communication skills\n\nreal-world software projects (Università della Svizzera italiana)",
+  "specialisations": {
+   "lead": "",
+   "items": [],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "The Bachelor is structured over 6 semesters (3 years, 180 ECTS). (USI) Core subjects include:",
+   "items": [
+    "Programming Fundamentals",
+    "Algorithms & Data Structures",
+    "Computer Architecture",
+    "Calculus",
+    "Discrete Structures",
+    "Ethics in Computing",
+    "genui{\"economics_markets_learning_block_staging\":{\"type_id\":\"PRODUCTION_POSSIBILITIES_FRONTIER\"}}",
+    "Focus: Learning how computing systems are built and understanding trade-offs in performance, design, and computational limits.",
+    "Students move into deeper topics such as:",
+    "Software design and architecture",
+    "Operating systems",
+    "Databases",
+    "Theoretical computer science",
+    "Software engineering projects",
+    "Systems modeling",
+    "Students complete:",
+    "Advanced electives (AI, systems, security, data science topics)",
+    "Group software projects",
+    "Individual final project (Bachelor thesis-style work)",
+    "This final year strongly focuses on applying everything to real-world systems and problem solving."
+   ],
+   "groups": {}
+  },
+  "highlights": [
+   "Fully English-taught Bachelor in Computer Science",
+   "Strong focus on software engineering + systems thinking",
+   "Very project-heavy (team-based learning from early semesters)",
+   "Close connection with research and industry-oriented labs",
+   "Strong preparation for AI, Data Science, Software Engineering Master’s programmes",
+   "International environment with small class sizes"
+  ],
+  "careers": {
+   "lead": "Graduates typically continue into:",
+   "roles": [],
+   "groups": {
+    "Direct Master’s paths:": [
+     "Artificial Intelligence",
+     "Data Science",
+     "Software Engineering with AI",
+     "Management and Informatics"
+    ],
+    "Job roles after Master’s:": [
+     "Software Engineer",
+     "Backend / Full-stack Developer",
+     "Data Scientist",
+     "Machine Learning Engineer",
+     "Systems Engineer",
+     "IT Consultant"
+    ]
+   }
+  },
+  "outcomes": {
+   "lead": "After completion, students can:",
+   "items": [
+    "Design and build software systems",
+    "Apply algorithms and data structures effectively",
+    "Understand computer system architecture",
+    "Work in software engineering teams",
+    "Develop computational solutions to real-world problems",
+    "Prepare for advanced AI / Data Science studies"
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally need:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "Secondary school qualification equivalent to Swiss Matura",
+    "Strong background in:",
+    "mathematics",
+    "logical reasoning",
+    "No prior programming required (but helpful)",
+    "English proficiency (program is fully English-taught) (Università della Svizzera italiana)",
+    "Motivation letter + academic transcripts"
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "Tuition Fee",
+     "value": "~CHF 4,000 per year"
+    },
+    {
+     "label": "Total Programme Cost",
+     "value": "~CHF 12,000 (3 years approx.)"
+    },
+    {
+     "label": "Additional Costs",
+     "value": "Living expenses in Lugano, insurance, transport"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "Università della Svizzera italiana (USI)"
+ },
+ {
+  "matchKeys": [
+   "bachelorindatascience"
+  ],
+  "tokens": [
+   "data",
+   "science"
+  ],
+  "docTitle": "Bachelor in Data Science",
+  "programmeName": "Bachelor in Data Science",
+  "university": "Università della Svizzera italiana",
+  "degreeAwarded": "Bachelor of Science (BSc) in Data Science",
+  "department": null,
+  "duration": "3 years (6 semesters)",
+  "credits": null,
+  "language": "English",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Lugano, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "Typically April–June (varies by intake)",
+  "internship": null,
+  "otherFacts": {
+   "Faculty": "Faculty of Informatics + Faculty of Economics",
+   "ECTS Credits": "180 ECTS",
+   "Programme Type": "Interdisciplinary: Informatics + Economics + Statistics"
+  },
+  "about": "The Bachelor in Data Science at USI is a highly interdisciplinary degree combining computer science, mathematics, statistics, and economics.\n\nIt is jointly offered by:\n\nFaculty of Informatics\n\nFaculty of Economics\n\nThe programme trains students to work with data-driven decision-making, machine learning, statistical modelling, and computational analysis across industries like finance, technology, healthcare, and business. (Università della Svizzera italiana)\n\nA key idea of the programme is that data science is not only programming—it is also economics, reasoning, and decision-making under uncertainty.",
+  "specialisations": {
+   "lead": "",
+   "items": [],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "The degree is 180 ECTS over 3 years, with a progressive structure. Students build core skills in:",
+   "items": [
+    "Calculus",
+    "Programming Fundamentals for Data Science",
+    "Principles of Finance",
+    "Software & Informatics Basics",
+    "Statistics & Probability",
+    "genui{\"economics_markets_learning_block_staging\":{\"type_id\":\"PRODUCTION_POSSIBILITIES_FRONTIER\"}}",
+    "Focus: Understanding trade-offs between computational methods, mathematical modelling, and real-world constraints in data-driven systems.",
+    "Key subjects include:",
+    "Algorithms & Data Structures",
+    "Linear Algebra",
+    "Probability & Statistics (advanced)",
+    "Machine Learning",
+    "Numerical Programming",
+    "Econometrics basics",
+    "Focus: Building the mathematical + computational backbone of data science.",
+    "Students choose one stream:"
+   ],
+   "groups": {
+    "1. Informatics Stream": [
+     "Advanced machine learning",
+     "Systems and computational methods",
+     "Technical data science applications"
+    ],
+    "2. Finance & Economics Stream": [
+     "Econometrics",
+     "Financial modelling",
+     "Applied economic data analysis",
+     "Also includes:",
+     "Data Science projects",
+     "Final thesis",
+     "Applied data analytics"
+    ]
+   }
+  },
+  "highlights": [
+   "Fully English-taught Bachelor",
+   "Strong mix of AI, statistics, programming, and economics",
+   "Two specialization tracks (technical vs applied/business)",
+   "Strong foundation for Master’s in:",
+   "Data Science",
+   "AI",
+   "Finance / Quantitative Economics",
+   "Highly relevant for modern data-driven careers (USI)"
+  ],
+  "careers": {
+   "lead": "Graduates typically progress to:",
+   "roles": [
+    "Data Scientist",
+    "Data Analyst",
+    "Machine Learning Engineer (after Master’s)",
+    "Business Analyst",
+    "Quantitative Analyst",
+    "Data Engineer",
+    "AI-related roles (after further study)",
+    "Most students continue to a Master’s degree before entering high-level roles."
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completion, students can:",
+   "items": [
+    "Analyse complex datasets using statistical and computational tools",
+    "Build predictive and machine learning models",
+    "Apply economic reasoning to data problems",
+    "Work with programming tools for data analysis",
+    "Interpret real-world uncertainty using data science methods"
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally need:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "Secondary school qualification equivalent to Swiss Matura",
+    "Strong background in:",
+    "Mathematics",
+    "Logical reasoning",
+    "English proficiency (programme is fully English) (Università della Svizzera italiana)",
+    "Motivation letter + transcripts",
+    "No prior programming is strictly required, but helpful."
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "Tuition Fee",
+     "value": "~CHF 4,000 per year"
+    },
+    {
+     "label": "Total Programme Cost",
+     "value": "~CHF 12,000 (3 years approx.)"
+    },
+    {
+     "label": "Additional Costs",
+     "value": "Living expenses, insurance, transport"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "Università della Svizzera italiana (USI)"
+ },
+ {
+  "matchKeys": [
+   "bachelorofmedicine"
+  ],
+  "tokens": [
+   "medicine"
+  ],
+  "docTitle": "Bachelor of Medicine",
+  "programmeName": "Bachelor of Medicine",
+  "university": "Università della Svizzera italiana",
+  "degreeAwarded": "Bachelor of Medicine (pre-clinical medical training)",
+  "department": null,
+  "duration": "3 years (Bachelor phase) + continuation to Master of Medicine",
+  "credits": null,
+  "language": "German",
+  "studyMode": "Full-time",
+  "campus": null,
+  "intake": "September",
+  "applicationDeadline": "Strict national Swiss deadlines (Feb–Aug cycle via swissuniversities)",
+  "internship": null,
+  "otherFacts": {
+   "Faculty": "Faculty of Biomedical Sciences",
+   "Location (study path)": "University of Basel (UniBas) / University of Bern (UniBE)",
+   "ECTS Credits": "180 ECTS (Bachelor phase)",
+   "Programme Type": "Highly selective medical degree (part of Swiss federal medicine system)"
+  },
+  "about": "The Bachelor of Medicine at USI is a highly restricted and nationally coordinated medical programme.\n\nA key point is that students do not study the Bachelor fully at USI:\n\nStudents are enrolled at USI\n\nBut they study the Bachelor entirely at University of Basel or University of Bern (biomed.usi.ch)\n\nThey attend classes, exams, and clinical training there as host students\n\nAfter completion, they return to USI for the Master of Medicine pathway\n\nThis makes it part of the Swiss national medical education system, not a standalone local course.",
+  "specialisations": {
+   "lead": "",
+   "items": [],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "",
+   "items": [],
+   "groups": {
+    "Bachelor Phase (3 years)": [
+     "Basic medical sciences (anatomy, physiology, biochemistry)",
+     "Pre-clinical training",
+     "Introduction to clinical medicine",
+     "Early patient interaction (depending on university stage)",
+     "The Bachelor is structured under Swiss medical training rules, not USI alone. (biomed.usi.ch)"
+    ],
+    "After Bachelor → Master of Medicine": [
+     "Students who successfully complete the Bachelor:",
+     "Get guaranteed admission to Master of Medicine at USI (biomed.usi.ch)",
+     "Continue with clinical training (3 more years)",
+     "Prepare for the Swiss federal medical licensing exam"
+    ]
+   }
+  },
+  "highlights": [
+   "Full Swiss medical education system integration",
+   "Strong clinical training pathway",
+   "Guaranteed progression to Master if Bachelor is completed",
+   "High-quality hospital-based learning (Basel/Bern)",
+   "Extremely structured and regulated system"
+  ],
+  "careers": {
+   "lead": "After completing full pathway (Bachelor + Master + licensing):",
+   "roles": [
+    "Medical Doctor (Switzerland or EU pathways)",
+    "Specialist training (residency)",
+    "Hospital physician",
+    "Research in clinical medicine",
+    "Public health or academic medicine",
+    "⚠️ Important reality:",
+    "This is a long pathway (6+ years total + specialization)",
+    "Entry is extremely competitive",
+    "Foreign admission is very limited"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "Students will be able to:",
+   "items": [
+    "Understand human anatomy, physiology, pathology",
+    "Perform clinical reasoning",
+    "Work with patients under supervision",
+    "Prepare for Swiss federal medical exam",
+    "Develop clinical decision-making skills"
+   ]
+  },
+  "admission": {
+   "lead": "This is one of the most competitive programmes in Switzerland. Key requirements:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {
+    "Admission Process:": [
+     "Apply via swissuniversities (Feb deadline)",
+     "Eligibility check",
+     "Register for aptitude test (EMS)",
+     "Take test (July)",
+     "Selection based on ranking"
+    ]
+   },
+   "items": [
+    "Must apply via swissuniversities national system (biomed.usi.ch)",
+    "Mandatory Swiss medical aptitude test (EMS)",
+    "Strict numerus clausus (limited seats)",
+    "Extremely limited intake (~few dozen students)",
+    "Foreign applicants are generally not admitted unless special conditions apply (biomed.usi.ch)"
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "Tuition Fee",
+     "value": "~CHF 4,000 per semester (standard USI fee system applies) (biomed.usi.ch)"
+    },
+    {
+     "label": "Total Cost",
+     "value": "Depends on duration (6+ years total pathway)"
+    },
+    {
+     "label": "Additional Costs",
+     "value": "Living expenses, insurance, transport, exam costs"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "Università della Svizzera italiana (USI)"
+ },
+ {
+  "matchKeys": [
+   "phdinarchitecture"
+  ],
+  "tokens": [
+   "architecture",
+   "phd"
+  ],
+  "docTitle": "PhD in Architecture",
+  "programmeName": "PhD in Architecture",
+  "university": "Università della Svizzera italiana",
+  "degreeAwarded": null,
+  "department": null,
+  "duration": "Up to 6 years (maximum 12 semesters)",
+  "credits": null,
+  "language": "English / Italian (depends on supervisor & research group)",
+  "studyMode": "Research-based (no fixed coursework requirement)",
+  "campus": "Mendrisio, Switzerland",
+  "intake": "Flexible (after admission approval)",
+  "applicationDeadline": "Usually 1 June (autumn intake) / 1 November (spring intake)",
+  "internship": null,
+  "otherFacts": {
+   "Doctoral Degree Awarded": "Doctor of Philosophy (PhD) in Architecture (Dr. Arch.) / Technical Sciences / Human Sciences",
+   "Faculty / School": "Academy of Architecture (Mendrisio)",
+   "ECTS Credits": "Structured doctoral training includes ~12 ECTS (Doctoral School)",
+   "Programme Type": "Research doctorate (architecture, design, theory, urban studies)"
+  },
+  "about": "The PhD in Architecture at USI Academy of Architecture (Mendrisio) is a research-intensive doctoral programme focused on producing original academic research in architecture, urbanism, design, and theory.\n\nIt leads to one of three possible doctoral titles depending on research area:\n\nDoctor of Philosophy in Architecture (Dr. Arch.)\n\nDoctor of Philosophy in Technical Sciences (Dr. Sc. Tech.)\n\nDoctor of Philosophy in Human Sciences (Dr. Phil.) (arc.usi.ch)\n\nThe main goal is to train future:\n\nacademics\n\nresearchers\n\nhigh-level design theorists\n\nspecialists in architectural and urban research",
+  "specialisations": {
+   "lead": "PhD research at the Academy of Architecture includes:",
+   "items": [
+    "Architectural design theory",
+    "Urban studies and planning",
+    "History of architecture",
+    "Construction and structural systems",
+    "Sustainability and environmental design",
+    "Digital architecture and computational design",
+    "Cultural and theoretical studies in architecture"
+   ],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "Unlike Bachelor or Master programmes, the PhD is not course-based.",
+   "items": [],
+   "groups": {
+    "Core Structure:": [
+     "Independent research under a supervisor (professor)",
+     "Development of a unique thesis project",
+     "Participation in doctoral seminars and workshops (Doctoral School recommended)",
+     "Annual progress reviews",
+     "Final thesis defense (oral examination)"
+    ]
+   }
+  },
+  "highlights": [
+   "Strong research-driven architecture PhD",
+   "Close mentorship model (professor-supervised research)",
+   "International academic network (EPFL, ETH collaborators, etc.)",
+   "Highly respected in European architectural academia",
+   "Strong focus on theory, design research, and urban studies",
+   "Maximum flexibility (no rigid coursework system)"
+  ],
+  "careers": {
+   "lead": "There are two PhD pathways:",
+   "roles": [
+    "After completion, graduates typically become:",
+    "University professors / academics",
+    "Architectural researchers",
+    "Urban design researchers",
+    "Policy advisors in planning/architecture",
+    "Senior consultants in design research firms",
+    "Think tank / sustainability research roles",
+    "⚠️ Important:",
+    "This is not a job-entry degree",
+    "It is strictly for academic or research careers",
+    "Usually requires Master + strong research background"
+   ],
+   "groups": {
+    "Internal PhD (paid position)": [
+     "Employment contract (doctoral assistant)",
+     "Teaching + research duties",
+     "Funded through university or research projects"
+    ],
+    "External PhD": [
+     "No employment contract",
+     "Self-funded or scholarship-based",
+     "More flexible but financially independent"
+    ]
+   }
+  },
+  "outcomes": {
+   "lead": "PhD graduates will be able to:",
+   "items": [
+    "Conduct independent original research in architecture",
+    "Publish academic papers in international journals",
+    "Develop advanced architectural theory or methods",
+    "Contribute to innovation in design and urban studies",
+    "Teach at university level"
+   ]
+  },
+  "admission": {
+   "lead": "Admission is highly selective and supervisor-dependent. To apply, a candidate must:",
+   "academic": [
+    "Master’s degree in Architecture or related field\n(or equivalent recognized degree)"
+   ],
+   "language": [],
+   "documents": [
+    "CV",
+    "Motivation letter",
+    "Academic transcripts",
+    "Recommendation letters (especially for international applicants)"
+   ],
+   "other": {
+    "2. Supervisor Requirement (CRITICAL)": [
+     "A professor must agree to supervise your research before admission (arc.usi.ch)"
+    ],
+    "3. Research Proposal": [
+     "Detailed thesis proposal with:",
+     "research topic",
+     "methodology",
+     "objectives"
+    ]
+   },
+   "items": []
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "Tuition Fee",
+     "value": "Usually low (Swiss public university PhD fees)"
+    }
+   ],
+   "living": [
+    {
+     "label": "Funding",
+     "value": "Often covered via assistantship (internal PhD)"
+    },
+    {
+     "label": "External PhD",
+     "value": "Self-funded if no contract"
+    },
+    {
+     "label": "Living Costs",
+     "value": "Must be budgeted (Switzerland is expensive)"
+    }
+   ],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "Università della Svizzera italiana (USI)"
+ },
+ {
+  "matchKeys": [
+   "phdinbiomedicalsciences"
+  ],
+  "tokens": [
+   "biomedical",
+   "phd",
+   "sciences"
+  ],
+  "docTitle": "PhD in Biomedical Sciences",
+  "programmeName": "PhD in Biomedical Sciences",
+  "university": "Università della Svizzera italiana",
+  "degreeAwarded": "Doctor of Philosophy (PhD) in Biomedical Sciences",
+  "department": null,
+  "duration": "3–6 years (typical PhD duration varies by project)",
+  "credits": null,
+  "language": "English (research environment may include German/Italian/French contexts)",
+  "studyMode": "Full-time research + doctoral training",
+  "campus": "Lugano + affiliated research institutes in Switzerland",
+  "intake": "Flexible (depends on funded position)",
+  "applicationDeadline": "Rolling / depends on institute openings",
+  "internship": null,
+  "otherFacts": {
+   "Faculty": "Faculty of Biomedical Sciences",
+   "ECTS Credits": "Structured doctoral training (~limited ECTS, research-based)",
+   "Programme Type": "Research doctorate (highly specialised biomedical sciences)"
+  },
+  "about": "The PhD in Biomedical Sciences at USI is a research-based doctoral programme where students work on advanced biomedical research projects across multiple Swiss research institutes.\n\nUSI does not run a single classroom-style PhD. Instead, PhD students are embedded in specialised research institutes and work on funded scientific projects. (Università della Svizzera italiana)\n\nThe programme is highly interdisciplinary and covers areas such as:\n\nimmunology\n\noncology (cancer research)\n\nneuroscience\n\ncardiovascular sciences\n\npublic health\n\ncomputational biomedicine\n\ndrug sciences\n\nregenerative medicine\n\nEach student joins a specific research group/institute depending on their project. (USI Biomedicine)",
+  "specialisations": {
+   "lead": "",
+   "items": [],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "Unlike Bachelor/Master degrees, the PhD is not coursework-based.",
+   "items": [],
+   "groups": {
+    "Core structure:": [
+     "Full-time research in a laboratory or institute",
+     "Regular supervision by a PhD advisor",
+     "Participation in seminars, retreats, and workshops",
+     "Scientific publications during the PhD",
+     "Annual progress reviews",
+     "Final PhD thesis + defense"
+    ]
+   }
+  },
+  "highlights": [
+   "Strong Swiss biomedical research ecosystem",
+   "Collaboration with hospitals and research institutes",
+   "High-level training in translational medicine",
+   "Strong publication and research output expectations",
+   "International PhD community",
+   "Access to cutting-edge lab facilities"
+  ],
+  "careers": {
+   "lead": "After completion, graduates typically work as:",
+   "roles": [
+    "Biomedical researcher",
+    "Postdoctoral scientist",
+    "Pharmaceutical R&D scientist",
+    "Clinical research associate",
+    "Academic lecturer / professor (after postdoc)",
+    "Biotechnology industry scientist",
+    "Public health research specialist"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "PhD graduates will be able to:",
+   "items": [
+    "Conduct independent biomedical research",
+    "Design and execute laboratory experiments",
+    "Analyse biological and clinical data",
+    "Publish scientific research papers",
+    "Contribute to medical and scientific innovation",
+    "Work in interdisciplinary research teams"
+   ]
+  },
+  "admission": {
+   "lead": "Admission is not centralized like Bachelor/Master programmes. Instead:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {
+    "Step 1 – Find a position": [
+     "You must apply for open PhD positions at institutes (IRB, IOR, etc.)",
+     "Positions are usually advertised on institute websites"
+    ],
+    "Step 2 – Supervisor agreement": [
+     "You must secure a PhD supervisor + funded project"
+    ],
+    "Step 3 – Application submission": [
+     "Documents include:",
+     "CV",
+     "Motivation letter",
+     "Master’s degree certificate",
+     "Research proposal (1–5 pages)",
+     "Supervisor confirmation letter",
+     "ID/passport"
+    ]
+   },
+   "items": []
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "Tuition Fee",
+     "value": "Low academic fee (Swiss public system)"
+    }
+   ],
+   "living": [
+    {
+     "label": "Funding",
+     "value": "Usually salary-based PhD positions"
+    },
+    {
+     "label": "Living Costs",
+     "value": "Covered by stipend/salary in most cases"
+    }
+   ],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "Università della Svizzera italiana (USI)"
+ },
+ {
+  "matchKeys": [
+   "phdininformatics"
+  ],
+  "tokens": [
+   "informatics",
+   "phd"
+  ],
+  "docTitle": "PhD in Informatics",
+  "programmeName": "PhD in Informatics",
+  "university": "Università della Svizzera italiana",
+  "degreeAwarded": "Doctor of Philosophy (PhD) in Informatics",
+  "department": null,
+  "duration": "Typically 3–5 years (up to ~6 years maximum)",
+  "credits": null,
+  "language": "English",
+  "studyMode": "Full-time research + teaching assistantship",
+  "campus": "Lugano, Switzerland",
+  "intake": null,
+  "applicationDeadline": "~1 May (Autumn intake) / ~1 November (Spring intake)",
+  "internship": null,
+  "otherFacts": {
+   "Faculty": "Faculty of Informatics",
+   "ECTS Credits": "No fixed ECTS (research-based doctorate; limited doctoral training courses)",
+   "Start Dates": "Spring (March) and Autumn (September) intakes",
+   "Programme Type": "Research doctorate (AI, software engineering, data science, computational science)"
+  },
+  "about": "The PhD in Informatics at USI is a high-level research doctorate designed to train students for careers in:\n\nacademic research\n\nindustrial research (Big Tech / AI labs)\n\nadvanced software engineering\n\ncomputational science\n\nA PhD student is expected to:\n\nwork closely with one or more professors\n\ndevelop original scientific research contributions\n\npublish papers in international conferences/journals\n\nbuild deep expertise in a specific informatics area (USI)\n\nUSI Informatics is particularly strong in:\n\nSoftware Engineering\n\nArtificial Intelligence\n\nMachine Learning\n\nData Science\n\nDistributed Systems\n\nComputational Science (USI)",
+  "specialisations": {
+   "lead": "PhD research includes:",
+   "items": [
+    "Artificial Intelligence",
+    "Machine Learning",
+    "Software Engineering",
+    "Data Science",
+    "Bioinformatics",
+    "Distributed systems",
+    "Security and systems engineering (Università della Svizzera italiana)"
+   ],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "Unlike Bachelor/Master degrees, this PhD has no fixed semester curriculum. Instead, it is based on:",
+   "items": [],
+   "groups": {
+    "1. Research Work (Main Component)": [
+     "Define research topic with supervisor",
+     "Conduct original research",
+     "Publish academic papers",
+     "Develop thesis"
+    ],
+    "2. Teaching & Assistantship Duties": [
+     "Most PhD students are employed as research/teaching assistants:",
+     "Teaching tutorials or labs",
+     "Supporting research projects",
+     "Helping with courses",
+     "👉 This position usually comes with:",
+     "salary (stipend)",
+     "tuition fee coverage (USI)"
+    ],
+    "3. Doctoral Training Courses": [
+     "PhD students may attend courses such as:",
+     "Advanced Machine Learning",
+     "Software Engineering research topics",
+     "Data Analytics",
+     "Distributed Systems",
+     "Deep Learning Lab (Università della Svizzera italiana)",
+     "These are optional or recommended depending on research needs."
+    ],
+    "4. Progress & Thesis Defense": [
+     "Annual progress evaluations",
+     "Research milestones",
+     "Final PhD dissertation",
+     "Public defense (oral examination)"
+    ]
+   }
+  },
+  "highlights": [
+   "Strong research reputation in Switzerland",
+   "Collaboration with international labs and universities",
+   "Focus on real-world AI + software engineering problems",
+   "Fully funded positions (in most cases)",
+   "High employability in:",
+   "Google",
+   "Microsoft",
+   "Amazon",
+   "EPFL / ETH research ecosystem (USI)"
+  ],
+  "careers": {
+   "lead": "After completion, graduates typically become:",
+   "roles": [
+    "University professors",
+    "AI / ML researchers",
+    "Software engineering researchers",
+    "Data science scientists",
+    "R&D engineers in tech companies",
+    "Postdoctoral researchers"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "",
+   "items": []
+  },
+  "admission": {
+   "lead": "To apply, candidates generally need:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {
+    "Application process:": [
+     "Submit CV, transcripts, recommendation letters",
+     "Research statement / interest area",
+     "Match with a professor (very important)",
+     "Interview if shortlisted"
+    ]
+   },
+   "items": [
+    "A Master’s degree in Computer Science / Informatics / related field (USI)",
+    "Strong academic background in:",
+    "programming",
+    "algorithms",
+    "mathematics",
+    "English proficiency (required)",
+    "Research motivation and prior research exposure (preferred)"
+   ]
+  },
+  "tuition": {
+   "fees": [],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "Università della Svizzera italiana (USI)"
+ },
+ {
+  "matchKeys": [
+   "phdincommunicationsciences"
+  ],
+  "tokens": [
+   "communication",
+   "phd",
+   "sciences"
+  ],
+  "docTitle": "PhD in Communication Sciences",
+  "programmeName": "PhD in Communication Sciences",
+  "university": "Università della Svizzera italiana",
+  "degreeAwarded": "Doctor of Philosophy (PhD) in Communication Sciences",
+  "department": null,
+  "duration": "Typically 3–5 years (up to ~6 years depending on progress)",
+  "credits": null,
+  "language": "English (most doctoral courses/seminars)",
+  "studyMode": "Full-time research + doctoral coursework + teaching assistantship",
+  "campus": "Lugano, Switzerland",
+  "intake": null,
+  "applicationDeadline": "Varies by position (typically spring/summer depending on funding/project)",
+  "internship": null,
+  "otherFacts": {
+   "Faculty": "Faculty of Communication, Culture and Society",
+   "ECTS Credits": "~15 ECTS minimum doctoral coursework requirement",
+   "Start Dates": "Usually Autumn (September) intake",
+   "Programme Type": "Research doctorate in communication, media, marketing, organization, and society"
+  },
+  "about": "The PhD in Communication Sciences at USI is a research-intensive doctoral programme where students conduct original research in areas such as:\n\ncommunication theory\n\nmedia and digital communication\n\nmarketing and consumer culture\n\norganizational communication\n\ncorporate communication and reputation\n\nsocial media and digital society\n\nThe programme is part of USI’s Faculty of Communication, Culture and Society, which is known for its interdisciplinary approach combining humanities, social sciences, economics, and technology. (Università della Svizzera italiana)\n\nPhD students typically work under the supervision of a professor while contributing to ongoing research projects and producing a doctoral thesis.",
+  "specialisations": {
+   "lead": "Main PhD research themes include:",
+   "items": [
+    "Media studies and digital communication",
+    "Consumer behaviour and marketing culture",
+    "Organizational communication",
+    "Corporate communication and branding",
+    "Health communication",
+    "Social and cultural communication systems",
+    "Digital platforms and society"
+   ],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "The PhD is not course-based like Bachelor/Master programmes.",
+   "items": [],
+   "groups": {
+    "1. Core Component – Research": [
+     "Independent doctoral research under supervision",
+     "Development of a PhD thesis",
+     "Publication of academic papers",
+     "Participation in research seminars"
+    ],
+    "2. Coursework & Training (minimum ~15 ECTS)": [
+     "PhD students must complete doctoral-level training such as:",
+     "research methods (qualitative & quantitative)",
+     "advanced communication theory",
+     "seminars and workshops",
+     "winter/summer schools",
+     "academic writing training (USI Desk)"
+    ],
+    "3. Teaching & Assistantship (if funded)": [
+     "Many PhD students:",
+     "assist professors in teaching",
+     "support research projects",
+     "organize academic events"
+    ]
+   }
+  },
+  "highlights": [
+   "Strong interdisciplinary research environment",
+   "Focus on real-world communication issues (media, marketing, society)",
+   "Close collaboration with international research projects",
+   "Possibility of research stays abroad (mobility programs)",
+   "Strong academic networking in Europe"
+  ],
+  "careers": {
+   "lead": "After completion, graduates typically pursue:",
+   "roles": [],
+   "groups": {
+    "Academic path:": [
+     "Postdoctoral researcher",
+     "University lecturer / professor",
+     "Research fellow"
+    ],
+    "Industry path:": [
+     "Communication strategist",
+     "Media research analyst",
+     "Marketing research lead",
+     "Corporate communication expert",
+     "Policy / think tank researcher"
+    ]
+   }
+  },
+  "outcomes": {
+   "lead": "PhD graduates will be able to:",
+   "items": [
+    "Conduct independent social science research",
+    "Design and execute communication studies",
+    "Analyse media, markets, and organizational systems",
+    "Publish in academic journals",
+    "Teach at university level",
+    "Lead research projects"
+   ]
+  },
+  "admission": {
+   "lead": "To apply, candidates usually need:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {
+    "Very Important Step:": [
+     "You usually must contact and align with a supervisor before admission",
+     "Admission depends heavily on research fit + funding availability"
+    ]
+   },
+   "items": [
+    "Master’s degree in:",
+    "Communication",
+    "Media Studies",
+    "Sociology",
+    "Marketing",
+    "Psychology",
+    "Related social sciences (USI Content)",
+    "Strong academic record (often high grades required)",
+    "Research proposal aligned with faculty expertise",
+    "CV and motivation letter",
+    "Recommendation letters",
+    "English proficiency"
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "Tuition Fee",
+     "value": "Low (Swiss public doctoral fees)"
+    }
+   ],
+   "living": [
+    {
+     "label": "Main funding",
+     "value": "Salary via assistantship or project funding"
+    },
+    {
+     "label": "Living cost",
+     "value": "Covered if funded, otherwise self-financed"
+    }
+   ],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "Università della Svizzera italiana (USI)"
+ },
+ {
+  "matchKeys": [
+   "phdineconomics"
+  ],
+  "tokens": [
+   "economics",
+   "phd"
+  ],
+  "docTitle": "PhD in Economics",
+  "programmeName": "PhD in Economics",
+  "university": "Università della Svizzera italiana",
+  "degreeAwarded": "Doctor of Philosophy (PhD) in Economics",
+  "department": null,
+  "duration": "Minimum 3 years (typically 4–5 years)",
+  "credits": null,
+  "language": "English",
+  "studyMode": "Full-time research + teaching assistantship",
+  "campus": "Lugano, Switzerland",
+  "intake": "September (main intake)",
+  "applicationDeadline": "Usually around January 15 (varies by call) (Eco USI)",
+  "internship": null,
+  "otherFacts": {
+   "Faculty": "Faculty of Economics",
+   "ECTS Credits": "~30 ECTS coursework + dissertation (research-heavy)",
+   "Programme Type": "Research doctorate (Economics / Econometrics / Finance / Management)"
+  },
+  "about": "The PhD in Economics at USI is a highly structured research doctorate designed to train students for careers in:\n\nacademic research (top universities)\n\ncentral banks and policy institutions\n\nquantitative finance / economics research roles\n\nIt is part of a broader set of doctoral tracks including:\n\nEconomics\n\nEconometrics & Statistics\n\nFinance\n\nManagement (Eco USI)\n\nThe programme is known for being quantitatively intensive and research-driven, with strong emphasis on:\n\nmicroeconomics\n\nmacroeconomics\n\neconometrics\n\nmathematical economics",
+  "specialisations": {
+   "lead": "",
+   "items": [],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "The PhD is split into two main phases:",
+   "items": [],
+   "groups": {
+    "Phase 1 – Coursework (Year 1)": [
+     "genui{\"economics_markets_learning_block_staging\":{\"type_id\":\"DEMAND_ELASTICITY\"}}",
+     "Students complete core PhD-level training in:",
+     "microeconomic theory",
+     "macroeconomic theory",
+     "econometrics",
+     "Plus additional training such as:",
+     "advanced mathematics for economics",
+     "research methods",
+     "📌 In this phase, students are also evaluated through exams and must qualify to continue."
+    ],
+    "Phase 2 – Research (Years 2–5)": [
+     "After passing coursework:",
+     "students begin dissertation research",
+     "select thesis topic + supervisor",
+     "attend seminars and workshops",
+     "assist in teaching or research projects",
+     "The dissertation typically consists of:",
+     "at least 3 research papers",
+     "original contribution to economics"
+    ]
+   }
+  },
+  "highlights": [
+   "Strong quantitative economics training",
+   "Structured PhD (rare in Europe outside top schools)",
+   "Fully funded (salary-based)",
+   "Good placement record in academia and policy institutions",
+   "Connection to Swiss research ecosystem (SNB, SNF, etc.)"
+  ],
+  "careers": {
+   "lead": "After completion, graduates typically go into:",
+   "roles": [],
+   "groups": {
+    "Academic path:": [
+     "Postdoctoral researcher",
+     "Assistant professor / lecturer",
+     "Research economist"
+    ],
+    "Industry path:": [
+     "Central banks (SNB, ECB, IMF-type institutions)",
+     "Economic consulting",
+     "Quantitative finance roles",
+     "Data-driven policy institutions"
+    ]
+   }
+  },
+  "outcomes": {
+   "lead": "PhD graduates will be able to:",
+   "items": [
+    "conduct independent economic research",
+    "build and estimate econometric models",
+    "analyse macro/micro economic systems",
+    "publish academic papers",
+    "contribute to policy and financial research"
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally need:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "Master’s degree in:",
+    "Economics",
+    "Econometrics",
+    "Finance",
+    "Mathematics / Statistics / Quantitative fields",
+    "Strong quantitative background",
+    "GRE (strong preference, especially Quant section)",
+    "Research potential (very important)",
+    "English proficiency (IELTS/TOEFL optional in some cases) (Eco USI)",
+    "📌 Ideal candidates often already have:",
+    "advanced econometrics courses",
+    "strong math training",
+    "research exposure (thesis or RA work)"
+   ]
+  },
+  "tuition": {
+   "fees": [],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "Università della Svizzera italiana (USI)"
+ },
+ {
+  "matchKeys": [
+   "doctorofmedicinedrmedmd",
+   "doctorofmedicine",
+   "phddoctorofmedicine"
+  ],
+  "tokens": [
+   "doctor",
+   "medicine",
+   "phd"
+  ],
+  "docTitle": "PhD Doctor of Medicine",
+  "programmeName": "Doctor of Medicine (Dr. med. / MD)",
+  "university": "Università della Svizzera italiana",
+  "degreeAwarded": "Doctor medicinae (Dr. med.)",
+  "department": null,
+  "duration": "Research doctorate (duration varies, typically 2–4+ years after medical studies)",
+  "credits": null,
+  "language": "English / multilingual academic environment",
+  "studyMode": "Research-based doctoral thesis (not clinical training)",
+  "campus": "Lugano, Switzerland",
+  "intake": "Flexible (after approval of research project)",
+  "applicationDeadline": "Rolling / based on dissertation submission and approval",
+  "internship": null,
+  "otherFacts": {
+   "Faculty": "Faculty of Biomedical Sciences",
+   "ECTS Credits": "Not structured as a standard ECTS degree (research thesis-based doctorate)",
+   "Programme Type": "Medical research doctorate (Dr. med.), not equivalent to becoming a clinical doctor license"
+  },
+  "about": "The Doctor of Medicine (Dr. med.) at USI Biomedical Sciences is a doctoral research degree in medicine, not a clinical MBBS/MD training programme.\n\nIt is designed for students who:\n\nalready hold a medical degree (MD equivalent or Swiss-recognised medical diploma)\n\nwant to conduct independent scientific medical research\n\nwish to obtain a doctoral thesis-based title in medicine\n\nAccording to USI, the degree is awarded after completing a scientific dissertation demonstrating the ability to conduct independent medical research. (USI Biomedicine)",
+  "specialisations": {
+   "lead": "",
+   "items": [],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "",
+   "items": [],
+   "groups": {
+    "1. Research Dissertation (Main Component)": [
+     "Original medical research topic",
+     "Can be based on clinical, translational, or biomedical research",
+     "Written thesis submitted for evaluation",
+     "genui{\"biology_anatomy_physiology_learning_block_staging\":{\"type_id\":\"CORTISOL_REGULATION\"}}",
+     "Focus: Developing scientific research understanding of human disease mechanisms and medical systems."
+    ],
+    "2. Thesis Evaluation Process": [
+     "Submission of dissertation",
+     "Supervisor evaluation report",
+     "Anti-plagiarism verification",
+     "Review by doctoral committee",
+     "Final approval for awarding Dr. med. title (USI Biomedicine)"
+    ]
+   }
+  },
+  "highlights": [
+   "Fully research-based medical doctorate",
+   "No classroom coursework like Bachelor/Master medicine",
+   "Focus on clinical research or biomedical investigation",
+   "Often done alongside hospital or institute research projects",
+   "Requires strong scientific writing and research ability"
+  ],
+  "careers": {
+   "lead": "After completing Dr. med., candidates typically pursue:",
+   "roles": [],
+   "groups": {
+    "Academic / Research Path:": [
+     "Medical researcher",
+     "Clinical research scientist",
+     "University lecturer (medicine/biomedical fields)",
+     "Postdoctoral researcher"
+    ],
+    "Clinical Path (separate from this degree):": [
+     "Does NOT itself qualify you as a practicing physician",
+     "Clinical specialization requires separate medical training route"
+    ]
+   }
+  },
+  "outcomes": {
+   "lead": "Graduates will be able to:",
+   "items": [
+    "Conduct independent medical research",
+    "Design clinical or translational studies",
+    "Analyse medical data and disease mechanisms",
+    "Publish scientific papers in medicine",
+    "Contribute to biomedical innovation"
+   ]
+  },
+  "admission": {
+   "lead": "",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": []
+  },
+  "tuition": {
+   "fees": [],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "Università della Svizzera italiana (USI)"
+ }
+]

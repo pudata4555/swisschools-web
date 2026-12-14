@@ -348,7 +348,16 @@
     "Economics",
     "Business Law",
     "Mathematics and Statistics",
-    "Students may further personalize their studies through elective Business Administration modules and one or more minors from other academic disciplines. (wiso.unibe.ch)"
+    "Students may further personalize their studies through elective Business Administration modules and one or more minors from other academic disciplines. (wiso.unibe.ch)",
+    "Financial Accounting",
+    "Corporate Finance",
+    "Marketing",
+    "Human Resource Management",
+    "Organizational Behaviour",
+    "Strategic Management",
+    "Business Information Systems",
+    "Elective Business Administration Courses",
+    "Bachelor’s Thesis"
    ],
    "groups": {}
   },
@@ -364,17 +373,6 @@
      "Mathematics",
      "Statistics",
      "Quantitative Methods"
-    ],
-    "Main Study Programme": [
-     "Financial Accounting",
-     "Corporate Finance",
-     "Marketing",
-     "Human Resource Management",
-     "Organizational Behaviour",
-     "Strategic Management",
-     "Business Information Systems",
-     "Elective Business Administration Courses",
-     "Bachelor’s Thesis"
     ],
     "Minor Studies": [
      "Students combine their Business Administration major with one or more minors (15–60 ECTS) chosen from a broad range of disciplines across the University of Bern."
@@ -1940,7 +1938,15 @@
     "Legal History",
     "Foundations of Law",
     "Legal Research and Case Analysis",
-    "The programme focuses on building a broad legal education rather than early specialization, ensuring students acquire knowledge across all major branches of law. (Rechtswissenschaftliche Fakultät)"
+    "The programme focuses on building a broad legal education rather than early specialization, ensuring students acquire knowledge across all major branches of law. (Rechtswissenschaftliche Fakultät)",
+    "Advanced Private Law",
+    "Advanced Criminal Law",
+    "Advanced Public Law",
+    "Economic Law",
+    "Foundational Legal Modules",
+    "Legal Seminars",
+    "Legal Problem Sets",
+    "Case Analysis"
    ],
    "groups": {}
   },
@@ -1958,16 +1964,6 @@
      "Private Law I",
      "Criminal Law I",
      "Public Law I"
-    ],
-    "Main Study Period (Years 2 & 3)": [
-     "Advanced Private Law",
-     "Advanced Criminal Law",
-     "Advanced Public Law",
-     "Economic Law",
-     "Foundational Legal Modules",
-     "Legal Seminars",
-     "Legal Problem Sets",
-     "Case Analysis"
     ],
     "Practical Academic Training": [
      "Seminar participation",
@@ -3538,7 +3534,7 @@
   ],
   "docTitle": "MS Bioinformatics and Computational Biology",
   "programmeName": "Master of Science in Bioinformatics and Computational Biology",
-  "university": "University of Bern (in collaboration with the University of Fribourg)",
+  "university": "University of Bern",
   "degreeAwarded": "Master of Science in Bioinformatics and Computational Biology (MSc)",
   "department": "Interfaculty Bioinformatics Unit (IBU)",
   "duration": "2 years (4 semesters)",
@@ -3700,7 +3696,8 @@
    "note": "International students should also budget for accommodation, health insurance, books, computing resources, transportation, and other living expenses while studying in Switzerland."
   },
   "ideal": "",
-  "why": []
+  "why": [],
+  "universityInDocument": "University of Bern (in collaboration with the University of Fribourg)"
  },
  {
   "matchKeys": [
@@ -3715,7 +3712,7 @@
   ],
   "docTitle": "MS Biomedical Engineering",
   "programmeName": "Master of Science in Biomedical Engineering",
-  "university": "University of Bern (in cooperation with Bern University of Applied Sciences – BFH)",
+  "university": "University of Bern",
   "degreeAwarded": "Master of Science (MSc) in Biomedical Engineering",
   "department": "ARTORG Center for Biomedical Engineering Research",
   "duration": "2 years (4 semesters); may be extended up to 6 semesters",
@@ -3878,7 +3875,8 @@
    "note": "International students should also budget for accommodation, health insurance, books, laboratory materials, transportation, and other living expenses while studying in Switzerland."
   },
   "ideal": "",
-  "why": []
+  "why": [],
+  "universityInDocument": "University of Bern (in cooperation with Bern University of Applied Sciences – BFH)"
  },
  {
   "matchKeys": [
@@ -3930,7 +3928,15 @@
     "Decision-Making",
     "Corporate Governance",
     "Digital Business",
-    "(wiso.unibe.ch)"
+    "(wiso.unibe.ch)",
+    "Students select advanced modules according to their chosen specialisation, such as:",
+    "Corporate Finance",
+    "Financial Management",
+    "Accounting, Control, and Finance",
+    "Management",
+    "Marketing",
+    "Information Systems",
+    "Business Analytics"
    ],
    "groups": {}
   },
@@ -3945,16 +3951,6 @@
      "Quantitative Methods",
      "Business Analysis",
      "Academic Research"
-    ],
-    "Specialisation Modules": [
-     "Students select advanced modules according to their chosen specialisation, such as:",
-     "Corporate Finance",
-     "Financial Management",
-     "Accounting, Control, and Finance",
-     "Management",
-     "Marketing",
-     "Information Systems",
-     "Business Analytics"
     ],
     "Elective Modules": [
      "Students may choose from a wide range of business electives to customise their degree according to their interests and career aspirations."
@@ -4434,15 +4430,6 @@
      "Oral Surgery",
      "Comprehensive Patient Management"
     ],
-    "Professional Skills": [
-     "Students develop competencies in:",
-     "Clinical Decision-Making",
-     "Patient Communication",
-     "Practice Administration",
-     "Professional Ethics",
-     "Teamwork",
-     "Evidence-Based Dentistry"
-    ],
     "Assessments": [
      "Faculty examinations throughout the programme",
      "Master's examination",
@@ -4473,7 +4460,14 @@
     "Oral Health Consultant",
     "Graduates may also continue with:",
     "Doctor of Dental Medicine (Dr. med. dent.)",
-    "Master of Advanced Studies (MAS) in specialised dental disciplines such as Orthodontics, Periodontology, Oral Surgery, Prosthodontics, or Pediatric Dentistry. (Medizinische Fakultät)"
+    "Master of Advanced Studies (MAS) in specialised dental disciplines such as Orthodontics, Periodontology, Oral Surgery, Prosthodontics, or Pediatric Dentistry. (Medizinische Fakultät)",
+    "Students develop competencies in:",
+    "Clinical Decision-Making",
+    "Patient Communication",
+    "Practice Administration",
+    "Professional Ethics",
+    "Teamwork",
+    "Evidence-Based Dentistry"
    ],
    "groups": {}
   },
@@ -4547,7 +4541,7 @@
    "ECTS Credits": "120 ECTS",
    "Programme Structure": "Major Programme (90 ECTS) + Minor (30 ECTS), with optional Special Qualification. (Philosophisch-historische Fakultät)"
   },
-  "about": "The Master of Arts in Digital Humanities at the University of Bern is an interdisciplinary programme that combines digital technologies with the humanities, cultural studies, and social sciences. Students learn how to apply computational methods to humanities research while critically reflecting on the theoretical, cultural, and ethical implications of digital technologies. (Philosophisch-historische Fakultät)\n\nThe programme bridges computer science and the humanities by equipping students with practical digital skills alongside scholarly expertise. Students gain experience in programming, data analysis, digital editions, computational linguistics, cultural analytics, and digital research methodologies while working on independent research projects.\n\nA distinctive feature of the programme is its strong emphasis on project-based learning, collaboration with research and cultural institutions, and the opportunity to specialise in emerging areas of Digital Humanities. Graduates are prepared for careers in academia, museums, libraries, archives, digital heritage institutions, media, and the public sector. (Philosophisch-historische Fakultät)",
+  "about": "The Master of Arts in Digital Humanities at the University of Bern is an interdisciplinary programme that combines digital technologies with the humanities, cultural studies, and social sciences. Students learn how to apply computational methods to humanities research while critically reflecting on the theoretical, cultural, and ethical implications of digital technologies. (Philosophisch-historische Fakultät)\n\nThe programme bridges computer science and the humanities by equipping students with practical digital skills alongside scholarly expertise. Students gain experience in programming, data analysis, digital editions, computational linguistics, cultural analytics, and digital research methodologies while working on independent research projects.\n\nA distinctive feature of the programme is its strong emphasis on project-based learning, collaboration with research and cultural institutions, and the opportunity to specialise in emerging areas of Digital Humanities. Graduates are prepared for careers in academia, museums, libraries, archives, digital heritage institutions, media, and the public sector. (Philosophisch-historische Fakultät)\n\nIntroduction to Digital Humanities\n\nDigital Humanities Lab\n\nIntroduction to Programming (Python)",
   "specialisations": {
    "lead": "Students may choose one of the following optional special qualifications:",
    "items": [
@@ -4568,7 +4562,8 @@
     "Philosophy of Science",
     "Media Theory",
     "Digital Publishing",
-    "(Philosophisch-historische Fakultät)"
+    "(Philosophisch-historische Fakultät)",
+    "Students complete two advanced seminars within their chosen special qualification."
    ],
    "groups": {}
   },
@@ -4576,11 +4571,6 @@
    "lead": "The curriculum consists of 120 ECTS and generally includes:",
    "items": [],
    "groups": {
-    "Introduction Module (10 ECTS)": [
-     "Introduction to Digital Humanities",
-     "Digital Humanities Lab",
-     "Introduction to Programming (Python)"
-    ],
     "Theories, Approaches & Solutions (12 ECTS)": [
      "Perspectives on Digital Humanities",
      "Digital Humanities Approaches",
@@ -4590,9 +4580,6 @@
      "Critical Algorithm Studies",
      "Philosophy of Science",
      "Media Theory"
-    ],
-    "Specialisation Module (12 ECTS)": [
-     "Students complete two advanced seminars within their chosen special qualification."
     ],
     "Work Experience (16 ECTS)": [
      "Students undertake:",
@@ -4695,7 +4682,7 @@
   ],
   "docTitle": "Master of Science in Earth Sciences",
   "programmeName": "Master of Science in Earth Sciences",
-  "university": "University of Bern (jointly offered with the University of Fribourg)",
+  "university": "University of Bern",
   "degreeAwarded": "Master of Science in Earth Sciences (MSc)",
   "department": "Institute of Geological Sciences",
   "duration": "2 years (4 semesters)",
@@ -4838,7 +4825,8 @@
    "note": "International students should also budget for accommodation, health insurance, field excursions, laboratory expenses, study materials, transportation, and other living costs while studying in Switzerland."
   },
   "ideal": "",
-  "why": []
+  "why": [],
+  "universityInDocument": "University of Bern (jointly offered with the University of Fribourg)"
  },
  {
   "matchKeys": [
@@ -6356,7 +6344,8 @@
     "Personality Psychology, Differential Psychology and Diagnostics",
     "Psychology of Digitalisation",
     "Social Psychology and Social Neuroscience",
-    "Each field offers advanced modules taught by the respective research groups of the Institute of Psychology. (Philosophy & Human Sciences Faculty)"
+    "Each field offers advanced modules taught by the respective research groups of the Institute of Psychology. (Philosophy & Human Sciences Faculty)",
+    "Students complete advanced modules in three selected areas of psychology."
    ],
    "groups": {}
   },
@@ -6364,9 +6353,6 @@
    "lead": "The curriculum consists of 120 ECTS and generally includes:",
    "items": [],
    "groups": {
-    "Specialist Topic Areas (60 ECTS)": [
-     "Students complete advanced modules in three selected areas of psychology."
-    ],
     "Methodology Courses (10 ECTS)": [
      "Students undertake advanced research methodology training, including:",
      "Psychological Diagnostics (mandatory)",

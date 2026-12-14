@@ -883,7 +883,10 @@
     "Environmental Design",
     "Regional & Territorial Development",
     "Research-Based Design Studios",
-    "Students tailor their studies through elective courses, design studios, seminars, and research projects."
+    "Students tailor their studies through elective courses, design studios, seminars, and research projects.",
+    "Advanced Landscape Design",
+    "Urban and Regional Landscape Systems",
+    "Ecological Design Strategies"
    ],
    "groups": {}
   },
@@ -906,20 +909,11 @@
      "Construction & Materials",
      "Landscape Technologies"
     ],
-    "Specialized Subjects": [
-     "Advanced Landscape Design",
-     "Urban and Regional Landscape Systems",
-     "Ecological Design Strategies"
-    ],
     "Design Studios": [
      "The design studio is the central component of the programme, integrating theoretical and practical learning."
     ],
     "Master's Thesis": [
      "Independent research and design project addressing a complex landscape architecture challenge."
-    ],
-    "Professional Internship": [
-     "Mandatory external internship of at least six months.",
-     "A key educational principle is the integration of all disciplinary knowledge into design studio work."
     ]
    }
   },
@@ -949,7 +943,9 @@
     "Landscape Project Manager",
     "Research Associate",
     "PhD Researcher",
-    "Graduates find opportunities in architecture firms, landscape architecture studios, urban planning agencies, environmental consultancies, public authorities, NGOs, and research institutions. (Master in Landscape Architecture)"
+    "Graduates find opportunities in architecture firms, landscape architecture studios, urban planning agencies, environmental consultancies, public authorities, NGOs, and research institutions. (Master in Landscape Architecture)",
+    "Mandatory external internship of at least six months.",
+    "A key educational principle is the integration of all disciplinary knowledge into design studio work."
    ],
    "groups": {}
   },
@@ -1071,7 +1067,8 @@
     "Traffic Engineering",
     "Sustainable Regional Development",
     "Infrastructure Investment and Asset Management",
-    "Students can tailor their studies through specialist and elective courses based on their career interests."
+    "Students can tailor their studies through specialist and elective courses based on their career interests.",
+    "Advanced courses in transport planning, urban systems, infrastructure management, and spatial policy."
    ],
    "groups": {}
   },
@@ -1084,9 +1081,6 @@
     ],
     "Compulsory Courses": [
      "Core concepts in spatial planning, infrastructure systems, mobility, and sustainable development."
-    ],
-    "Specialist Courses": [
-     "Advanced courses in transport planning, urban systems, infrastructure management, and spatial policy."
     ],
     "Elective Courses": [
      "Students can choose interdisciplinary modules from related ETH departments."
@@ -1506,16 +1500,7 @@
    "lead": "",
    "items": [],
    "groups": {
-    "Total Credits: 120 ECTS": [],
-    "Key Features": [
-     "Major specialization",
-     "One or two minor subjects",
-     "Elective courses",
-     "Professional internship (minimum 16 weeks)",
-     "Independent Master's thesis",
-     "Research and industry-oriented learning",
-     "The internship is typically completed during the third semester and provides practical exposure to professional agricultural environments."
-    ]
+    "Total Credits: 120 ECTS": []
    }
   },
   "highlights": [
@@ -1527,7 +1512,14 @@
    "Access to world-class agricultural and environmental research facilities.",
    "Strong industry and research collaborations.",
    "Excellent preparation for doctoral studies and research careers.",
-   "International learning environment."
+   "International learning environment.",
+   "Major specialization",
+   "One or two minor subjects",
+   "Elective courses",
+   "Professional internship (minimum 16 weeks)",
+   "Independent Master's thesis",
+   "Research and industry-oriented learning",
+   "The internship is typically completed during the third semester and provides practical exposure to professional agricultural environments."
   ],
   "careers": {
    "lead": "Graduates can pursue careers as:",
@@ -1653,7 +1645,7 @@
   ],
   "docTitle": "Applied Geophysics",
   "programmeName": "Joint Master in Applied Geophysics",
-  "university": "ETH Zurich (Joint Programme)",
+  "university": "ETH Zurich",
   "degreeAwarded": "Joint Master's Degree in Applied Geophysics",
   "department": null,
   "duration": "2 Years",
@@ -1843,7 +1835,8 @@
    "note": ""
   },
   "ideal": "This programme is ideal for graduates in Geophysics, Earth Sciences, Geology, Physics, Applied Mathematics, Geosciences, and Engineering who are interested in subsurface exploration, energy resources, environmental monitoring, climate challenges, natural hazards, and advanced computational Earth Science applications. The programme is particularly suited for students seeking an international career in geoscience, energy, infrastructure, environmental consulting, or research.",
-  "why": []
+  "why": [],
+  "universityInDocument": "ETH Zurich (Joint Programme)"
  },
  {
   "matchKeys": [
@@ -7687,7 +7680,7 @@
   ],
   "docTitle": "MSc Neural Systems and Computation",
   "programmeName": "MSc Neural Systems and Computation",
-  "university": "ETH Zurich & University of Zurich (Joint Programme)",
+  "university": "ETH Zurich",
   "degreeAwarded": "Joint Master of Science UZH–ETH in Neural Systems and Computation",
   "department": null,
   "duration": "1.5–2 Years",
@@ -7868,7 +7861,8 @@
    "note": ""
   },
   "ideal": "This programme is ideal for graduates in: Neuroscience Computer Science Artificial Intelligence Data Science Physics Mathematics Biomedical Engineering Electrical Engineering Cognitive Science Biology It is particularly suitable for students interested in computational neuroscience, brain-inspired artificial intelligence, neurotechnology, cognitive systems, machine learning, neural modelling, and advanced brain research. The programme provides an excellent pathway to PhD studies and careers at the intersection of neuroscience and AI.",
-  "why": []
+  "why": [],
+  "universityInDocument": "ETH Zurich & University of Zurich (Joint Programme)"
  },
  {
   "matchKeys": [
@@ -7882,7 +7876,7 @@
   ],
   "docTitle": "MSc Nuclear Engineering",
   "programmeName": "MSc Nuclear Engineering",
-  "university": "ETH Zurich, EPFL & Paul Scherrer Institute (Joint Programme)",
+  "university": "ETH Zurich",
   "degreeAwarded": "Master of Science in Nuclear Engineering ETH Zurich – EPFL",
   "department": null,
   "duration": "2 Years (4 Semesters)",
@@ -8071,7 +8065,8 @@
    "note": ""
   },
   "ideal": "This programme is ideal for graduates in: Mechanical Engineering Electrical Engineering Chemical Engineering Materials Science Physics Mathematics Nuclear Engineering Energy Engineering Microtechnology It is particularly suited for students interested in nuclear energy systems, reactor technology, radiation science, nuclear safety, fusion energy, advanced energy systems, and sustainable power generation. The programme offers an excellent pathway to careers in the nuclear sector, advanced energy research, and doctoral studies.",
-  "why": []
+  "why": [],
+  "universityInDocument": "ETH Zurich, EPFL & Paul Scherrer Institute (Joint Programme)"
  },
  {
   "matchKeys": [

@@ -87,7 +87,8 @@ async function main() {
   const records = JSON.parse(fs.readFileSync(file, "utf8"));
   if (!Array.isArray(records) || !records.length) throw new Error("File holds no records");
 
-  const uniName = records[0].university || "ETH Zurich";
+  const uniName = value("university", records[0].university);
+  if (!uniName) throw new Error("No university named, in the file or with --university");
   const unis = await prisma.university.findMany({ select: { id: true, name: true } });
   const uni = unis.find((u) => squash(u.name) === squash(uniName)) ||
     unis.find((u) => squash(u.name).includes(squash(uniName)) || squash(uniName).includes(squash(u.name)));

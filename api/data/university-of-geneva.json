@@ -1,0 +1,3836 @@
+[
+ {
+  "matchKeys": [
+   "bachelorofscienceinbiochemistrybiochimie",
+   "inbiochemistrybiochimie",
+   "bachelorofscienceinbiochemistry",
+   "inbiochemistry",
+   "bsbiochemistry",
+   "biochemistry"
+  ],
+  "tokens": [
+   "biochemistry",
+   "science"
+  ],
+  "docTitle": "BS Biochemistry",
+  "programmeName": "Bachelor of Science in Biochemistry (Biochimie)",
+  "university": "University of Geneva",
+  "degreeAwarded": "Bachelor of Science (BSc)",
+  "department": null,
+  "duration": "3 years (6 semesters, 180 ECTS)",
+  "credits": null,
+  "language": "French (a good knowledge of English is recommended)",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Geneva, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "30 April for most applicants; 28 February for applicants who require a Swiss visa (subject to annual updates).",
+  "internship": null,
+  "otherFacts": {},
+  "about": "The Bachelor of Science in Biochemistry at the University of Geneva provides a strong foundation in molecular and biomolecular sciences. The programme explores how biological molecules are synthesized, degraded, and function within living organisms.\n\nStudents study key areas including fundamental biochemistry, genetics, molecular biology, analytical chemistry, bio-organic chemistry, inorganic chemistry, and physical chemistry. The curriculum also covers topics such as genetic information transfer, neurobiology, and biomacromolecules, preparing students for careers in biotechnology, pharmaceuticals, healthcare, and environmental sciences.\n\nA major feature of the programme is its strong practical emphasis. Laboratory work accounts for approximately 30% of the first year and 50% of the second and third years, providing extensive hands-on scientific training. The first three semesters are shared with the Chemistry programme, promoting interdisciplinary learning.",
+  "specialisations": {
+   "lead": "The programme includes study in the following areas:",
+   "items": [
+    "Fundamental Biochemistry",
+    "Molecular Biology",
+    "Molecular Genetics",
+    "Analytical Chemistry",
+    "Organic Chemistry",
+    "Bio-organic Chemistry",
+    "Inorganic Chemistry",
+    "Physical Chemistry",
+    "Cell Molecular Biology",
+    "Neurobiology",
+    "Biomacromolecules",
+    "Mathematics",
+    "Physics",
+    "Computer Science",
+    "Laboratory Practical Training",
+    "Bachelor's Research Project (Mémoire)",
+    "The curriculum generally consists of:",
+    "Core scientific courses",
+    "Extensive laboratory practical sessions",
+    "Experimental research training",
+    "Independent Bachelor's research project",
+    "Elective learning opportunities through academic mobility programmes."
+   ],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "",
+   "items": [],
+   "groups": {}
+  },
+  "highlights": [
+   "180 ECTS internationally recognised Bachelor's degree",
+   "Strong foundation in molecular and biomolecular sciences",
+   "Extensive laboratory training throughout the programme",
+   "Laboratory work comprises up to 50% of study time in later years",
+   "Interdisciplinary curriculum shared with Chemistry during the first three semesters",
+   "Research-oriented learning with an individual Bachelor's project",
+   "Student exchange opportunities with Swiss and international universities",
+   "Direct progression to Master's programmes in Biochemistry, Chemistry, Biology, Environmental Sciences, Neurosciences, Chemical Biology, and interdisciplinary sciences."
+  ],
+  "careers": {
+   "lead": "Graduates may pursue careers as:",
+   "roles": [
+    "Biochemist",
+    "Molecular Biology Laboratory Scientist",
+    "Biotechnology Research Assistant",
+    "Pharmaceutical Research Associate",
+    "Clinical Laboratory Scientist",
+    "Biomedical Research Technician",
+    "Quality Control or Quality Assurance Analyst",
+    "Environmental Scientist",
+    "Chemical Biology Researcher",
+    "Biotechnology Industry Specialist",
+    "Scientific Consultant",
+    "Research Assistant in Universities or Research Institutes",
+    "Master's and PhD Researcher in Biochemistry or related disciplines."
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completing the programme, students will be able to:",
+   "items": [
+    "Understand the molecular mechanisms underlying biological systems.",
+    "Apply principles of biochemistry, chemistry, and molecular biology to scientific problems.",
+    "Perform laboratory experiments using modern biochemical techniques.",
+    "Analyse and interpret scientific data accurately.",
+    "Understand biomolecular structure, function, synthesis, and degradation.",
+    "Conduct independent experimental research.",
+    "Communicate scientific findings effectively in written and oral formats.",
+    "Prepare for postgraduate study and professional careers in life sciences."
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally require:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A recognised secondary school qualification equivalent to the Swiss Maturity Certificate.",
+    "Fulfilment of the University of Geneva's undergraduate admission requirements.",
+    "Proof of French language proficiency, as the programme is taught in French.",
+    "A good knowledge of English is recommended for scientific literature.",
+    "Completed application including:",
+    "Academic transcripts",
+    "Secondary school certificates",
+    "Passport/identification",
+    "Supporting admission documents",
+    "Student visa documentation (for international applicants, where applicable)."
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "All students",
+     "value": "CHF 500 per semester"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "University of Geneva (UNIGE) – Faculty of Science"
+ },
+ {
+  "matchKeys": [
+   "bachelorofscienceinprehistoricarchaeologyarcheologieprehistorique",
+   "inprehistoricarchaeologyarcheologieprehistorique",
+   "bachelorofscienceinprehistoricarchaeology",
+   "inprehistoricarchaeology",
+   "bsprehistoricarchaeology",
+   "prehistoricarchaeology"
+  ],
+  "tokens": [
+   "archaeology",
+   "prehistoric",
+   "science"
+  ],
+  "docTitle": "BS Prehistoric Archaeology",
+  "programmeName": "Bachelor of Science in Prehistoric Archaeology (Archéologie préhistorique)",
+  "university": "University of Geneva",
+  "degreeAwarded": "Bachelor of Science (BSc)",
+  "department": null,
+  "duration": "3 years (6 semesters, 180 ECTS)",
+  "credits": null,
+  "language": "French",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Geneva, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "Generally 30 April for most applicants; 28 February for applicants requiring a Swiss visa (subject to annual updates). (bachelors.unige.ch)",
+  "internship": null,
+  "otherFacts": {},
+  "about": "The Bachelor in Prehistoric Archaeology at the University of Geneva provides a scientific approach to the study of prehistoric societies by combining archaeology with the natural sciences. Students develop knowledge of human prehistory while gaining practical skills in scientific methods used to analyse archaeological evidence.\n\nThe programme integrates disciplines such as Earth Sciences, Biology, Physics, Chemistry, and Biostatistics to better understand societies without written records. Throughout the degree, students participate in archaeological fieldwork, laboratory analysis, and research projects, preparing them for both professional practice and advanced academic study.\n\nGraduates can continue to the Master in Prehistoric Archaeology and eventually doctoral studies.",
+  "specialisations": {
+   "lead": "The curriculum includes the following areas:",
+   "items": [
+    "Introduction to Prehistoric Archaeology",
+    "Earth and Environmental Sciences",
+    "Biology",
+    "Chemistry",
+    "Physics",
+    "Biostatistics",
+    "Archaeological Research Methods",
+    "European Prehistory",
+    "African Prehistory",
+    "Archaeological Excavation Techniques",
+    "Laboratory Analysis",
+    "Independent Bachelor's Research Project (Monograph)",
+    "Free Elective Courses"
+   ],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "",
+   "items": [],
+   "groups": {}
+  },
+  "highlights": [
+   "180 ECTS internationally recognised Bachelor's degree",
+   "Strong interdisciplinary approach combining archaeology with natural sciences",
+   "Extensive practical archaeological excavation experience",
+   "Training in laboratory and scientific analytical methods",
+   "Fieldwork opportunities in archaeological excavations",
+   "Research-based learning through an individual Bachelor's monograph",
+   "Student mobility opportunities at Swiss and international partner universities",
+   "Direct pathway to Master's and PhD studies in Prehistoric Archaeology"
+  ],
+  "careers": {
+   "lead": "Graduates may work as:",
+   "roles": [
+    "Archaeologist",
+    "Field Archaeologist",
+    "Heritage Conservation Officer",
+    "Museum Curator or Collections Assistant",
+    "Cultural Heritage Specialist",
+    "Archaeological Consultant",
+    "Research Assistant",
+    "Laboratory Archaeology Technician",
+    "Cultural Resource Management Specialist",
+    "Scientific Researcher",
+    "University Researcher (after postgraduate study)",
+    "Government Archaeology Officer",
+    "PhD Researcher in Archaeology or Anthropology"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completing the programme, students will be able to:",
+   "items": [
+    "Understand the evolution of prehistoric human societies.",
+    "Apply scientific methods to archaeological research.",
+    "Conduct archaeological excavations using professional techniques.",
+    "Analyse archaeological materials using laboratory and field methods.",
+    "Integrate knowledge from biology, geology, chemistry, and physics into archaeological investigations.",
+    "Conduct independent academic research.",
+    "Communicate archaeological findings effectively in written and oral formats.",
+    "Prepare for postgraduate study and professional careers in archaeology and heritage management."
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally require:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A recognised secondary school qualification equivalent to the Swiss Maturity Certificate.",
+    "Fulfilment of the University of Geneva's undergraduate admission requirements.",
+    "Proof of French language proficiency, as the programme is taught entirely in French.",
+    "Completed application with:",
+    "Academic transcripts",
+    "Secondary school certificates",
+    "Passport/identification",
+    "Supporting admission documents",
+    "Student visa documentation (for international students, if applicable)."
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "All students",
+     "value": "CHF 500 per semester"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "University of Geneva (UNIGE) – Faculty of Science"
+ },
+ {
+  "matchKeys": [
+   "bachelorofscienceinbiologybiologie",
+   "inbiologybiologie",
+   "bachelorofscienceinbiology",
+   "inbiology",
+   "bsbiology",
+   "biology"
+  ],
+  "tokens": [
+   "biology",
+   "science"
+  ],
+  "docTitle": "BS Biology",
+  "programmeName": "Bachelor of Science in Biology (Biologie)",
+  "university": "University of Geneva",
+  "degreeAwarded": "Bachelor of Science (BSc)",
+  "department": null,
+  "duration": "3 years (6 semesters, 180 ECTS)",
+  "credits": null,
+  "language": "French (good knowledge of English is recommended for scientific literature)",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Geneva, Switzerland",
+  "intake": "September (Autumn Semester only)",
+  "applicationDeadline": "30 April for most applicants; 28 February for applicants requiring a Swiss visa (subject to annual updates).",
+  "internship": null,
+  "otherFacts": {},
+  "about": "The Bachelor of Science in Biology at the University of Geneva provides a comprehensive education in the life sciences, covering biological systems from the molecular and cellular level to organisms, populations, and ecosystems. The programme combines theoretical knowledge with extensive practical laboratory training to prepare students for advanced studies and careers in biological sciences.\n\nStudents develop a strong foundation in molecular biology, genetics, developmental biology, evolutionary biology, physiology, biodiversity, ecology, and neurobiology, while also studying supporting scientific disciplines such as chemistry, physics, mathematics, statistics, and computational methods. Practical laboratory sessions and field-based learning are integrated throughout the programme, with increasing specialization in the later years.\n\nGraduates are well prepared for Master's programmes in Biology and related life science disciplines.",
+  "specialisations": {
+   "lead": "The programme covers the following areas:",
+   "items": [
+    "Molecular Biology",
+    "Cell Biology",
+    "Biochemistry",
+    "Genetics",
+    "Developmental Biology",
+    "Evolutionary Biology",
+    "Animal Physiology",
+    "Plant Physiology",
+    "Biodiversity",
+    "Ecology",
+    "Neurobiology",
+    "Bioinformatics and Computational Biology",
+    "Applied Statistics for Biology",
+    "Physics and Chemistry for Life Sciences",
+    "Laboratory Practical Training",
+    "Bachelor's Monograph (Independent Research Project)",
+    "The curriculum generally consists of:",
+    "Core biology courses",
+    "Laboratory practical sessions",
+    "Quantitative and computational methods",
+    "Elective courses from the second year onward",
+    "Seminars and practical internships",
+    "Independent Bachelor's research project (Monograph)"
+   ],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "",
+   "items": [],
+   "groups": {}
+  },
+  "highlights": [
+   "180 ECTS internationally recognised Bachelor's degree",
+   "Broad foundation across all major areas of biological sciences",
+   "Extensive laboratory and practical training throughout the programme",
+   "Strong emphasis on quantitative biology, statistics, and computational methods",
+   "Wide range of elective courses from the second year",
+   "Research-oriented curriculum with an independent Bachelor's monograph",
+   "Opportunity for student exchange and international mobility",
+   "Direct progression to specialised Master's programmes in Biology and related life sciences"
+  ],
+  "careers": {
+   "lead": "Graduates may pursue careers as:",
+   "roles": [
+    "Biological Research Assistant",
+    "Laboratory Scientist",
+    "Biotechnology Associate",
+    "Environmental Consultant",
+    "Ecologist",
+    "Conservation Biologist",
+    "Biomedical Research Assistant",
+    "Pharmaceutical Industry Associate",
+    "Scientific Laboratory Technician",
+    "Wildlife and Biodiversity Specialist",
+    "Scientific Data Analyst",
+    "Research Officer in Universities and Research Institutes",
+    "Master's and PhD Researcher in Biology or related disciplines"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completing the programme, students will be able to:",
+   "items": [
+    "Understand biological processes from molecules to ecosystems.",
+    "Apply principles of genetics, evolution, physiology, and ecology to biological problems.",
+    "Perform laboratory and field-based biological investigations.",
+    "Analyse biological data using statistical and computational methods.",
+    "Interpret scientific literature critically.",
+    "Conduct independent biological research using appropriate scientific methodologies.",
+    "Communicate scientific findings effectively through written and oral presentations.",
+    "Prepare for postgraduate study and professional careers in biological sciences."
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally require:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A recognised secondary school qualification equivalent to the Swiss Maturity Certificate.",
+    "Fulfilment of the University of Geneva's undergraduate admission requirements.",
+    "Proof of French language proficiency, as the programme is taught in French.",
+    "A good knowledge of English is recommended for reading scientific literature.",
+    "Completed application including:",
+    "Academic transcripts",
+    "Secondary school certificates",
+    "Passport/identification",
+    "Supporting admission documents",
+    "Student visa documentation (for international applicants, where applicable)."
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "All students",
+     "value": "CHF 500 per semester"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "University of Geneva (UNIGE) – Faculty of Science"
+ },
+ {
+  "matchKeys": [
+   "bachelorofscienceinchemistrychimie",
+   "inchemistrychimie",
+   "bachelorofscienceinchemistry",
+   "inchemistry",
+   "bschemistry",
+   "chemistry"
+  ],
+  "tokens": [
+   "chemistry",
+   "science"
+  ],
+  "docTitle": "BS Chemistry",
+  "programmeName": "Bachelor of Science in Chemistry (Chimie)",
+  "university": "University of Geneva",
+  "degreeAwarded": "Bachelor of Science (BSc)",
+  "department": null,
+  "duration": "3 years (6 semesters, 180 ECTS)",
+  "credits": null,
+  "language": "French (a good knowledge of English is recommended)",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Geneva, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "30 April for most applicants; 28 February for applicants requiring a Swiss visa (subject to annual updates).",
+  "internship": null,
+  "otherFacts": {},
+  "about": "The Bachelor of Science in Chemistry at the University of Geneva provides a comprehensive education in the molecular sciences, combining theoretical knowledge with extensive laboratory experience. Students explore the composition, structure, properties, and transformation of matter while developing the scientific foundations required for advanced research and industrial applications.\n\nThe curriculum covers major branches of chemistry, including general chemistry, inorganic chemistry, organic and bio-organic chemistry, analytical chemistry, physical chemistry, materials chemistry, spectroscopy, and biochemistry. Practical laboratory work is a central component of the programme, allowing students to master modern analytical techniques and experimental methods.\n\nThe first three semesters are shared with the Bachelor in Biochemistry, encouraging interdisciplinary learning before students specialise further in chemistry. Graduates are well prepared for Master's studies and careers in scientific research, pharmaceuticals, materials science, and related industries.",
+  "specialisations": {
+   "lead": "The programme includes study in the following areas:",
+   "items": [
+    "General Chemistry",
+    "Inorganic Chemistry",
+    "Organic Chemistry",
+    "Bio-organic Chemistry",
+    "Physical Chemistry (Classical and Quantum)",
+    "Analytical Chemistry",
+    "Materials Chemistry",
+    "Spectroscopy",
+    "Biochemistry",
+    "Mathematics",
+    "Physics",
+    "Computer Science",
+    "Laboratory Practical Training",
+    "Bachelor's Bibliography/Research Project",
+    "The curriculum generally consists of:",
+    "Core chemistry courses",
+    "Extensive laboratory practical sessions",
+    "Experimental scientific training",
+    "Independent Bachelor's research/bibliography project",
+    "Student mobility opportunities with Swiss and international universities."
+   ],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "",
+   "items": [],
+   "groups": {}
+  },
+  "highlights": [
+   "180 ECTS internationally recognised Bachelor's degree",
+   "Strong emphasis on laboratory-based experimental learning",
+   "Laboratory practicals account for 30% of first-year study time and 50% during the second and third years",
+   "Shared interdisciplinary foundation with the Biochemistry programme during the first three semesters",
+   "Comprehensive training in modern analytical and laboratory techniques",
+   "Research-oriented curriculum with an individual Bachelor's project",
+   "Student exchange opportunities through national and international mobility programmes",
+   "Direct progression to Master's programmes in Chemistry, Biochemistry, Environmental Sciences, Chemical Biology, Neurosciences, and interdisciplinary sciences."
+  ],
+  "careers": {
+   "lead": "Graduates may pursue careers as:",
+   "roles": [
+    "Chemist",
+    "Analytical Chemist",
+    "Research Laboratory Scientist",
+    "Pharmaceutical Industry Associate",
+    "Materials Scientist",
+    "Chemical Research Assistant",
+    "Quality Control Analyst",
+    "Quality Assurance Specialist",
+    "Environmental Chemist",
+    "Chemical Laboratory Technician",
+    "Scientific Consultant",
+    "Industrial Research Associate",
+    "Master's and PhD Researcher in Chemistry or related disciplines."
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completing the programme, students will be able to:",
+   "items": [
+    "Understand the fundamental principles of chemistry and molecular sciences.",
+    "Apply chemical theories to solve scientific and industrial problems.",
+    "Perform laboratory experiments using modern chemical techniques and instrumentation.",
+    "Analyse and interpret experimental data accurately.",
+    "Understand the synthesis, structure, and properties of chemical compounds.",
+    "Conduct independent scientific research using appropriate methodologies.",
+    "Communicate scientific findings effectively through written and oral presentations.",
+    "Prepare for postgraduate study and professional careers in chemistry and related scientific fields."
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally require:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A recognised secondary school qualification equivalent to the Swiss Maturity Certificate.",
+    "Fulfilment of the University of Geneva's undergraduate admission requirements.",
+    "Proof of French language proficiency, as the programme is taught entirely in French.",
+    "A good knowledge of English is recommended for scientific literature.",
+    "Completed application including:",
+    "Academic transcripts",
+    "Secondary school certificates",
+    "Passport/identification",
+    "Supporting admission documents",
+    "Student visa documentation (for international applicants, where applicable)."
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "All students",
+     "value": "CHF 500 per semester"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "University of Geneva (UNIGE) – Faculty of Science"
+ },
+ {
+  "matchKeys": [
+   "bachelorofscienceinmathematicsmathematiques",
+   "inmathematicsmathematiques",
+   "bachelorofscienceinmathematics",
+   "inmathematics",
+   "bsmathematics",
+   "mathematics"
+  ],
+  "tokens": [
+   "mathematics",
+   "science"
+  ],
+  "docTitle": "BS Mathematics",
+  "programmeName": "Bachelor of Science in Mathematics (Mathématiques)",
+  "university": "University of Geneva",
+  "degreeAwarded": "Bachelor of Science (BSc)",
+  "department": null,
+  "duration": "3 years (6 semesters, 180 ECTS)",
+  "credits": null,
+  "language": "French (passive knowledge of English is recommended)",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Geneva, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "30 April for most applicants; 28 February for applicants requiring a Swiss visa (subject to annual updates).",
+  "internship": null,
+  "otherFacts": {},
+  "about": "The Bachelor of Science in Mathematics at the University of Geneva provides a rigorous foundation in pure and applied mathematics. The programme develops logical reasoning, analytical thinking, and quantitative modelling skills that can be applied to fields such as biology, medicine, economics, physics, astronomy, engineering, and data science.\n\nStudents gain in-depth knowledge of mathematical analysis, algebra, geometry, probability, statistics, numerical analysis, and topology while also developing programming and computational skills. The curriculum combines theoretical concepts with practical problem-solving and prepares students for advanced study, research, and careers in industry, finance, technology, and education. Graduates can continue to Master's programmes in Mathematics, Mathematics and Computer Science, Environmental Sciences, Neurosciences, and other related disciplines.",
+  "specialisations": {
+   "lead": "The programme covers the following areas:",
+   "items": [
+    "Mathematical Analysis",
+    "Algebra",
+    "Geometry",
+    "Logic and Set Theory",
+    "Discrete Mathematics",
+    "Probability",
+    "Statistics",
+    "Numerical Analysis",
+    "Real and Complex Analysis",
+    "Topology",
+    "Measure and Integration",
+    "Functional Analysis",
+    "Differential Geometry",
+    "Mathematical Physics",
+    "Programming and Computational Mathematics",
+    "Advanced Mathematics Electives",
+    "The curriculum generally consists of:",
+    "Core mathematics courses",
+    "Programming laboratory sessions",
+    "Advanced elective courses in the third year",
+    "Mathematical problem-solving and research-based learning",
+    "Student mobility opportunities with Swiss and international universities."
+   ],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "",
+   "items": [],
+   "groups": {}
+  },
+  "highlights": [
+   "180 ECTS internationally recognised Bachelor's degree",
+   "Strong foundation in pure and applied mathematics",
+   "Comprehensive training in mathematical modelling and quantitative analysis",
+   "Programming and computational mathematics integrated into the curriculum",
+   "Wide range of advanced elective courses in the final year",
+   "Opportunity for student exchange after completing the first year",
+   "Excellent preparation for research, industry, finance, and technology careers",
+   "Direct progression to Master's programmes in Mathematics, Mathematics and Computer Science, Environmental Sciences, Neurosciences, and interdisciplinary sciences."
+  ],
+  "careers": {
+   "lead": "Graduates may pursue careers as:",
+   "roles": [
+    "Mathematician",
+    "Data Analyst",
+    "Data Scientist",
+    "Statistician",
+    "Quantitative Analyst",
+    "Financial Analyst",
+    "Actuarial Analyst",
+    "Operations Research Analyst",
+    "Software Developer",
+    "Machine Learning Engineer",
+    "Research Assistant",
+    "Scientific Computing Specialist",
+    "Mathematics Teacher (with additional qualifications)",
+    "Master's and PhD Researcher in Mathematics or related disciplines."
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completing the programme, students will be able to:",
+   "items": [
+    "Apply advanced mathematical concepts to theoretical and practical problems.",
+    "Develop rigorous logical and analytical reasoning skills.",
+    "Construct and analyse quantitative mathematical models.",
+    "Use computational and programming tools to solve mathematical problems.",
+    "Apply probability and statistical methods for data analysis.",
+    "Communicate mathematical ideas clearly in written and oral formats.",
+    "Conduct independent mathematical investigations using appropriate methodologies.",
+    "Prepare for postgraduate study and professional careers in mathematics, finance, technology, and scientific research."
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally require:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A recognised secondary school qualification equivalent to the Swiss Maturity Certificate.",
+    "Fulfilment of the University of Geneva's undergraduate admission requirements.",
+    "Proof of French language proficiency, as the programme is taught in French.",
+    "Passive knowledge of English is recommended for reading scientific literature.",
+    "Completed application including:",
+    "Academic transcripts",
+    "Secondary school certificates",
+    "Passport/identification",
+    "Supporting admission documents",
+    "Student visa documentation (for international applicants, where applicable)."
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "All students",
+     "value": "CHF 500 per semester"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "University of Geneva (UNIGE) – Faculty of Science"
+ },
+ {
+  "matchKeys": [
+   "bachelorofscienceinmathematicscomputerscienceanddigitalsciencesmathematiquesinformatiqueetsciencesnumeriques",
+   "inmathematicscomputerscienceanddigitalsciencesmathematiquesinformatiqueetsciencesnumeriques",
+   "bachelorofscienceinmathematicscomputerscienceanddigitalsciences",
+   "inmathematicscomputerscienceanddigitalsciences",
+   "bsmathematicscomputersciencedigitalscience",
+   "mathematicscomputersciencedigitalscience"
+  ],
+  "tokens": [
+   "computer",
+   "digital",
+   "mathematics",
+   "science",
+   "sciences"
+  ],
+  "docTitle": "BS Mathematics, Computer Science & Digital Science",
+  "programmeName": "Bachelor of Science in Mathematics, Computer Science and Digital Sciences (Mathématiques, informatique et sciences numériques)",
+  "university": "University of Geneva",
+  "degreeAwarded": "Bachelor of Science (BSc)",
+  "department": null,
+  "duration": "3 years (6 semesters, 180 ECTS)",
+  "credits": null,
+  "language": "French (passive knowledge of English is recommended)",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Geneva, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "30 April for most applicants; 28 February for applicants requiring a Swiss visa (subject to annual updates).",
+  "internship": null,
+  "otherFacts": {},
+  "about": "The Bachelor of Science in Mathematics, Computer Science and Digital Sciences at the University of Geneva is an interdisciplinary programme jointly offered by the Section of Mathematics and the Department of Computer Science. It provides students with a strong dual foundation in mathematics and computer science, enabling them to solve both theoretical and applied problems in the rapidly evolving field of digital sciences.\n\nThe programme develops expertise in mathematical modelling, algorithm design, programming, computational thinking, and data analysis, while fostering the abstraction and analytical skills required for innovation in emerging technologies. From the second year onwards, students can broaden their education by taking courses from other scientific disciplines and faculties, creating a multidisciplinary academic profile.\n\nGraduates are well prepared for advanced study, research, industry, technology, and teaching careers.",
+  "specialisations": {
+   "lead": "The programme includes study in the following areas:",
+   "items": [
+    "Mathematical Analysis",
+    "Algebra",
+    "Logic and Set Theory",
+    "Discrete Mathematics",
+    "Numerical Analysis",
+    "Geometry",
+    "Probability and Statistics",
+    "Programming and Algorithms",
+    "Computer Architecture",
+    "Formal Languages",
+    "Data Structures",
+    "Complexity and Computability",
+    "Database Systems",
+    "Object-Oriented Programming",
+    "Computer Networks and Software",
+    "Mathematical Modelling",
+    "Semester Projects in Mathematics and Computer Science",
+    "Elective Courses from Mathematics, Computer Science, or Other Scientific Disciplines",
+    "The curriculum generally consists of:",
+    "Core mathematics courses",
+    "Core computer science courses",
+    "Practical programming and laboratory work",
+    "Elective interdisciplinary courses",
+    "Two semester projects during the third year (10 ECTS each)."
+   ],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "",
+   "items": [],
+   "groups": {}
+  },
+  "highlights": [
+   "180 ECTS internationally recognised Bachelor's degree",
+   "Integrated curriculum combining mathematics and computer science",
+   "Strong emphasis on mathematical modelling and computational problem-solving",
+   "Extensive practical programming and software development training",
+   "Interdisciplinary elective opportunities from the second year onwards",
+   "Two research-oriented semester projects in the final year",
+   "Student exchange opportunities after completing the first year",
+   "Excellent preparation for Master's studies in Mathematics, Computer Science, Digital Sciences, Economics, Neurosciences, and Environmental Sciences."
+  ],
+  "careers": {
+   "lead": "Graduates may pursue careers as:",
+   "roles": [
+    "Software Developer",
+    "Data Scientist",
+    "Data Analyst",
+    "Machine Learning Engineer",
+    "Artificial Intelligence Engineer",
+    "Mathematical Modeller",
+    "Quantitative Analyst",
+    "Systems Analyst",
+    "Database Developer",
+    "Scientific Computing Specialist",
+    "Research Assistant",
+    "Financial Technology (FinTech) Analyst",
+    "Cybersecurity Analyst",
+    "Master's and PhD Researcher in Mathematics, Computer Science, or Digital Sciences."
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completing the programme, students will be able to:",
+   "items": [
+    "Apply advanced mathematical and computational methods to solve complex problems.",
+    "Design and implement efficient algorithms and software solutions.",
+    "Develop mathematical models for scientific and technological applications.",
+    "Analyse data using statistical and computational techniques.",
+    "Apply programming skills across a range of digital technologies.",
+    "Conduct independent research and interdisciplinary projects.",
+    "Communicate technical and scientific concepts effectively.",
+    "Prepare for postgraduate study and careers in mathematics, computer science, digital technologies, and related fields."
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally require:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A recognised secondary school qualification equivalent to the Swiss Maturity Certificate.",
+    "Fulfilment of the University of Geneva's undergraduate admission requirements.",
+    "Proof of French language proficiency, as the programme is taught in French.",
+    "Passive knowledge of English is recommended for reading scientific literature.",
+    "Completed application including:",
+    "Academic transcripts",
+    "Secondary school certificates",
+    "Passport/identification",
+    "Supporting admission documents",
+    "Student visa documentation (for international applicants, where applicable)."
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "All students",
+     "value": "CHF 500 per semester"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "University of Geneva (UNIGE) – Faculty of Science"
+ },
+ {
+  "matchKeys": [
+   "bachelorofscienceinphysicsphysique",
+   "inphysicsphysique",
+   "bachelorofscienceinphysics",
+   "inphysics",
+   "bsphysics",
+   "physics"
+  ],
+  "tokens": [
+   "physics",
+   "science"
+  ],
+  "docTitle": "BS Physics",
+  "programmeName": "Bachelor of Science in Physics (Physique)",
+  "university": "University of Geneva",
+  "degreeAwarded": "Bachelor of Science (BSc)",
+  "department": null,
+  "duration": "3 years (6 semesters, 180 ECTS)",
+  "credits": null,
+  "language": "French (good knowledge of English is recommended)",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Geneva, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "30 April for most applicants; 28 February for applicants requiring a Swiss visa (subject to annual updates).",
+  "internship": null,
+  "otherFacts": {},
+  "about": "The Bachelor of Science in Physics at the University of Geneva provides a comprehensive foundation in both classical and modern physics. The programme equips students with the theoretical knowledge, mathematical tools, computational skills, and laboratory experience required to understand physical phenomena ranging from microscopic particles to the structure of the universe.\n\nStudents study classical mechanics, quantum mechanics, electrodynamics, thermodynamics, statistical physics, solid-state physics, particle physics, astronomy, and astrophysics. The curriculum also includes intensive training in mathematics, numerical methods, computer programming, and experimental laboratory work, ensuring graduates are well prepared for research and advanced scientific careers.\n\nUpon completion, students are eligible to continue to Master's programmes in Physics, Astrophysics, and other interdisciplinary scientific fields.",
+  "specialisations": {
+   "lead": "The programme covers the following areas:",
+   "items": [
+    "Classical Mechanics",
+    "Quantum Mechanics",
+    "Electrodynamics",
+    "Thermodynamics",
+    "Statistical Physics",
+    "Solid-State Physics",
+    "Particle Physics",
+    "Nuclear Physics",
+    "Astronomy",
+    "Astrophysics",
+    "Mathematical Methods for Physicists",
+    "Numerical Methods",
+    "Scientific Computing and Programming",
+    "Experimental Physics Laboratories",
+    "Advanced Physics Electives",
+    "The curriculum generally consists of:",
+    "Core physics courses",
+    "Mathematics for physicists",
+    "Computer programming and numerical computation",
+    "Extensive laboratory practical sessions",
+    "Advanced elective courses in the third year",
+    "Student mobility opportunities with Swiss and international universities."
+   ],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "",
+   "items": [],
+   "groups": {}
+  },
+  "highlights": [
+   "180 ECTS internationally recognised Bachelor's degree",
+   "Strong foundation in classical and modern physics",
+   "Extensive laboratory training throughout the programme",
+   "Integrated mathematics, programming, and numerical methods",
+   "Exposure to astronomy, astrophysics, particle physics, and solid-state physics",
+   "Research-oriented curriculum with advanced laboratory work",
+   "International student exchange opportunities after earning 60 ECTS",
+   "Direct progression to Master's programmes in Physics, Astrophysics, Environmental Sciences, Neurosciences, Chemical Biology, and interdisciplinary sciences."
+  ],
+  "careers": {
+   "lead": "Graduates may pursue careers as:",
+   "roles": [
+    "Physicist",
+    "Research Scientist",
+    "Laboratory Physicist",
+    "Data Scientist",
+    "Scientific Computing Specialist",
+    "Astrophysics Research Assistant",
+    "Particle Physics Researcher",
+    "Engineering Consultant",
+    "Instrumentation Specialist",
+    "Scientific Software Developer",
+    "Quantitative Analyst",
+    "Research Assistant in Universities and National Laboratories",
+    "Master's and PhD Researcher in Physics or related scientific disciplines."
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completing the programme, students will be able to:",
+   "items": [
+    "Apply the principles of classical and modern physics to scientific problems.",
+    "Use advanced mathematical methods and computational techniques in physics.",
+    "Design and conduct laboratory experiments using modern scientific instruments.",
+    "Analyse and interpret experimental and theoretical data.",
+    "Apply numerical methods and programming to solve physical problems.",
+    "Communicate scientific concepts effectively in written and oral formats.",
+    "Conduct independent scientific investigations using appropriate methodologies.",
+    "Prepare for postgraduate study and careers in physics, research, and technology."
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally require:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A recognised secondary school qualification equivalent to the Swiss Maturity Certificate.",
+    "Fulfilment of the University of Geneva's undergraduate admission requirements.",
+    "Proof of French language proficiency, as the programme is taught in French.",
+    "A good knowledge of English is recommended for reading scientific literature.",
+    "Completed application including:",
+    "Academic transcripts",
+    "Secondary school certificates",
+    "Passport/identification",
+    "Supporting admission documents",
+    "Student visa documentation (for international applicants, where applicable)."
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "All students",
+     "value": "CHF 500 per semester"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "University of Geneva (UNIGE) – Faculty of Science"
+ },
+ {
+  "matchKeys": [
+   "bachelorofscienceincomputationalsciencessciencescomputationnelles",
+   "incomputationalsciencessciencescomputationnelles",
+   "bachelorofscienceincomputationalsciences",
+   "incomputationalsciences",
+   "bscomputationalsciences",
+   "computationalsciences"
+  ],
+  "tokens": [
+   "computational",
+   "science",
+   "sciences"
+  ],
+  "docTitle": "BS Computational Sciences",
+  "programmeName": "Bachelor of Science in Computational Sciences (Sciences computationnelles)",
+  "university": "University of Geneva",
+  "degreeAwarded": "Bachelor of Science (BSc)",
+  "department": null,
+  "duration": "3 years (6 semesters, 180 ECTS)",
+  "credits": null,
+  "language": "French (knowledge of English is recommended)",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Geneva, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "30 April for most applicants; 28 February for applicants requiring a Swiss visa (subject to annual updates).",
+  "internship": null,
+  "otherFacts": {},
+  "about": "The Bachelor of Science in Computational Sciences at the University of Geneva is an interdisciplinary programme designed to prepare students for the growing role of computing across the natural sciences and society. It combines a strong foundation in computer science, mathematics, scientific programming, data science, modelling, and artificial intelligence with an application area chosen by the student.\n\nThe programme is built around two complementary pillars:\n\nDevelopment of methodological and computational skills, including programming, mathematical modelling, numerical analysis, and data science.\n\nIn-depth study of a scientific application domain where computational methods play a central role.\n\nStudents choose one of three application-oriented pathways:\n\nComputational Biology\n\nComputational Earth and Environmental Sciences\n\nComputational Chemistry and Biochemistry\n\nThis interdisciplinary approach prepares graduates to address scientific, technological, and environmental challenges through computational methods and data-driven solutions.",
+  "specialisations": {
+   "lead": "Students complete 90 ECTS of core computational science courses and 90 ECTS in one application domain.",
+   "items": [],
+   "groups": {
+    "Core Computational Science Courses": [
+     "Mathematics",
+     "Numerical Analysis",
+     "Probability and Statistics",
+     "Scientific Programming (Python, C++, Parallel Computing, GPU Computing)",
+     "Algorithms",
+     "Data Structures",
+     "Data Science",
+     "Artificial Intelligence",
+     "Information Theory",
+     "Data Mining",
+     "Mathematical Modelling",
+     "Complex Systems",
+     "Scientific Simulation"
+    ],
+    "Application Pathways": [
+     "1. Computational Biology",
+     "Molecular Biology",
+     "Genetics",
+     "Evolution",
+     "Bioinformatics",
+     "Physiology",
+     "Biochemistry",
+     "Developmental Biology",
+     "2. Computational Earth & Environmental Sciences",
+     "Structural Geology",
+     "Geophysics",
+     "Geomatics",
+     "Environmental Chemistry",
+     "Ecology",
+     "Volcanology",
+     "Earth Observation and Geodata",
+     "3. Computational Chemistry & Biochemistry",
+     "General Chemistry",
+     "Organic Chemistry",
+     "Physical Chemistry",
+     "Analytical Chemistry",
+     "Biochemistry",
+     "Computational Chemistry",
+     "Molecular Modelling"
+    ]
+   }
+  },
+  "structure": {
+   "lead": "",
+   "items": [],
+   "groups": {}
+  },
+  "highlights": [
+   "180 ECTS internationally recognised Bachelor's degree",
+   "Unique interdisciplinary curriculum combining computer science with natural sciences",
+   "Choice of three specialised application pathways",
+   "Strong emphasis on scientific programming (Python, C++, GPU computing)",
+   "Training in Artificial Intelligence, Data Science, and Mathematical Modelling",
+   "Hands-on computational projects and scientific simulations",
+   "Student exchange opportunities after completing 60 ECTS",
+   "Excellent preparation for Master's programmes in Computer Science and the chosen scientific discipline",
+   "Designed to meet growing demand for computational scientists across research and industry."
+  ],
+  "careers": {
+   "lead": "Graduates may pursue careers as:",
+   "roles": [
+    "Computational Scientist",
+    "Data Scientist",
+    "Scientific Programmer",
+    "Bioinformatics Analyst",
+    "Computational Biologist",
+    "Environmental Data Scientist",
+    "Geospatial Data Analyst",
+    "Computational Chemist",
+    "Artificial Intelligence Engineer",
+    "Machine Learning Engineer",
+    "Research Assistant",
+    "Scientific Software Developer",
+    "Scientific Data Analyst",
+    "Master's and PhD Researcher in Computational Sciences, Computer Science, Biology, Chemistry, or Earth Sciences."
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completing the programme, students will be able to:",
+   "items": [
+    "Apply computational methods to solve scientific and engineering problems.",
+    "Design and implement scientific software using modern programming languages.",
+    "Develop mathematical and numerical models of complex systems.",
+    "Analyse large scientific datasets using statistical and AI techniques.",
+    "Integrate computer science with biology, chemistry, or Earth and environmental sciences.",
+    "Conduct interdisciplinary computational research.",
+    "Communicate scientific and technical findings effectively.",
+    "Prepare for postgraduate study and careers in computational science, data science, and research."
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally require:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A recognised secondary school qualification equivalent to the Swiss Maturity Certificate.",
+    "Fulfilment of the University of Geneva's undergraduate admission requirements.",
+    "Proof of French language proficiency, as the programme is taught in French.",
+    "Knowledge of English is recommended for reading scientific literature.",
+    "Completed application including:",
+    "Academic transcripts",
+    "Secondary school certificates",
+    "Passport/identification",
+    "Supporting admission documents",
+    "Student visa documentation (for international applicants, where applicable)."
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "All students",
+     "value": "CHF 500 per semester"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "University of Geneva (UNIGE) – Faculty of Science"
+ },
+ {
+  "matchKeys": [
+   "bachelorofscienceinearthandenvironmentalsciencessciencesdelaterreetdelenvironnement",
+   "inearthandenvironmentalsciencessciencesdelaterreetdelenvironnement",
+   "bachelorofscienceinearthandenvironmentalsciences",
+   "inearthandenvironmentalsciences",
+   "bsearthandenvironmentalsciences",
+   "earthandenvironmentalsciences"
+  ],
+  "tokens": [
+   "earth",
+   "environmental",
+   "science",
+   "sciences"
+  ],
+  "docTitle": "BS Earth and Environmental Sciences",
+  "programmeName": "Bachelor of Science in Earth and Environmental Sciences (Sciences de la Terre et de l'environnement)",
+  "university": "University of Geneva",
+  "degreeAwarded": "Bachelor of Science (BSc)",
+  "department": null,
+  "duration": "3 years (6 semesters, 180 ECTS)",
+  "credits": null,
+  "language": "French (a good knowledge of English is strongly recommended)",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Geneva, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "30 April for most applicants; 28 February for applicants requiring a Swiss visa (subject to annual updates). (Université de Genève)",
+  "internship": null,
+  "otherFacts": {},
+  "about": "The Bachelor of Science in Earth and Environmental Sciences at the University of Geneva provides an interdisciplinary education focused on understanding the natural processes that have shaped the Earth for more than 4 billion years and the impact of human activities on the environment. The programme equips students with the scientific knowledge needed to address major global challenges such as sustainable resource management, land-use planning, geological hazards, natural disasters, and environmental protection.\n\nStudents study both ancient and modern geological processes through an interdisciplinary approach that combines Earth sciences, environmental sciences, chemistry, biology, physics, and advanced analytical techniques. The curriculum integrates classroom learning with extensive laboratory work and field excursions throughout Switzerland and Europe, providing practical experience in geological and environmental investigations.\n\nDuring the third year, students can specialise in Earth Sciences or Environmental Sciences, preparing them for advanced study and professional careers. (Université de Genève)",
+  "specialisations": {
+   "lead": "Students receive broad training during the first two years before choosing a specialisation in the third year.",
+   "items": [],
+   "groups": {
+    "Core Areas of Study": [
+     "Earth System Science",
+     "Geology",
+     "Environmental Sciences",
+     "Paleontology",
+     "Crystallography",
+     "Geochemistry",
+     "Structural Geology",
+     "Petrology",
+     "Mineralogy",
+     "Geophysics",
+     "Geomorphology",
+     "Volcanology",
+     "Sedimentology",
+     "Micropaleontology",
+     "Environmental Chemistry and Biochemistry",
+     "Ecology",
+     "Paleoclimatology",
+     "Geological Hazards",
+     "Mineral Resources",
+     "Environmental Analysis Methods",
+     "Cartography",
+     "Mathematics and Physics",
+     "Research Project",
+     "The programme also includes:",
+     "Extensive laboratory practicals",
+     "Fieldwork every year",
+     "Field excursions across Switzerland and Europe",
+     "Independent research project in the final year. (Université de Genève)"
+    ]
+   }
+  },
+  "structure": {
+   "lead": "",
+   "items": [],
+   "groups": {}
+  },
+  "highlights": [
+   "180 ECTS internationally recognised Bachelor's degree",
+   "Interdisciplinary curriculum combining Earth and Environmental Sciences",
+   "Choice of Earth Sciences or Environmental Sciences specialisation in the third year",
+   "Extensive fieldwork throughout all three years",
+   "Practical laboratory training using advanced analytical techniques",
+   "Field excursions in Switzerland and Europe",
+   "Strong focus on geological hazards, climate, natural resources, and environmental sustainability",
+   "Research-based learning with an independent research project",
+   "Student exchange opportunities after completing 60 ECTS",
+   "Direct progression to Master's programmes in Earth Sciences, Environmental Sciences, and interdisciplinary science programmes. (Université de Genève)"
+  ],
+  "careers": {
+   "lead": "Graduates may pursue careers as:",
+   "roles": [
+    "Geologist",
+    "Environmental Scientist",
+    "Hydrogeologist",
+    "Geochemist",
+    "Environmental Consultant",
+    "Climate and Sustainability Analyst",
+    "Natural Resource Specialist",
+    "Geological Hazard Analyst",
+    "Environmental Monitoring Officer",
+    "GIS and Geospatial Analyst",
+    "Research Assistant",
+    "Conservation and Land Management Specialist",
+    "Government Environmental Officer",
+    "Master's and PhD Researcher in Earth or Environmental Sciences. (Université de Genève)"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completing the programme, students will be able to:",
+   "items": [
+    "Understand the geological and environmental processes shaping the Earth.",
+    "Analyse interactions between natural systems and human activities.",
+    "Apply geological, environmental, and analytical techniques to scientific investigations.",
+    "Conduct laboratory experiments and field-based research.",
+    "Assess geological hazards and environmental risks.",
+    "Interpret environmental and geological data using scientific methods.",
+    "Conduct independent scientific research.",
+    "Communicate scientific findings effectively and prepare for postgraduate study or professional careers in Earth and Environmental Sciences. (Université de Genève)"
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally require:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A recognised secondary school qualification equivalent to the Swiss Maturity Certificate.",
+    "Fulfilment of the University of Geneva's undergraduate admission requirements.",
+    "Proof of French language proficiency, as the programme is taught in French.",
+    "A good knowledge of English is strongly recommended for scientific literature.",
+    "Completed application including:",
+    "Academic transcripts",
+    "Secondary school certificates",
+    "Passport/identification",
+    "Supporting admission documents",
+    "Student visa documentation (for international applicants, where applicable). (Université de Genève)"
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "All students",
+     "value": "CHF 500 per semester (Université de Genève)"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "University of Geneva (UNIGE) – Faculty of Science"
+ },
+ {
+  "matchKeys": [
+   "bachelorofscienceincomputersciencesciencesinformatiques",
+   "incomputersciencesciencesinformatiques",
+   "bachelorofscienceincomputerscience",
+   "incomputerscience",
+   "bscomputerscience",
+   "computerscience"
+  ],
+  "tokens": [
+   "computer",
+   "science"
+  ],
+  "docTitle": "BS Computer Science",
+  "programmeName": "Bachelor of Science in Computer Science (Sciences informatiques)",
+  "university": "University of Geneva",
+  "degreeAwarded": "Bachelor of Science (BSc)",
+  "department": null,
+  "duration": "3 years (6 semesters, 180 ECTS)",
+  "credits": null,
+  "language": "French (knowledge of English is recommended)",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Geneva, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "30 April for most applicants; 28 February for applicants requiring a Swiss visa (subject to annual updates). (Université de Genève)",
+  "internship": null,
+  "otherFacts": {},
+  "about": "The Bachelor of Science in Computer Science at the University of Geneva provides students with a strong theoretical and practical foundation in modern computing. The programme focuses on the design, development, and application of digital technologies, preparing graduates to tackle challenges in software engineering, artificial intelligence, data science, cybersecurity, and scientific computing.\n\nStudents develop expertise in algorithms, programming, computer systems, software engineering, artificial intelligence, high-performance computing, Internet of Things (IoT), mobile applications, data processing, modelling and simulation, and theoretical computer science. Practical exercises, laboratories, and semester projects allow students to apply theoretical concepts by designing and implementing complex computer systems using modern programming languages and development tools.\n\nThe degree provides direct access to the Master in Computer Science and several interdisciplinary Master's programmes offered by the Faculty of Science. (Université de Genève)",
+  "specialisations": {
+   "lead": "The programme includes study in the following areas:",
+   "items": [
+    "Programming and Algorithms",
+    "Data Structures",
+    "Formal Languages",
+    "Computer Architecture",
+    "Operating Systems",
+    "Software Engineering",
+    "Object-Oriented Programming",
+    "Algorithms and Algorithm Design",
+    "Cryptography and Cybersecurity",
+    "Database Systems",
+    "Computer Networks",
+    "Distributed and Concurrent Systems",
+    "Artificial Intelligence",
+    "Data Mining",
+    "Digital Imaging",
+    "High-Performance Computing",
+    "Parallel Computing",
+    "Compiler Design",
+    "Theory of Computation",
+    "Mathematical Foundations for Computer Science",
+    "Semester Projects and Laboratory Work",
+    "The curriculum generally consists of:",
+    "Core computer science courses",
+    "Practical programming laboratories",
+    "Semester projects",
+    "Elective courses in the third year",
+    "Student mobility opportunities with Swiss and international universities. (Université de Genève)"
+   ],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "",
+   "items": [],
+   "groups": {}
+  },
+  "highlights": [
+   "180 ECTS internationally recognised Bachelor's degree",
+   "Strong balance between theoretical foundations and practical application",
+   "Extensive programming laboratories and hands-on projects",
+   "Training in Artificial Intelligence, Data Science, Software Engineering, and Cybersecurity",
+   "Modern curriculum covering current digital technologies",
+   "Semester project integrated into the second year",
+   "Wide range of elective modules in the final year",
+   "Student exchange opportunities after completing 60 ECTS",
+   "Direct progression to Master's programmes in Computer Science and interdisciplinary science fields. (Université de Genève)"
+  ],
+  "careers": {
+   "lead": "Graduates may pursue careers as:",
+   "roles": [
+    "Software Developer",
+    "Software Engineer",
+    "Artificial Intelligence Engineer",
+    "Data Scientist",
+    "Data Analyst",
+    "Machine Learning Engineer",
+    "Cybersecurity Analyst",
+    "Systems Analyst",
+    "Database Administrator",
+    "Cloud Computing Specialist",
+    "Network Engineer",
+    "Scientific Software Developer",
+    "Research Assistant",
+    "IT Consultant",
+    "Master's and PhD Researcher in Computer Science or related disciplines. (Université de Genève)"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completing the programme, students will be able to:",
+   "items": [
+    "Apply computer science principles to solve complex computational problems.",
+    "Design and implement efficient algorithms and software systems.",
+    "Develop applications using modern programming languages and tools.",
+    "Analyse and optimise computer systems and networks.",
+    "Apply artificial intelligence, data mining, and software engineering techniques.",
+    "Work effectively on practical computing projects and collaborative software development.",
+    "Communicate technical concepts clearly in written and oral forms.",
+    "Prepare for postgraduate study and professional careers in computer science and information technology. (Université de Genève)"
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally require:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A recognised secondary school qualification equivalent to the Swiss Maturity Certificate.",
+    "Fulfilment of the University of Geneva's undergraduate admission requirements.",
+    "Proof of French language proficiency, as the programme is taught in French.",
+    "Knowledge of English is recommended for reading scientific literature and technical documentation.",
+    "Completed application including:",
+    "Academic transcripts",
+    "Secondary school certificates",
+    "Passport/identification",
+    "Supporting admission documents",
+    "Student visa documentation (for international applicants, where applicable). (Université de Genève)"
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "All students",
+     "value": "CHF 500 per semester (Université de Genève)"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "University of Geneva (UNIGE) – Faculty of Science"
+ },
+ {
+  "matchKeys": [
+   "bachelorofscienceinpharmaceuticalsciencessciencespharmaceutiques",
+   "inpharmaceuticalsciencessciencespharmaceutiques",
+   "bachelorofscienceinpharmaceuticalsciences",
+   "inpharmaceuticalsciences",
+   "bspharmaceuticalsciences",
+   "pharmaceuticalsciences"
+  ],
+  "tokens": [
+   "pharmaceutical",
+   "science",
+   "sciences"
+  ],
+  "docTitle": "BS Pharmaceutical Sciences",
+  "programmeName": "Bachelor of Science in Pharmaceutical Sciences (Sciences pharmaceutiques)",
+  "university": "University of Geneva",
+  "degreeAwarded": "Bachelor of Science (BSc)",
+  "department": null,
+  "duration": "3 years (6 semesters, 180 ECTS)",
+  "credits": null,
+  "language": "French",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Geneva, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "30 April for most applicants; 28 February for applicants requiring a Swiss visa (subject to annual updates). (Université de Genève)",
+  "internship": null,
+  "otherFacts": {},
+  "about": "The Bachelor of Science in Pharmaceutical Sciences at the University of Geneva provides students with the scientific foundation required to progress to the Master in Pharmacy, which is the professional qualification for becoming a pharmacist in Switzerland. The curriculum progressively covers basic natural sciences, biomedical sciences, and pharmaceutical sciences, ensuring students gain a comprehensive understanding of medicines from discovery to patient care. (Université de Genève)\n\nA distinctive feature of the programme is the \"Pharmaceutical Sciences\" thematic module, delivered during the first year to all pharmaceutical science students in French-speaking Switzerland. This module is taught at the University of Lausanne (UNIL) as part of the collaboration between the two universities. Students also complete an introductory professional placement in a community pharmacy, providing early exposure to the pharmacist's role. (Université de Genève)\n\nThe programme combines classroom teaching, laboratory practicals, biomedical sciences, pharmaceutical analysis, and pharmaceutical technology, preparing graduates for advanced studies in pharmacy, biomedical sciences, and pharmaceutical research.",
+  "specialisations": {
+   "lead": "The programme includes study in the following areas:",
+   "items": [],
+   "groups": {
+    "First Year": [
+     "Biology and Biochemistry",
+     "Systematic and Pharmaceutical Botany",
+     "General, Analytical, and Organic Chemistry",
+     "Mathematics",
+     "General Physics",
+     "Computer Science and Digital Skills",
+     "Introduction to Pharmaceutical Sciences",
+     "Medicine and Society"
+    ],
+    "Second Year": [
+     "Anatomy and Histology",
+     "Pharmacology",
+     "Microbiology",
+     "Physiology",
+     "Pathophysiology",
+     "Biochemistry",
+     "Pharmaceutical Chemistry",
+     "Pharmaceutical Analysis",
+     "Spectroscopic Techniques",
+     "Pharmaceutics and Biopharmaceutics",
+     "Pharmaceutical Statistics and Methodology",
+     "Interprofessional Healthcare"
+    ],
+    "Third Year": [
+     "Pharmacognosy and Phytochemistry",
+     "Advanced Pharmaceutics",
+     "Biomedical Analysis",
+     "Hospital Pharmacy",
+     "Pharmaceutical Methodology",
+     "Medicine and Patient",
+     "Medicine and Society",
+     "The programme also includes:",
+     "Extensive laboratory practicals",
+     "Pharmaceutical analytical techniques",
+     "Introductory community pharmacy placement",
+     "Practical scientific training throughout the programme. (Université de Genève)"
+    ]
+   }
+  },
+  "structure": {
+   "lead": "",
+   "items": [],
+   "groups": {}
+  },
+  "highlights": [
+   "180 ECTS internationally recognised Bachelor's degree",
+   "Designed as the academic pathway to the Master in Pharmacy",
+   "Strong foundation in natural, biomedical, and pharmaceutical sciences",
+   "Joint educational collaboration with the University of Lausanne",
+   "Early exposure to professional pharmacy practice through an introductory pharmacy placement",
+   "Extensive laboratory-based practical training",
+   "Interprofessional healthcare education",
+   "Modern curriculum covering drug discovery, pharmaceutical analysis, and patient care",
+   "Direct progression to the Master in Pharmacy and related Master's programmes. (Université de Genève)"
+  ],
+  "careers": {
+   "lead": "After completing the Bachelor's degree, graduates typically continue to the Master in Pharmacy. Following the Master's degree and Swiss Federal Pharmacist Examination, graduates may pursue careers as:",
+   "roles": [
+    "Community Pharmacist",
+    "Hospital Pharmacist",
+    "Clinical Pharmacist",
+    "Pharmaceutical Industry Scientist",
+    "Drug Development Specialist",
+    "Regulatory Affairs Officer",
+    "Pharmaceutical Quality Assurance Specialist",
+    "Pharmacovigilance Officer",
+    "Biomedical Research Scientist",
+    "Pharmaceutical Research Associate",
+    "Academic Researcher",
+    "Public Health or Healthcare Administration Professional",
+    "Humanitarian Healthcare Specialist. (Université de Genève)"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completing the programme, students will be able to:",
+   "items": [
+    "Demonstrate a solid understanding of natural, biomedical, and pharmaceutical sciences.",
+    "Understand drug discovery, formulation, and pharmaceutical development processes.",
+    "Apply laboratory techniques used in pharmaceutical and biomedical sciences.",
+    "Analyse medicines using modern pharmaceutical analytical methods.",
+    "Understand the biological mechanisms underlying drug action.",
+    "Develop professional skills through practical pharmacy exposure.",
+    "Conduct scientific investigations using appropriate research methodologies.",
+    "Prepare for postgraduate study in Pharmacy and related biomedical disciplines. (Université de Genève)"
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally require:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A recognised secondary school qualification equivalent to the Swiss Maturity Certificate.",
+    "Fulfilment of the University of Geneva's undergraduate admission requirements.",
+    "Proof of French language proficiency, as the programme is taught entirely in French.",
+    "Completed application including:",
+    "Academic transcripts",
+    "Secondary school certificates",
+    "Passport/identification",
+    "Supporting admission documents",
+    "Student visa documentation (for international applicants, where applicable). (Université de Genève)"
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "All students",
+     "value": "CHF 500 per semester (Université de Genève)"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "University of Geneva (UNIGE) – Faculty of Science"
+ },
+ {
+  "matchKeys": [
+   "masterofscienceinastrophysics",
+   "inastrophysics"
+  ],
+  "tokens": [
+   "astrophysics",
+   "science"
+  ],
+  "docTitle": "Master of Science in Astrophysics",
+  "programmeName": "Master of Science in Astrophysics",
+  "university": "University of Geneva",
+  "degreeAwarded": "Master of Science (MSc)",
+  "department": null,
+  "duration": "2 years (4 semesters, 120 ECTS)",
+  "credits": null,
+  "language": "English",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Geneva (Geneva Observatory, Versoix), Switzerland",
+  "intake": "September",
+  "applicationDeadline": "28 February for applicants with a foreign Bachelor's degree; 30 April for eligible applicants with a Swiss Bachelor's degree or qualifying Swiss residence status. (Université de Genève)",
+  "internship": null,
+  "otherFacts": {},
+  "about": "The Master of Science in Astrophysics at the University of Geneva provides advanced, research-oriented training in modern astrophysics. The programme is delivered by the internationally renowned Department of Astronomy (Geneva Observatory), which is recognised for its pioneering research, including the discovery of the first exoplanet orbiting a Sun-like star.\n\nStudents gain a strong theoretical and practical foundation in astrophysics while specialising in cutting-edge research areas such as exoplanetology, stellar and extragalactic physics, astronomical instrumentation, and modern data science. The curriculum combines advanced coursework with an extensive research dissertation conducted within the Geneva Observatory, giving students direct access to internationally recognised scientists and collaborations with organisations such as ESA, ESO, and NASA.\n\nThe final year is largely dedicated to an independent Master's thesis, allowing students to contribute to ongoing research projects and prepare for doctoral studies or careers in research-intensive industries. (Université de Genève)",
+  "specialisations": {
+   "lead": "Students choose one of the following orientations:",
+   "items": [
+    "Exoplanetology",
+    "From Stars to the Universe (Stellar and Extragalactic Physics)",
+    "Instrumentation and Data Analysis"
+   ],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "",
+   "items": [
+    "Semester 1",
+    "Core Astrophysics Courses",
+    "Advanced Electives",
+    "Seminars",
+    "Semester 2",
+    "Specialisation Courses",
+    "Advanced Electives",
+    "Research Preparation",
+    "Semesters 3 & 4",
+    "Master's Research Thesis (60 ECTS)",
+    "Astrophysics Colloquium",
+    "Research Project within the Geneva Observatory",
+    "(Université de Genève)"
+   ],
+   "groups": {}
+  },
+  "highlights": [
+   "120 ECTS internationally recognised Master's degree",
+   "Entirely taught in English",
+   "Research-intensive programme delivered by the Geneva Observatory",
+   "Three specialised study tracks",
+   "Direct involvement in internationally recognised astronomy research",
+   "Access to collaborations with ESA, ESO, NASA, and the PlanetS network",
+   "Strong focus on observational astrophysics, instrumentation, and data science",
+   "Individual supervision by internationally renowned researchers",
+   "60-ECTS Master's research thesis",
+   "Opportunities for research placements and mobility at leading international laboratories",
+   "Excellent preparation for PhD studies and research careers. (Université de Genève)"
+  ],
+  "careers": {
+   "lead": "Graduates may pursue careers as:",
+   "roles": [
+    "Astrophysicist",
+    "Astronomer",
+    "Research Scientist",
+    "Data Scientist",
+    "Space Science Researcher",
+    "Observatory Scientist",
+    "Instrumentation Scientist",
+    "Scientific Software Developer",
+    "Machine Learning and Data Analysis Specialist",
+    "Research Engineer",
+    "Science Communicator",
+    "University Lecturer (after PhD)",
+    "Researcher at organisations such as ESA, ESO, universities, and research institutes",
+    "PhD Researcher in Astrophysics or related disciplines. (Université de Genève)"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completing the programme, students will be able to:",
+   "items": [
+    "Apply advanced astrophysical theories to investigate astronomical phenomena.",
+    "Analyse observational data using modern computational and statistical techniques.",
+    "Design and conduct independent astrophysical research.",
+    "Use advanced astronomical instrumentation and data analysis tools.",
+    "Interpret observations of stars, galaxies, exoplanets, and the Universe.",
+    "Communicate scientific research effectively through publications and presentations.",
+    "Collaborate within international scientific research teams.",
+    "Prepare for doctoral studies or professional careers in astrophysics, data science, and high-technology industries. (Université de Genève)"
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally require:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A recognised Bachelor's degree in Physics or an equivalent qualification.",
+    "Strong academic background in:",
+    "Classical and Modern Physics",
+    "Mathematics",
+    "Computational Methods",
+    "The programme is selective, and admission is based on academic excellence.",
+    "Proof of English language proficiency (where applicable).",
+    "Completed application including:",
+    "Academic transcripts",
+    "Degree certificates",
+    "CV",
+    "Supporting documents required by the University",
+    "Passport/identification",
+    "International applicants must meet Swiss visa requirements where applicable. (Université de Genève)"
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "All students",
+     "value": "CHF 500 per semester (Université de Genève)"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "University of Geneva (UNIGE) – Faculty of Science, Department of Astronomy (Geneva Observatory)"
+ },
+ {
+  "matchKeys": [
+   "masterofscienceinbiochemistry",
+   "inbiochemistry"
+  ],
+  "tokens": [
+   "biochemistry",
+   "science"
+  ],
+  "docTitle": "Master of Science in Biochemistry",
+  "programmeName": "Master of Science in Biochemistry",
+  "university": "University of Geneva",
+  "degreeAwarded": "Master of Science (MSc)",
+  "department": null,
+  "duration": "2 years (4 semesters, 120 ECTS)",
+  "credits": null,
+  "language": "French and English",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Geneva, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "28 February for applicants with a foreign Bachelor's degree; 30 April for applicants with a Swiss Bachelor's degree or qualifying Swiss residence status. (Université de Genève)",
+  "internship": null,
+  "otherFacts": {},
+  "about": "The Master of Science in Biochemistry at the University of Geneva is a research-intensive programme designed to provide advanced knowledge of biochemical processes at the molecular and cellular levels. Students develop the methodological expertise, experimental rigour, and analytical skills required for careers in academic research, biotechnology, pharmaceuticals, and biomedical sciences.\n\nThe programme offers advanced training in areas such as transmembrane transport, membrane biochemistry, bioinformatics, cellular and molecular biology, biophysics, and cellular energy production. Students gain a deep understanding of the mechanisms governing living cells while participating in hands-on research projects conducted in university laboratories or, under certain conditions, in industrial research settings.\n\nA major component of the programme is independent research, including a 2-month Practical Training in Research (15 ECTS) followed by a two-semester Master's Thesis (60 ECTS), allowing students to contribute to cutting-edge scientific research. (Université de Genève)",
+  "specialisations": {
+   "lead": "Students may specialise in areas including:",
+   "items": [
+    "Transmembrane Transport",
+    "Membrane Biochemistry",
+    "Cellular and Molecular Biology",
+    "Biophysics",
+    "Bioinformatics",
+    "Bioorganic Chemistry",
+    "Molecular Genetics of Development",
+    "Neurobiology",
+    "Cellular Energy Production",
+    "Chemical Biology",
+    "Bioethics"
+   ],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "",
+   "items": [
+    "Elective Courses (45 ECTS)",
+    "Practical Training in Research (15 ECTS) – Two-month research project",
+    "Master's Thesis (60 ECTS) – Two-semester independent research project",
+    "Students can also complete part of their studies through international exchange programmes or conduct research in leading external laboratories under faculty supervision. (Université de Genève)"
+   ],
+   "groups": {}
+  },
+  "highlights": [
+   "120 ECTS internationally recognised Master's degree",
+   "Taught in French and English",
+   "Strong emphasis on laboratory-based research",
+   "Advanced training in molecular and cellular biochemistry",
+   "15-ECTS Practical Training in Research",
+   "60-ECTS Master's Thesis based on independent research",
+   "Opportunity to undertake research in academic or industrial laboratories",
+   "Student exchange opportunities with partner universities",
+   "Excellent preparation for PhD studies and careers in biotechnology, pharmaceuticals, and biomedical research. (Université de Genève)"
+  ],
+  "careers": {
+   "lead": "Graduates may pursue careers as:",
+   "roles": [
+    "Biochemist",
+    "Biomedical Research Scientist",
+    "Molecular Biologist",
+    "Biotechnology Scientist",
+    "Pharmaceutical Research Scientist",
+    "Clinical Research Associate",
+    "Quality Control and Quality Assurance Specialist",
+    "Bioinformatics Scientist",
+    "Environmental Biochemist",
+    "Cosmetic and Personal Care Scientist",
+    "Scientific Patent and Regulatory Affairs Specialist",
+    "Research and Development Scientist",
+    "Academic Researcher (PhD/Postdoctoral)",
+    "Research Scientist in universities, hospitals, biotechnology companies, and pharmaceutical industries. (Université de Genève)"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completing the programme, students will be able to:",
+   "items": [
+    "Understand advanced biochemical mechanisms at the molecular and cellular levels.",
+    "Apply modern biochemical and molecular biology techniques in laboratory research.",
+    "Design, conduct, and analyse independent scientific research projects.",
+    "Apply bioinformatics and computational tools to biochemical research.",
+    "Interpret complex experimental data using scientific methodologies.",
+    "Communicate scientific findings effectively through written reports and presentations.",
+    "Demonstrate experimental rigour and critical thinking in research.",
+    "Prepare for doctoral studies or professional careers in biochemistry, biotechnology, and biomedical sciences. (Université de Genève)"
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally require:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A recognised Bachelor's degree in Biochemistry, Chemistry, or an equivalent qualification.",
+    "Applicants with related degrees may be admitted after evaluation and may need to complete prerequisite or supplementary courses.",
+    "Proof of proficiency in the language(s) of instruction, where applicable.",
+    "Completed application including:",
+    "Academic transcripts",
+    "Degree certificates",
+    "CV",
+    "Passport/identification",
+    "Supporting admission documents",
+    "International applicants must satisfy Swiss visa requirements where applicable. (Université de Genève)"
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "All students",
+     "value": "CHF 500 per semester (Université de Genève)"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "University of Geneva (UNIGE) – Faculty of Science, School of Chemistry and Biochemistry"
+ },
+ {
+  "matchKeys": [
+   "masterofscienceinbiology",
+   "inbiology"
+  ],
+  "tokens": [
+   "biology",
+   "science"
+  ],
+  "docTitle": "Master of Science in Biology",
+  "programmeName": "Master of Science in Biology",
+  "university": "University of Geneva",
+  "degreeAwarded": "Master of Science (MSc)",
+  "department": null,
+  "duration": "2 years (4 semesters, 120 ECTS)",
+  "credits": null,
+  "language": "English (most specialisations); some courses may also be offered in French depending on the track",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Geneva, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "28 February for applicants with a foreign Bachelor's degree; 30 April for applicants with a Swiss Bachelor's degree or qualifying Swiss residence status. (unige.ch)",
+  "internship": null,
+  "otherFacts": {},
+  "about": "The Master of Science in Biology at the University of Geneva is a research-oriented programme that provides advanced training across modern biological sciences. Students develop expertise in experimental design, data analysis, and scientific research while studying biological systems from the molecular and cellular level to organisms, populations, ecosystems, and global biodiversity.\n\nThe programme offers flexibility through a wide range of specialisations, allowing students to tailor their studies to their academic interests and career goals. Teaching combines advanced coursework, seminars, laboratory research, fieldwork (where applicable), and a substantial independent Master's thesis conducted within internationally recognised research laboratories.\n\nStudents benefit from close collaboration with research institutes, university hospitals, and international scientific organisations, providing excellent preparation for doctoral studies and careers in academia, biotechnology, healthcare, conservation, and environmental sciences. (unige.ch)",
+  "specialisations": {
+   "lead": "Students may choose from several specialisations, including:",
+   "items": [
+    "Molecular Biology",
+    "Cell Biology",
+    "Genetics and Genomics",
+    "Biochemistry",
+    "Microbiology",
+    "Developmental Biology",
+    "Evolutionary Biology",
+    "Ecology",
+    "Biodiversity and Conservation",
+    "Plant Biology",
+    "Animal Biology",
+    "Neurobiology",
+    "Bioinformatics",
+    "Systems Biology",
+    "Physiology"
+   ],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "",
+   "items": [
+    "The programme generally consists of:",
+    "Advanced core and elective courses",
+    "Specialised seminars and workshops",
+    "Laboratory practicals and research training",
+    "Independent research project",
+    "Master's Thesis (approximately 60 ECTS)",
+    "Students may also undertake research placements or exchange opportunities with partner institutions. (unige.ch)"
+   ],
+   "groups": {}
+  },
+  "highlights": [
+   "120 ECTS internationally recognised Master's degree",
+   "Research-intensive curriculum with flexible specialisations",
+   "Taught primarily in English",
+   "Access to state-of-the-art laboratories and research facilities",
+   "Strong emphasis on laboratory research and scientific methodology",
+   "Collaboration with university hospitals and international research institutes",
+   "Significant independent Master's thesis",
+   "Opportunities for international student exchanges and collaborative research",
+   "Excellent preparation for PhD studies and research careers in biological sciences. (unige.ch)"
+  ],
+  "careers": {
+   "lead": "Graduates may pursue careers as:",
+   "roles": [
+    "Research Scientist",
+    "Molecular Biologist",
+    "Cell Biologist",
+    "Geneticist",
+    "Microbiologist",
+    "Biotechnologist",
+    "Bioinformatician",
+    "Biomedical Scientist",
+    "Environmental Scientist",
+    "Conservation Biologist",
+    "Ecologist",
+    "Clinical Research Associate",
+    "Pharmaceutical or Biotechnology Research Scientist",
+    "Science Policy or Regulatory Affairs Specialist",
+    "PhD Researcher in Biology or related life sciences. (unige.ch)"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completing the programme, students will be able to:",
+   "items": [
+    "Apply advanced biological concepts and laboratory techniques to scientific research.",
+    "Design and conduct independent experimental investigations.",
+    "Analyse and interpret complex biological datasets using appropriate statistical and computational methods.",
+    "Integrate molecular, cellular, organismal, and ecological perspectives in biological research.",
+    "Critically evaluate scientific literature and develop evidence-based conclusions.",
+    "Communicate scientific findings effectively through written reports and oral presentations.",
+    "Work independently and collaboratively in multidisciplinary research environments.",
+    "Prepare for doctoral studies or professional careers in biological sciences, biotechnology, healthcare, and environmental sectors. (unige.ch)"
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally require:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A recognised Bachelor's degree in Biology or a closely related life science discipline.",
+    "Applicants with degrees in related fields (e.g., Biochemistry, Biotechnology, Biomedical Sciences, Environmental Sciences) may be considered based on their academic background and may be required to complete supplementary coursework.",
+    "Proof of English language proficiency, where applicable.",
+    "Completed application including:",
+    "Academic transcripts",
+    "Degree certificate",
+    "CV",
+    "Supporting admission documents",
+    "Passport/identification",
+    "International applicants must meet Swiss visa requirements where applicable. (unige.ch)"
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "All students",
+     "value": "CHF 500 per semester (unige.ch)"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "University of Geneva (UNIGE) – Faculty of Science, Section of Biology"
+ },
+ {
+  "matchKeys": [
+   "masterofscienceinbiomedicalsciences",
+   "inbiomedicalsciences",
+   "msbiomedicalsciences"
+  ],
+  "tokens": [
+   "biomedical",
+   "science",
+   "sciences"
+  ],
+  "docTitle": "MS Biomedical Sciences",
+  "programmeName": "Master of Science in Biomedical Sciences",
+  "university": "University of Geneva",
+  "degreeAwarded": "Master of Science (MSc)",
+  "department": null,
+  "duration": "2 years (4 semesters, 120 ECTS)",
+  "credits": null,
+  "language": "French and English (bilingual programme)",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Geneva, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "28 February for applicants with a foreign Bachelor's degree; 30 April for applicants with a Swiss Bachelor's degree or qualifying Swiss residence status. (Université de Genève)",
+  "internship": null,
+  "otherFacts": {},
+  "about": "The Master of Science in Biomedical Sciences at the University of Geneva is a multidisciplinary, research-oriented programme designed to prepare graduates for careers in the healthcare, pharmaceutical, biotechnology, medical device, and food industries. It is particularly focused on the discovery, development, and regulation of medicines and medical technologies. (Université de Genève)\n\nThe first year combines theoretical and practical coursework taught by university academics and industry professionals. Alongside biomedical sciences, students study business strategy, ethics, pharmaceutical law, health economics, and scientific communication, equipping them with the skills required to work in multidisciplinary teams.\n\nThe second year is entirely practice-based, consisting of two full-time professional internships:\n\nA research project in a public or private research laboratory.\n\nAn industry internship in a pharmaceutical company, biotechnology company, medical technology company, or research institute.\n\nStudents may complete these internships in Switzerland or abroad, providing valuable international professional experience. (Université de Genève)",
+  "specialisations": {
+   "lead": "The programme is organised into three major academic units during the first year:",
+   "items": [],
+   "groups": {
+    "Discovery and Development": [
+     "Drug Discovery and Design",
+     "Drug Development",
+     "Medical Technology",
+     "Pharmaceutical Innovation"
+    ],
+    "Research and Life Sciences": [
+     "Precision Medicine",
+     "Food Science",
+     "Laboratory Practices",
+     "Scientific Writing",
+     "Biomedical Research Methods"
+    ],
+    "Law, Ethics and Management": [
+     "Business Ethics",
+     "Health Economics",
+     "Pharmaceutical Law",
+     "Decision-Making Strategy",
+     "Scientific Communication"
+    ],
+    "Second Year Professional Training": [
+     "Research Internship (20 weeks)",
+     "Industry Internship (20 weeks)",
+     "Additional 5-week placement that may be added to either internship",
+     "(Université de Genève)"
+    ]
+   }
+  },
+  "structure": {
+   "lead": "",
+   "items": [],
+   "groups": {}
+  },
+  "highlights": [
+   "120 ECTS internationally recognised Master's degree",
+   "Bilingual programme taught in French and English",
+   "Strong collaboration between academia and the biomedical industry",
+   "First-year courses delivered by university researchers and industry experts",
+   "Two full-time professional internships during the second year",
+   "Opportunities to complete internships in Switzerland or internationally",
+   "Training in pharmaceutical development, medical devices, biotechnology, and regulatory sciences",
+   "Emphasis on scientific communication, ethics, business strategy, and healthcare innovation",
+   "Excellent preparation for PhD studies and careers in the life sciences industry. (Université de Genève)"
+  ],
+  "careers": {
+   "lead": "Graduates may pursue careers in:",
+   "roles": [
+    "Biomedical Research Scientist",
+    "Pharmaceutical Research and Development Scientist",
+    "Clinical Research Associate",
+    "Medical Device Development Specialist",
+    "Biotechnology Scientist",
+    "Precision Medicine Specialist",
+    "Regulatory Affairs Specialist",
+    "Pharmacovigilance Officer",
+    "Quality Assurance and Quality Control Specialist",
+    "Bioinformatics or Biostatistics Analyst",
+    "Scientific Communication Specialist",
+    "Medical Affairs Associate",
+    "Health Economics Consultant",
+    "Research Scientist in academia or industry",
+    "PhD Researcher in Biomedical Sciences or related disciplines. (Université de Genève)"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completing the programme, students will be able to:",
+   "items": [
+    "Apply advanced biomedical knowledge to drug and medical device development.",
+    "Conduct laboratory and translational biomedical research.",
+    "Design, manage, and evaluate biomedical research projects.",
+    "Understand pharmaceutical development, regulatory affairs, and healthcare innovation.",
+    "Apply ethical, legal, and business principles within the biomedical sector.",
+    "Communicate scientific information effectively to both specialist and non-specialist audiences.",
+    "Work effectively in multidisciplinary healthcare and industrial teams.",
+    "Prepare for doctoral studies or professional careers in biomedical sciences and the life sciences industry. (Université de Genève)"
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally require:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A recognised Bachelor's degree in Biomedical Sciences or an equivalent qualification.",
+    "Equivalent degrees in related life science disciplines may be considered based on academic evaluation.",
+    "Very good proficiency in both French and English (C1 level) is required.",
+    "Admission is merit-based and assessed on the applicant's academic record.",
+    "Completed application including:",
+    "Academic transcripts",
+    "Degree certificates",
+    "CV",
+    "Supporting admission documents",
+    "Passport/identification",
+    "International applicants must meet Swiss visa requirements where applicable. (Université de Genève)"
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "All students",
+     "value": "CHF 500 per semester (Université de Genève)"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "University of Geneva (UNIGE) – Faculty of Science"
+ },
+ {
+  "matchKeys": [
+   "masterofscienceinchemicalbiology",
+   "inchemicalbiology",
+   "mschemicalbiology"
+  ],
+  "tokens": [
+   "biology",
+   "chemical",
+   "science"
+  ],
+  "docTitle": "MS Chemical Biology",
+  "programmeName": "Master of Science in Chemical Biology",
+  "university": "University of Geneva",
+  "degreeAwarded": "Master of Science (MSc)",
+  "department": null,
+  "duration": "1.5 years (3 semesters, 90 ECTS)",
+  "credits": null,
+  "language": "English",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Geneva and Lausanne, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "28 February for applicants with a foreign Bachelor's degree; 30 April for applicants with a Swiss Bachelor's degree or qualifying Swiss residence status. (Université de Genève)",
+  "internship": null,
+  "otherFacts": {},
+  "about": "The Master of Science in Chemical Biology at the University of Geneva is an interdisciplinary, research-intensive programme jointly offered by UNIGE and EPFL. It prepares students to investigate biological systems at the molecular level using innovative approaches from chemistry, biochemistry, biology, and biophysics.\n\nThe programme emphasizes hands-on research and individualized training under internationally recognised researchers. Students gain advanced theoretical knowledge while conducting practical research in state-of-the-art laboratories. A high student-to-faculty ratio ensures close supervision and personalized mentoring.\n\nA significant portion of the programme consists of laboratory internships and an independent research dissertation, allowing students to develop expertise in modern experimental techniques and contribute to cutting-edge research in chemical biology. Outstanding students may also be eligible for merit-based fellowships, with priority given to applicants from India, Switzerland, Italy, and Lebanon for one partner-funded scholarship. (Université de Genève)",
+  "specialisations": {
+   "lead": "Students study advanced topics including:",
+   "items": [
+    "Chemical Biology",
+    "Molecular Biology",
+    "Biochemistry",
+    "Biophysics",
+    "Drug Discovery and Development",
+    "Bioinformatics",
+    "Cellular Signaling",
+    "Microscopy and Imaging",
+    "Macromolecular Structure and Interactions",
+    "Nanobiotechnology",
+    "Image Processing",
+    "Advanced Research Methods"
+   ],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "",
+   "items": [
+    "Required Courses (25 ECTS)",
+    "Current Topics in Chemical Biology and Biochemistry",
+    "Frontiers in Chemical Biology",
+    "Tutorial in Chemical Biology",
+    "Microscopy and Imaging Course",
+    "Elective Courses (5 ECTS)",
+    "Examples include:",
+    "Elements of Bioinformatics",
+    "Nanobiotechnology and Biophysics",
+    "Drug Discovery and Development",
+    "Cellular Signaling",
+    "Image Processing",
+    "Macromolecular Structure and Interactions",
+    "Research Component (60 ECTS)",
+    "Two Practical Laboratory Placements",
+    "Master's Dissertation (Research Thesis)",
+    "Courses are delivered at both UNIGE and EPFL, giving students access to expertise and facilities at both institutions. (Université de Genève)"
+   ],
+   "groups": {}
+  },
+  "highlights": [
+   "90 ECTS internationally recognised Master's degree",
+   "Joint programme offered by UNIGE and EPFL",
+   "Entirely taught in English",
+   "Strong interdisciplinary curriculum integrating chemistry, biology, biochemistry, and biophysics",
+   "Extensive laboratory-based learning and research",
+   "Two practical research placements",
+   "60-ECTS independent Master's dissertation",
+   "Opportunities to undertake research internships in leading laboratories outside UNIGE",
+   "High level of individual supervision by internationally recognised researchers",
+   "Merit-based fellowship opportunities for outstanding students",
+   "Excellent preparation for PhD studies and careers in research and biotechnology. (Université de Genève)"
+  ],
+  "careers": {
+   "lead": "Graduates may pursue careers as:",
+   "roles": [
+    "Chemical Biologist",
+    "Research Scientist",
+    "Medicinal Chemistry Scientist",
+    "Drug Discovery Scientist",
+    "Biotechnology Research Scientist",
+    "Pharmaceutical Research Scientist",
+    "Molecular Biologist",
+    "Biochemist",
+    "Biomedical Research Associate",
+    "Scientific Patent and Intellectual Property Specialist",
+    "Regulatory Affairs Specialist",
+    "Research and Development (R&D) Scientist",
+    "Academic Researcher (PhD/Postdoctoral Research)",
+    "Scientific Consultant in the biotechnology and pharmaceutical industries. (Université de Genève)"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completing the programme, students will be able to:",
+   "items": [
+    "Apply advanced chemical and biological principles to investigate molecular mechanisms in living systems.",
+    "Design and conduct interdisciplinary laboratory research using modern biochemical and biophysical techniques.",
+    "Analyse experimental data using advanced scientific methodologies.",
+    "Apply microscopy, imaging, and bioinformatics tools to biological research.",
+    "Integrate concepts from chemistry, biology, and biophysics to solve complex scientific problems.",
+    "Communicate scientific findings effectively through presentations and research publications.",
+    "Work independently and collaboratively in multidisciplinary research environments.",
+    "Prepare for doctoral studies or careers in biotechnology, pharmaceuticals, and academic research. (Université de Genève)"
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally require:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A recognised Bachelor's degree in one of the following or an equivalent discipline:",
+    "Chemistry",
+    "Biochemistry",
+    "Biology",
+    "Physics",
+    "Applicants from related scientific disciplines may be considered after academic evaluation and may be required to complete supplementary coursework.",
+    "Proof of English language proficiency (where applicable).",
+    "Completed application including:",
+    "Academic transcripts",
+    "Degree certificate",
+    "CV",
+    "Supporting admission documents",
+    "Passport/identification",
+    "International applicants must satisfy Swiss visa requirements where applicable. (Université de Genève)"
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "All students",
+     "value": "CHF 500 per semester (Université de Genève)"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "University of Geneva (UNIGE) – Faculty of Science, in collaboration with École Polytechnique Fédérale de Lausanne (EPFL)"
+ },
+ {
+  "matchKeys": [
+   "masterofscienceinchemistry",
+   "inchemistry"
+  ],
+  "tokens": [
+   "chemistry",
+   "science"
+  ],
+  "docTitle": "Master of Science in Chemistry",
+  "programmeName": "Master of Science in Chemistry",
+  "university": "University of Geneva",
+  "degreeAwarded": "Master of Science (MSc)",
+  "department": null,
+  "duration": "2 years (4 semesters, 120 ECTS)",
+  "credits": null,
+  "language": "French and English",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Geneva, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "28 February for applicants with a foreign Bachelor's degree; 30 April for applicants with a Swiss Bachelor's degree or qualifying Swiss residence status.",
+  "internship": null,
+  "otherFacts": {},
+  "about": "The Master of Science in Chemistry at the University of Geneva provides advanced, research-oriented training across the major branches of modern chemistry. The programme equips students with in-depth theoretical knowledge and practical laboratory skills in analytical chemistry, inorganic chemistry, organic chemistry, physical chemistry, bio-organic chemistry, and materials chemistry.\n\nStudents learn to design and synthesise new molecules, develop innovative analytical methods, and apply modern spectroscopic and computational techniques to solve complex scientific problems. A significant emphasis is placed on independent research through laboratory placements and a substantial Master's thesis, allowing students to contribute to cutting-edge research in academic or industrial laboratories.\n\nThe programme prepares graduates for careers in research and development, pharmaceuticals, biotechnology, materials science, environmental sciences, and doctoral studies.",
+  "specialisations": {
+   "lead": "Students may study advanced topics including:",
+   "items": [
+    "Analytical Chemistry",
+    "Advanced Spectroscopic Methods",
+    "Physical Chemistry of Materials",
+    "Organic Chemistry",
+    "Bio-organic Chemistry",
+    "Bioinorganic and Supramolecular Chemistry",
+    "Computational Chemistry",
+    "Statistical Thermodynamics",
+    "Nuclear Magnetic Resonance (NMR)",
+    "Mass Spectrometry",
+    "Materials Chemistry",
+    "Molecular Synthesis"
+   ],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "",
+   "items": [
+    "Elective Courses (44 ECTS)",
+    "Examples include:",
+    "Physical Chemistry of Materials",
+    "Advanced Analytical Chemistry",
+    "Advanced Spectroscopic Methods",
+    "Bioorganic Chemistry",
+    "Bioinorganic and Supramolecular Chemistry",
+    "Target-Oriented Synthesis",
+    "Statistical Thermodynamics",
+    "Computational Chemistry",
+    "Nuclear Magnetic Resonance",
+    "Mass Spectrometry",
+    "Research Component",
+    "Practical Training in Research (16 ECTS) – Two-month research project in a university or approved external laboratory.",
+    "Master's Thesis (60 ECTS) – Nine-month independent research project carried out in an academic or industrial research laboratory."
+   ],
+   "groups": {}
+  },
+  "highlights": [
+   "120 ECTS internationally recognised Master's degree",
+   "Bilingual programme taught in French and English",
+   "Strong emphasis on laboratory-based research",
+   "Advanced training in analytical, organic, inorganic, physical, and materials chemistry",
+   "Practical research placement in academic or industrial laboratories",
+   "60-ECTS independent Master's thesis",
+   "Access to modern analytical instruments including NMR, mass spectrometry, and spectroscopy",
+   "Opportunities for international exchange and external research placements",
+   "Eligibility to apply for excellence scholarships such as the Faculty of Science Excellence Fellowship and the Alfred Werner Fellowship (for eligible international students)",
+   "Excellent preparation for PhD studies and research careers."
+  ],
+  "careers": {
+   "lead": "Graduates may pursue careers as:",
+   "roles": [
+    "Research Chemist",
+    "Analytical Chemist",
+    "Organic or Inorganic Chemist",
+    "Materials Scientist",
+    "Pharmaceutical Research Scientist",
+    "Biotechnology Scientist",
+    "Environmental Chemist",
+    "Quality Control and Quality Assurance Specialist",
+    "Regulatory Affairs Specialist",
+    "Cosmetic and Fragrance Scientist",
+    "Food and Agrochemical Scientist",
+    "Scientific Patent Specialist",
+    "Research and Development (R&D) Scientist",
+    "Academic Researcher (PhD/Postdoctoral)",
+    "Scientific Consultant in industry or government laboratories."
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completing the programme, students will be able to:",
+   "items": [
+    "Apply advanced chemical theories and experimental techniques to solve scientific problems.",
+    "Design and synthesise new molecules and functional materials.",
+    "Use modern analytical methods such as spectroscopy, chromatography, and mass spectrometry.",
+    "Conduct independent laboratory research using professional scientific methodologies.",
+    "Analyse and interpret complex chemical data.",
+    "Apply computational chemistry tools to molecular modelling and chemical analysis.",
+    "Communicate scientific findings effectively through reports, presentations, and publications.",
+    "Prepare for doctoral studies or professional careers in chemistry, pharmaceuticals, biotechnology, and materials science."
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally require:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A recognised Bachelor's degree in Chemistry or Biochemistry, or an equivalent qualification.",
+    "Applicants with equivalent qualifications may be admitted after academic evaluation and may be required to complete supplementary or prerequisite courses.",
+    "Proof of proficiency in French and/or English, depending on the selected courses and academic background.",
+    "Completed application including:",
+    "Academic transcripts",
+    "Degree certificate",
+    "CV",
+    "Supporting admission documents",
+    "Passport/identification",
+    "International applicants must satisfy Swiss visa requirements where applicable."
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "All students",
+     "value": "CHF 500 per semester"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "University of Geneva (UNIGE) – Faculty of Science, School of Chemistry and Biochemistry"
+ },
+ {
+  "matchKeys": [
+   "masterofscienceincomputerscience",
+   "incomputerscience",
+   "mscomputerscience"
+  ],
+  "tokens": [
+   "computer",
+   "science"
+  ],
+  "docTitle": "MS Computer Science",
+  "programmeName": "Master of Science in Computer Science",
+  "university": "University of Geneva",
+  "degreeAwarded": "Master of Science (MSc)",
+  "department": null,
+  "duration": "2 years (4 semesters, 120 ECTS)",
+  "credits": null,
+  "language": "French and English",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Geneva, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "28 February for applicants with a foreign Bachelor's degree; 30 April for applicants with a Swiss Bachelor's degree or qualifying Swiss residence status. (Université de Genève)",
+  "internship": null,
+  "otherFacts": {},
+  "about": "The Master of Science in Computer Science at the University of Geneva is a multidisciplinary, research-oriented programme that provides advanced education in modern information and communication technologies. Delivered through the Computer Science Centre (CUI), the programme combines theoretical foundations with practical applications, enabling students to develop expertise in emerging areas of computer science.\n\nStudents study advanced topics such as data mining, information retrieval, human-computer interaction, cybersecurity, distributed computing, natural language processing, semantic web technologies, software modelling, and knowledge representation. The curriculum emphasizes analytical thinking, research skills, and real-world problem solving.\n\nStudents may also enhance their studies through a three-month industrial internship or by conducting research at an external laboratory or partner institution. The programme provides excellent preparation for doctoral studies as well as careers in academia, research, and the technology industry. (Université de Genève)",
+  "specialisations": {
+   "lead": "Students complete a combination of required courses, electives, and an independent research dissertation.",
+   "items": [],
+   "groups": {
+    "Core Courses": [
+     "Metaheuristics for Optimisation",
+     "Software Modelling and Verification",
+     "Systems Modelling and Design",
+     "Semantic Web Technology",
+     "Seminar on Research Methods",
+     "Linguistic and Empirical Approaches to Language Processing",
+     "Automatic Natural Language Processing"
+    ],
+    "Elective Areas": [
+     "Students may choose from subjects including:",
+     "Data Science",
+     "Artificial Intelligence",
+     "Information Systems Security",
+     "Cryptography",
+     "Distributed Computing",
+     "Human–Computer Interaction",
+     "Information Retrieval",
+     "Knowledge Organisation Systems",
+     "Modelling and Simulation",
+     "Service Innovation",
+     "Project on New Information and Communication Technologies (NTIC)",
+     "Deep Learning",
+     "Digital Forensics",
+     "Advanced Software Engineering"
+    ],
+    "Research Component": [
+     "Elective coursework (42 ECTS)",
+     "Independent Master's Dissertation (36 ECTS)",
+     "Optional industrial placement or external research project",
+     "Student mobility and exchange opportunities (up to 30 ECTS). (Université de Genève)"
+    ]
+   }
+  },
+  "structure": {
+   "lead": "",
+   "items": [],
+   "groups": {}
+  },
+  "highlights": [
+   "120 ECTS internationally recognised Master's degree",
+   "Bilingual programme taught in French and English",
+   "Comprehensive training across multiple computer science disciplines",
+   "Strong collaboration through the Computer Science Centre (CUI)",
+   "Wide range of electives in AI, cybersecurity, data science, NLP, and distributed systems",
+   "Opportunity to complete a three-month industry internship",
+   "Research dissertation supervised by experienced faculty",
+   "Student exchange opportunities with international partner universities",
+   "Access to modern computing laboratories and research groups",
+   "Excellent preparation for PhD studies and careers in research and industry. (Université de Genève)"
+  ],
+  "careers": {
+   "lead": "Graduates may pursue careers as:",
+   "roles": [
+    "Software Engineer",
+    "Data Scientist",
+    "Artificial Intelligence Engineer",
+    "Machine Learning Engineer",
+    "Cybersecurity Analyst",
+    "Information Systems Architect",
+    "Cloud Computing Specialist",
+    "Database Administrator",
+    "Network Engineer",
+    "Human–Computer Interaction Specialist",
+    "Natural Language Processing Engineer",
+    "IT Project Manager",
+    "Research Scientist",
+    "University Lecturer (after PhD)",
+    "PhD Researcher in Computer Science or related disciplines. (Université de Genève)"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completing the programme, students will be able to:",
+   "items": [
+    "Design and develop advanced software systems using modern engineering principles.",
+    "Apply artificial intelligence, data science, and machine learning techniques to solve complex computational problems.",
+    "Analyse and optimise distributed, secure, and scalable computing systems.",
+    "Conduct independent research using appropriate scientific methodologies.",
+    "Apply knowledge of natural language processing, semantic technologies, and information retrieval.",
+    "Evaluate and implement cybersecurity solutions for modern information systems.",
+    "Communicate technical and scientific findings effectively through written reports and presentations.",
+    "Prepare for doctoral studies or professional careers in academia, research, and the technology sector. (Université de Genève)"
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally require:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A recognised Bachelor's degree in Computer Science, Mathematics, Computer Science and Digital Sciences, or an equivalent qualification.",
+    "Applicants with related degrees may be considered after academic evaluation and may be required to complete prerequisite courses.",
+    "Knowledge of French and English, as the programme is taught in both languages.",
+    "Completed application including:",
+    "Academic transcripts",
+    "Degree certificate",
+    "CV",
+    "Supporting admission documents",
+    "Passport/identification",
+    "International applicants must satisfy Swiss visa requirements where applicable. (Université de Genève)"
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "All students",
+     "value": "CHF 500 per semester (Université de Genève)"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "University of Geneva (UNIGE) – Faculty of Science, Computer Science Centre (CUI)"
+ },
+ {
+  "matchKeys": [
+   "masterofscienceinearthsciences",
+   "inearthsciences"
+  ],
+  "tokens": [
+   "earth",
+   "science",
+   "sciences"
+  ],
+  "docTitle": "Master of Science in Earth Sciences",
+  "programmeName": "Master of Science in Earth Sciences",
+  "university": "University of Geneva",
+  "degreeAwarded": "Master of Science (MSc)",
+  "department": null,
+  "duration": "2 years (4 semesters, 120 ECTS)",
+  "credits": null,
+  "language": "English",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Geneva and Lausanne, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "28 February for applicants with a foreign Bachelor's degree; 30 April for applicants with a Swiss Bachelor's degree or qualifying Swiss residence status. (Université de Genève)",
+  "internship": null,
+  "otherFacts": {},
+  "about": "The Master of Science in Earth Sciences at the University of Geneva is a multidisciplinary and research-oriented programme that combines fundamental Earth sciences with practical applications to address global environmental and sustainability challenges.\n\nThe programme is jointly delivered by specialists from the University of Geneva (UNIGE) and the University of Lausanne (UNIL) through the École lémanique des sciences de la Terre (ELSTE). Students gain advanced knowledge of topics ranging from the Earth's deep interior and geobiosphere to climatology, geological hazards, geoenergy, and mineral resources.\n\nTeaching combines lectures, laboratory work, field-based learning, and numerous excursions to natural sites in the Alps and abroad. The flexible curriculum enables students to tailor their studies through elective courses, internships, and an independent research dissertation according to their interests and career goals. (Université de Genève)",
+  "specialisations": {
+   "lead": "Students can specialise through elective courses in areas such as:",
+   "items": [
+    "Geology",
+    "Geophysics",
+    "Geochemistry",
+    "Mineral Resources",
+    "Geoenergy",
+    "Climatology",
+    "Environmental Geosciences",
+    "Geobiosphere",
+    "Hydrogeology",
+    "Structural Geology",
+    "Sedimentology",
+    "Natural Hazards and Geological Risks",
+    "Earth System Science",
+    "Geomaterials"
+   ],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "",
+   "items": [
+    "Required Courses and Fieldwork (20 ECTS)",
+    "Restricted Electives and Fieldwork (40 ECTS)",
+    "Free Electives (10 ECTS)",
+    "Research Project and Master's Dissertation (50 ECTS)",
+    "The programme also includes:",
+    "Extensive laboratory training",
+    "Field excursions in Switzerland and internationally",
+    "Opportunities for external research projects and internships",
+    "Student exchange opportunities (up to 30 ECTS). (Université de Genève)"
+   ],
+   "groups": {}
+  },
+  "highlights": [
+   "120 ECTS internationally recognised Master's degree",
+   "Entirely taught in English",
+   "Joint programme offered by UNIGE and UNIL (ELSTE)",
+   "Flexible curriculum with a wide range of elective modules",
+   "Strong emphasis on laboratory work and field-based learning",
+   "Numerous geological field excursions in the Alps and abroad",
+   "50-ECTS independent Master's research dissertation",
+   "Opportunities for research placements and international student exchanges",
+   "Direct exposure to cutting-edge research in Earth and Environmental Sciences",
+   "Excellent preparation for PhD studies and professional careers in geosciences and sustainability. (Université de Genève)"
+  ],
+  "careers": {
+   "lead": "Graduates may pursue careers as:",
+   "roles": [
+    "Geologist",
+    "Environmental Consultant",
+    "Hydrogeologist",
+    "Geochemist",
+    "Geophysicist",
+    "Geoenergy Specialist",
+    "Natural Resources Manager",
+    "Environmental Assessment Specialist",
+    "Geological Hazard and Risk Analyst",
+    "Climate and Earth System Scientist",
+    "Geomaterials Specialist",
+    "Government Environmental Officer",
+    "Research Scientist",
+    "University Lecturer (after PhD)",
+    "PhD Researcher in Earth or Environmental Sciences. (Université de Genève)"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completing the programme, students will be able to:",
+   "items": [
+    "Apply advanced Earth science concepts to understand geological and environmental processes.",
+    "Conduct field investigations and laboratory analyses using modern scientific techniques.",
+    "Analyse Earth systems, climate, natural resources, and geological hazards.",
+    "Integrate field observations with laboratory measurements and computational modelling.",
+    "Design and carry out independent scientific research.",
+    "Evaluate sustainable solutions for geoenergy, resource management, and environmental protection.",
+    "Communicate scientific findings effectively through reports, presentations, and research publications.",
+    "Prepare for doctoral studies or professional careers in Earth sciences, environmental consulting, and natural resource management. (Université de Genève)"
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally require:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A recognised Bachelor's degree in Earth Sciences, Environmental Sciences, or an equivalent qualification.",
+    "Applicants with equivalent qualifications may be admitted after academic evaluation and may be required to complete up to 18 ECTS of supplementary coursework.",
+    "Proof of English language proficiency, where applicable.",
+    "Completed application including:",
+    "Academic transcripts",
+    "Degree certificate",
+    "CV",
+    "Supporting admission documents",
+    "Passport/identification",
+    "International applicants must satisfy Swiss visa requirements where applicable. (Université de Genève)"
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "All students",
+     "value": "CHF 500 per semester (Université de Genève)"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "University of Geneva (UNIGE) – Faculty of Science, jointly offered through the École lémanique des sciences de la Terre (ELSTE) with the University of Lausanne (UNIL)"
+ },
+ {
+  "matchKeys": [
+   "masterofscienceinenvironmentalsciencemuse",
+   "inenvironmentalsciencemuse",
+   "masterofscienceinenvironmentalscience",
+   "inenvironmentalscience"
+  ],
+  "tokens": [
+   "environmental",
+   "science"
+  ],
+  "docTitle": "Master of Science in Environmental Science",
+  "programmeName": "Master of Science in Environmental Science (MUSE)",
+  "university": "University of Geneva",
+  "degreeAwarded": "Master of Science (MSc)",
+  "department": null,
+  "duration": "2 years (4 semesters, 120 ECTS)",
+  "credits": null,
+  "language": "French and English (minimum B1 level in both languages required)",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Geneva, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "28 February for applicants with foreign qualifications; one intake per year (September). (Université de Genève)",
+  "internship": null,
+  "otherFacts": {},
+  "about": "The Master of Science in Environmental Science (MUSE) at the University of Geneva is an interdisciplinary programme that prepares students to address complex environmental challenges by integrating knowledge from natural sciences, social sciences, economics, law, medicine, and environmental governance.\n\nThe programme is offered through the Institute for Environmental Sciences (ISE) and focuses on major global issues such as climate change, energy transition, water resources, biodiversity conservation, ecological transition, environmental governance, and public health. Students learn to analyse environmental problems from scientific, socio-economic, legal, and policy perspectives, enabling them to develop sustainable and evidence-based solutions.\n\nThe curriculum combines classroom learning with practical field experiences, including an Alpine field workshop, practical workshops related to each specialization, and the opportunity to undertake a professional internship. A substantial Master's dissertation allows students to conduct independent interdisciplinary research under faculty supervision. (Université de Genève)",
+  "specialisations": {
+   "lead": "Students choose one of the following specialisation modules:",
+   "items": [
+    "Biodiversity, Ecosystems and Society",
+    "Climate Impacts",
+    "Energy",
+    "Water Sciences",
+    "Ecological Transition and Society"
+   ],
+   "groups": {
+    "Practical Components": [
+     "Alpine field workshop",
+     "Practical field workshops linked to the chosen specialisation",
+     "Optional professional internship (equivalent to 3–6 ECTS)",
+     "Option to earn a Complementary Certificate in Geomatics (30 ECTS) for training in GIS and spatial analysis technologies. (Université de Genève)"
+    ]
+   }
+  },
+  "structure": {
+   "lead": "",
+   "items": [
+    "The 120 ECTS curriculum generally includes:",
+    "Interdisciplinarity and Immersion (15 ECTS)",
+    "Fundamentals (18 ECTS)",
+    "Research Methods (9 ECTS)",
+    "Specialised Courses (27 ECTS)",
+    "Elective Courses (18 ECTS)",
+    "Master's Dissertation (33 ECTS)"
+   ],
+   "groups": {}
+  },
+  "highlights": [
+   "120 ECTS internationally recognised Master's degree",
+   "Interdisciplinary programme integrating science, economics, law, health, and social sciences",
+   "Bilingual curriculum taught in French and English",
+   "Five specialised study tracks",
+   "Strong emphasis on climate change, biodiversity, water, energy, and sustainability",
+   "Field-based learning through Alpine and practical workshops",
+   "Opportunity to complete a professional internship",
+   "Optional Complementary Certificate in Geomatics (GIS and spatial technologies)",
+   "Research-based Master's dissertation",
+   "Excellent preparation for international environmental careers and PhD studies. (Université de Genève)"
+  ],
+  "careers": {
+   "lead": "Graduates may pursue careers as:",
+   "roles": [
+    "Environmental Consultant",
+    "Sustainability Consultant",
+    "Climate Change Analyst",
+    "Environmental Policy Advisor",
+    "Biodiversity and Conservation Specialist",
+    "Water Resources Specialist",
+    "Energy and Sustainability Advisor",
+    "Environmental Project Manager",
+    "Environmental Planner",
+    "Environmental Risk Analyst",
+    "GIS and Geomatics Specialist",
+    "Environmental NGO Programme Officer",
+    "Government Environmental Officer",
+    "Research Scientist",
+    "PhD Researcher in Environmental Sciences or related disciplines. (Université de Genève)"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completing the programme, students will be able to:",
+   "items": [
+    "Analyse complex environmental issues using interdisciplinary scientific approaches.",
+    "Integrate knowledge from environmental science, economics, law, health, and social sciences.",
+    "Evaluate climate, biodiversity, water, and energy challenges.",
+    "Apply quantitative and qualitative research methods to environmental studies.",
+    "Develop sustainable solutions for environmental management and ecological transition.",
+    "Conduct field investigations and independent scientific research.",
+    "Communicate scientific and policy findings effectively to diverse audiences.",
+    "Prepare for doctoral studies or professional careers in environmental science and sustainability. (Université de Genève)"
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally require:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A recognised Bachelor's degree in one of the following or an equivalent field:",
+    "Science",
+    "Economics",
+    "Social Sciences",
+    "International Relations",
+    "Medicine",
+    "Law",
+    "Applicants from other disciplines may be considered on a case-by-case basis.",
+    "Applicants may be required to complete 9–30 ECTS of additional coursework depending on their academic background.",
+    "French language proficiency (minimum B1).",
+    "English language proficiency (minimum B1).",
+    "Merit-based admission.",
+    "Completed application including:",
+    "Academic transcripts",
+    "Degree certificate",
+    "CV",
+    "Motivation letter",
+    "Supporting admission documents",
+    "Passport/identification",
+    "International applicants must meet Swiss visa requirements where applicable. (Université de Genève)"
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "All students",
+     "value": "CHF 500 per semester (Université de Genève)"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "University of Geneva (UNIGE) – Institute for Environmental Sciences (ISE), in collaboration with the Faculties of Science, Social Sciences, Economics and Management, Law, and Medicine"
+ },
+ {
+  "matchKeys": [
+   "masterofscienceinmathematics",
+   "inmathematics"
+  ],
+  "tokens": [
+   "mathematics",
+   "science"
+  ],
+  "docTitle": "Master of Science in Mathematics",
+  "programmeName": "Master of Science in Mathematics",
+  "university": "University of Geneva",
+  "degreeAwarded": "Master of Science (MSc)",
+  "department": null,
+  "duration": "2 years (4 semesters, 120 ECTS)",
+  "credits": null,
+  "language": "English and French",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Geneva, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "28 February for applicants with a foreign Bachelor's degree; 30 April for applicants with a Swiss Bachelor's degree or qualifying Swiss residence status.",
+  "internship": null,
+  "otherFacts": {
+   "Tuition Fee": "CHF 500 per semester"
+  },
+  "about": "The Master of Science in Mathematics at the University of Geneva is a research-oriented programme designed to provide advanced training in both pure and applied mathematics. The programme develops strong analytical, theoretical, and computational skills while preparing students for careers in research, industry, finance, technology, and education.\n\nStudents benefit from a flexible curriculum that allows them to tailor their studies according to their interests by selecting courses from a broad range of mathematical disciplines. Teaching is closely linked to the research activities of the Section of Mathematics, giving students the opportunity to work with internationally recognised researchers.\n\nThe programme concludes with a substantial Master's dissertation, enabling students to conduct independent research in a specialised area of mathematics.",
+  "specialisations": {
+   "lead": "Students may specialise in areas including:",
+   "items": [
+    "Algebra",
+    "Number Theory",
+    "Geometry",
+    "Topology",
+    "Analysis",
+    "Differential Equations",
+    "Probability Theory",
+    "Statistics",
+    "Mathematical Physics",
+    "Applied Mathematics",
+    "Numerical Analysis",
+    "Computational Mathematics",
+    "Dynamical Systems",
+    "Optimisation"
+   ],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "",
+   "items": [
+    "The programme generally consists of:",
+    "Core and advanced mathematics courses",
+    "Elective modules",
+    "Research seminars",
+    "Independent study",
+    "Master's Dissertation (30 ECTS)",
+    "Students may also participate in research seminars, collaborative projects, and international exchange opportunities."
+   ],
+   "groups": {}
+  },
+  "highlights": [
+   "120 ECTS internationally recognised Master's degree",
+   "Flexible curriculum covering both pure and applied mathematics",
+   "Taught in English and French",
+   "Strong emphasis on theoretical and research-based learning",
+   "Access to internationally recognised mathematics research groups",
+   "Opportunities for interdisciplinary study with physics, computer science, and finance",
+   "Independent Master's research dissertation",
+   "Student exchange opportunities with international partner universities",
+   "Excellent preparation for PhD studies and careers in academia, finance, technology, and industry"
+  ],
+  "careers": {
+   "lead": "Graduates may pursue careers as:",
+   "roles": [
+    "Mathematician",
+    "Data Scientist",
+    "Statistician",
+    "Quantitative Analyst (Quant)",
+    "Financial Risk Analyst",
+    "Actuary",
+    "Operations Research Analyst",
+    "Machine Learning Engineer",
+    "Cryptography Specialist",
+    "Scientific Computing Specialist",
+    "Software Developer",
+    "Research Scientist",
+    "University Lecturer (after PhD)",
+    "Government or Public Sector Analyst",
+    "PhD Researcher in Mathematics or related disciplines"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completing the programme, students will be able to:",
+   "items": [
+    "Apply advanced mathematical theories to solve complex scientific and real-world problems.",
+    "Develop rigorous mathematical proofs and analytical arguments.",
+    "Use computational and numerical methods for mathematical modelling.",
+    "Analyse complex datasets using statistical and probabilistic techniques.",
+    "Conduct independent mathematical research.",
+    "Communicate mathematical concepts effectively through written reports and oral presentations.",
+    "Apply mathematical knowledge in interdisciplinary scientific and industrial contexts.",
+    "Prepare for doctoral studies or professional careers in mathematics, finance, technology, and research."
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally require:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A recognised Bachelor's degree in Mathematics or an equivalent qualification.",
+    "Applicants with closely related degrees may be considered following an academic evaluation and may be required to complete supplementary coursework.",
+    "Knowledge of English and/or French, depending on the selected courses.",
+    "Completed application including:",
+    "Academic transcripts",
+    "Degree certificate",
+    "CV",
+    "Supporting admission documents",
+    "Passport/identification",
+    "International applicants must meet Swiss visa requirements where applicable."
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "All students",
+     "value": "CHF 500 per semester"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "University of Geneva (UNIGE) – Faculty of Science, Section of Mathematics"
+ },
+ {
+  "matchKeys": [
+   "masterofscienceinmathematicscomputerscienceanddigitalsciences",
+   "inmathematicscomputerscienceanddigitalsciences",
+   "msmathematicscomputersciencedigitalsciences"
+  ],
+  "tokens": [
+   "computer",
+   "digital",
+   "mathematics",
+   "science",
+   "sciences"
+  ],
+  "docTitle": "MS Mathematics, Computer Science &Digital Sciences",
+  "programmeName": "Master of Science in Mathematics, Computer Science and Digital Sciences",
+  "university": "University of Geneva",
+  "degreeAwarded": "Master of Science (MSc)",
+  "department": null,
+  "duration": "2 years (4 semesters, 120 ECTS)",
+  "credits": null,
+  "language": "French and English",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Geneva, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "28 February for applicants with a foreign Bachelor's degree; 30 April for applicants with a Swiss Bachelor's degree or qualifying Swiss residence status. (Université de Genève)",
+  "internship": null,
+  "otherFacts": {},
+  "about": "The Master of Science in Mathematics, Computer Science and Digital Sciences at the University of Geneva is an interdisciplinary programme that combines advanced mathematics with modern computer science and digital technologies. It is jointly offered by the Section of Mathematics and the Department of Computer Science, providing students with a strong theoretical foundation alongside practical computational skills.\n\nThe programme establishes strong links between mathematics and computer science, enabling students to solve complex scientific and technological problems using computational methods. Students explore areas such as mathematical modelling, simulation, artificial intelligence, algorithms, data management, database design, multimedia security, and bioinformatics.\n\nThe flexible curriculum allows students to build an individual study plan by selecting advanced courses from both mathematics and computer science. The programme concludes with an independent research dissertation supervised by faculty members and offers opportunities for international exchange, research collaborations, or industry placements. (Université de Genève)",
+  "specialisations": {
+   "lead": "Students create a personalised study plan by selecting advanced courses from mathematics and computer science.",
+   "items": [],
+   "groups": {
+    "Mathematics Topics": [
+     "Geometry",
+     "Number Theory",
+     "Knot Theory",
+     "Lie Algebras",
+     "Geometric Integration",
+     "Mathematical Modelling",
+     "Applied Mathematics",
+     "Numerical Methods"
+    ],
+    "Computer Science Topics": [
+     "Artificial Intelligence",
+     "Data Mining",
+     "Bioinformatics",
+     "Probabilistic Algorithms",
+     "Parallel Algorithms",
+     "Multimedia Security",
+     "Information Management",
+     "Database Design",
+     "Simulation",
+     "Digital Technologies"
+    ]
+   }
+  },
+  "structure": {
+   "lead": "",
+   "items": [
+    "Required and Elective Courses – 84 ECTS",
+    "Students complete 14 semester-long advanced courses, including:",
+    "At least 5 Mathematics courses",
+    "At least 5 Computer Science courses",
+    "Master's Dissertation – 36 ECTS",
+    "Students may also:",
+    "Earn up to 40 ECTS through international exchange programmes.",
+    "Conduct research in external laboratories under faculty supervision.",
+    "Complete an industry or research placement as part of their Master's degree. (Université de Genève)"
+   ],
+   "groups": {}
+  },
+  "highlights": [
+   "120 ECTS internationally recognised Master's degree",
+   "Joint programme delivered by the Mathematics Section and the Department of Computer Science",
+   "Interdisciplinary curriculum combining mathematics and computer science",
+   "Taught in French and English",
+   "Highly flexible course selection",
+   "Strong emphasis on mathematical modelling and computational methods",
+   "Advanced training in artificial intelligence, algorithms, bioinformatics, and digital technologies",
+   "Independent 36-ECTS Master's dissertation",
+   "International exchange opportunities (up to 40 ECTS)",
+   "Research and industrial placement opportunities",
+   "Excellent preparation for PhD studies and careers in academia and industry. (Université de Genève)"
+  ],
+  "careers": {
+   "lead": "Graduates may pursue careers as:",
+   "roles": [
+    "Data Scientist",
+    "Artificial Intelligence Engineer",
+    "Machine Learning Engineer",
+    "Software Engineer",
+    "Computational Scientist",
+    "Mathematical Modeller",
+    "Quantitative Analyst (Quant)",
+    "Operations Research Analyst",
+    "Bioinformatics Specialist",
+    "Cybersecurity Specialist",
+    "Database Architect",
+    "Research Scientist",
+    "Scientific Computing Specialist",
+    "University Lecturer (after PhD)",
+    "PhD Researcher in Mathematics, Computer Science, or Digital Sciences",
+    "Graduates also find opportunities in:",
+    "Telecommunications",
+    "Banking and Financial Institutions",
+    "Insurance",
+    "Pharmaceutical Companies",
+    "Consulting Firms",
+    "Academic and Industrial Research. (Université de Genève)"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completing the programme, students will be able to:",
+   "items": [
+    "Apply advanced mathematical theories and computational techniques to solve complex scientific problems.",
+    "Design and implement algorithms for data processing, modelling, and simulation.",
+    "Develop solutions using artificial intelligence and machine learning techniques.",
+    "Analyse and manage large datasets using modern computational tools.",
+    "Integrate mathematical modelling with computer science methodologies.",
+    "Conduct independent interdisciplinary research.",
+    "Communicate scientific and technical findings effectively.",
+    "Prepare for doctoral studies or professional careers in mathematics, computer science, digital technologies, and data science. (Université de Genève)"
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally require:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A recognised Bachelor's degree in one of the following or an equivalent qualification:",
+    "Mathematics, Computer Science and Digital Sciences",
+    "Mathematics",
+    "Computer Science",
+    "Applicants with related degrees may be considered after academic evaluation and may be required to complete prerequisite coursework.",
+    "Knowledge of French and English, as the programme is taught in both languages.",
+    "Completed application including:",
+    "Academic transcripts",
+    "Degree certificate",
+    "CV",
+    "Supporting admission documents",
+    "Passport/identification",
+    "International applicants must satisfy Swiss visa requirements where applicable. (Université de Genève)"
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "All students",
+     "value": "CHF 500 per semester (Université de Genève)"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "University of Geneva (UNIGE) – Faculty of Science (Section of Mathematics & Department of Computer Science)"
+ },
+ {
+  "matchKeys": [
+   "masterofscienceinneuroscience",
+   "inneuroscience"
+  ],
+  "tokens": [
+   "neuroscience",
+   "science"
+  ],
+  "docTitle": "Master of Science in Neuroscience",
+  "programmeName": "Master of Science in Neuroscience",
+  "university": "University of Geneva",
+  "degreeAwarded": "Master of Science (MSc)",
+  "department": null,
+  "duration": "2 years (4 semesters, 120 ECTS)",
+  "credits": null,
+  "language": "English and French",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Geneva, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "28 February for applicants with a foreign Bachelor's degree. (Université de Genève)",
+  "internship": null,
+  "otherFacts": {},
+  "about": "The Master of Science in Neuroscience at the University of Geneva is an interdisciplinary, research-intensive programme coordinated by the Geneva University Neurocenter and jointly delivered by the Faculties of Medicine, Science, and Psychology & Educational Sciences.\n\nThe programme combines rigorous theoretical education with extensive laboratory-based research. From the beginning of their studies, students are integrated into one of Geneva's neuroscience research laboratories, working alongside internationally recognised researchers on cutting-edge projects.\n\nThe curriculum covers a broad spectrum of neuroscience, including cellular and molecular neurobiology, cognitive and affective neuroscience, neuropsychology, computational neuroscience, brain imaging, psychiatric disorders, and translational neuroscience. Students also receive advanced training in programming, statistics, data analysis, and scientific communication, preparing them for academic research, clinical neuroscience, and industry careers.\n\nThe final component of the programme is a substantial independent research project carried out within a UNIGE neuroscience laboratory. (Université de Genève)",
+  "specialisations": {
+   "lead": "The programme provides advanced training across several neuroscience domains, including:",
+   "items": [],
+   "groups": {
+    "Foundations in Neuroscience": [
+     "Neurobiology",
+     "Cognitive and Affective Neuroscience"
+    ],
+    "Research Tools and Advanced Methods": [
+     "Statistics and Programming for Neuroscience",
+     "Techniques for Investigating Brain Functions",
+     "PET Imaging",
+     "MRI",
+     "EEG",
+     "Neuroanatomy",
+     "Experimental Research Methods"
+    ],
+    "Translational Neuroscience": [
+     "Clinical and Experimental Neuropsychology",
+     "Psychiatric Disorders",
+     "Neuroscience of Sleep",
+     "Brain Function and Behaviour",
+     "Computational Neuroscience"
+    ]
+   }
+  },
+  "structure": {
+   "lead": "",
+   "items": [
+    "Mandatory and Elective Courses – 36 ECTS",
+    "Independent Research Project (Master's Thesis) – 84 ECTS",
+    "Students spend most of the programme conducting research within a neuroscience laboratory while completing advanced coursework and seminars. (Université de Genève)"
+   ],
+   "groups": {}
+  },
+  "highlights": [
+   "120 ECTS internationally recognised Master's degree",
+   "Joint programme offered by three UNIGE faculties",
+   "Coordinated by the Geneva University Neurocenter",
+   "Taught in English and French",
+   "Strong emphasis on laboratory-based research throughout the programme",
+   "Advanced training in brain imaging, neurobiology, cognitive neuroscience, and computational neuroscience",
+   "Extensive experience with modern neuroscience techniques such as MRI, PET, EEG, and neuroanatomy",
+   "Integration into internationally recognised neuroscience research laboratories from the beginning of the programme",
+   "Frequent seminars, workshops, and conferences featuring leading international neuroscientists",
+   "Excellent preparation for PhD studies and careers in neuroscience research, healthcare, and biotechnology. (Université de Genève)"
+  ],
+  "careers": {
+   "lead": "Graduates may pursue careers as:",
+   "roles": [
+    "Neuroscientist",
+    "Biomedical Research Scientist",
+    "Clinical Research Associate",
+    "Cognitive Neuroscientist",
+    "Neuropsychology Researcher",
+    "Brain Imaging Specialist",
+    "Pharmaceutical or Biotechnology Research Scientist",
+    "Medical Research Scientist",
+    "Computational Neuroscientist",
+    "Scientific Data Analyst",
+    "University Researcher",
+    "Academic Lecturer (after PhD)",
+    "Research Scientist in hospitals, universities, and research institutes",
+    "PhD Researcher in Neuroscience or related disciplines. (Université de Genève)"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completing the programme, students will be able to:",
+   "items": [
+    "Explain advanced concepts in cellular, molecular, cognitive, and systems neuroscience.",
+    "Apply modern neuroscience techniques, including neuroimaging and experimental research methods.",
+    "Design and conduct independent neuroscience research.",
+    "Analyse complex neurological and behavioural datasets using statistical and computational tools.",
+    "Interpret brain function from biological, cognitive, and clinical perspectives.",
+    "Communicate scientific findings effectively through written reports and oral presentations.",
+    "Collaborate within multidisciplinary neuroscience research teams.",
+    "Prepare for doctoral studies or professional careers in neuroscience, medicine, biotechnology, and healthcare. (Université de Genève)"
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally require:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A recognised Bachelor's degree in one of the following or an equivalent qualification:",
+    "Biological Sciences",
+    "Medicine",
+    "Psychology",
+    "Applicants with equivalent qualifications may also be considered following academic evaluation.",
+    "Admission is competitive and merit-based and includes an interview as part of the selection process.",
+    "Knowledge of English and French, as the programme is taught in both languages.",
+    "Completed application including:",
+    "Academic transcripts",
+    "Degree certificate",
+    "CV",
+    "Supporting admission documents",
+    "Passport/identification",
+    "International applicants must satisfy Swiss visa requirements where applicable. (Université de Genève)"
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "All students",
+     "value": "CHF 500 per semester (Université de Genève)"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "University of Geneva (UNIGE) – Jointly offered by the Faculties of Medicine, Science, and Psychology & Educational Sciences, coordinated by the Geneva University Neurocenter"
+ },
+ {
+  "matchKeys": [
+   "masterofscienceinpharmacy",
+   "inpharmacy"
+  ],
+  "tokens": [
+   "pharmacy",
+   "science"
+  ],
+  "docTitle": "Master of Science in Pharmacy",
+  "programmeName": "Master of Science in Pharmacy",
+  "university": "University of Geneva",
+  "degreeAwarded": "Master of Science (MSc) in Pharmacy",
+  "department": null,
+  "duration": "2 years (4 semesters, 120 ECTS)",
+  "credits": null,
+  "language": "French",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Geneva, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "28 February for applicants with a foreign Bachelor's degree; 30 April for applicants with a Swiss Bachelor's degree or qualifying Swiss residence status. (Université de Genève)",
+  "internship": null,
+  "otherFacts": {},
+  "about": "The Master of Science in Pharmacy at the University of Geneva is a professionally oriented programme designed to prepare graduates for careers across the pharmaceutical sector, including community pharmacy, hospital pharmacy, pharmaceutical industry, academia, public health, regulatory authorities, and humanitarian organisations.\n\nThe programme provides comprehensive theoretical and practical training covering the entire lifecycle of medicines—from drug discovery and development to clinical application, hospital pharmacy, and community pharmacy practice. Students develop advanced competencies in pharmaceutical care, clinical pharmacy, pharmacotherapy, drug safety, and healthcare management.\n\nA major component of the programme is hands-on professional experience. During the second year, students complete an individual research project, a 20-week assistantship in a community pharmacy, and additional elective internships, allowing them to gain practical experience in academic, industrial, or hospital settings in Switzerland or abroad.\n\nAfter completing the Master's programme, graduates are eligible to sit the Swiss Federal Pharmacist Examination, leading to registration as a pharmacist in Switzerland. (Université de Genève)",
+  "specialisations": {
+   "lead": "The programme provides advanced training in areas including:",
+   "items": [
+    "Drug Discovery and Development",
+    "Clinical Pharmacy",
+    "Community Pharmacy",
+    "Hospital Pharmacy",
+    "Pharmacotherapy",
+    "Pharmaceutical Care",
+    "Pharmaceutical Technology",
+    "Pharmacology",
+    "Pharmaceutical Analysis",
+    "Drug Safety and Pharmacovigilance",
+    "Regulatory Affairs",
+    "Public Health Pharmacy"
+   ],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "",
+   "items": [
+    "First Year (60 ECTS)",
+    "Advanced theoretical courses",
+    "Practical laboratory classes",
+    "Clinical and pharmaceutical lectures",
+    "Second Year (60 ECTS)",
+    "Individual Research Project (20 weeks)",
+    "Community Pharmacy Assistantship (20 weeks)",
+    "Elective Professional Internships (5 weeks)",
+    "Students may complete research projects or internships in:",
+    "Academic laboratories",
+    "Pharmaceutical companies",
+    "Hospitals",
+    "International partner institutions",
+    "A maximum of 30 ECTS may be earned through approved international exchange or external research placements. (Université de Genève)"
+   ],
+   "groups": {}
+  },
+  "highlights": [
+   "120 ECTS internationally recognised Master's degree",
+   "Professionally accredited pharmacy programme",
+   "Entirely taught in French",
+   "Strong integration of pharmaceutical sciences with clinical practice",
+   "Extensive practical training through community and hospital pharmacy placements",
+   "20-week independent research project",
+   "Opportunities to undertake research in academic, industrial, or hospital laboratories",
+   "Eligibility to take the Swiss Federal Pharmacist Examination",
+   "International exchange and research mobility opportunities (up to 30 ECTS)",
+   "Excellent preparation for professional pharmacy practice and doctoral studies. (Université de Genève)"
+  ],
+  "careers": {
+   "lead": "Graduates may pursue careers as:",
+   "roles": [
+    "Community Pharmacist",
+    "Hospital Pharmacist",
+    "Clinical Pharmacist",
+    "Pharmaceutical Research Scientist",
+    "Drug Development Scientist",
+    "Regulatory Affairs Specialist",
+    "Quality Assurance Specialist",
+    "Medical Affairs Associate",
+    "Pharmacovigilance Officer",
+    "Clinical Chemistry Laboratory Scientist",
+    "Public Health Pharmacist",
+    "Humanitarian Healthcare Professional",
+    "Academic Researcher",
+    "University Lecturer (after PhD)",
+    "PhD Researcher in Pharmacy or Pharmaceutical Sciences. (Université de Genève)"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completing the programme, students will be able to:",
+   "items": [
+    "Apply advanced pharmaceutical knowledge to patient care and medication management.",
+    "Understand the complete process of drug discovery, development, manufacturing, and clinical use.",
+    "Deliver evidence-based pharmaceutical care in community and hospital settings.",
+    "Conduct independent pharmaceutical research using modern laboratory and clinical methodologies.",
+    "Evaluate medicine safety, efficacy, and quality according to regulatory standards.",
+    "Communicate effectively with healthcare professionals and patients.",
+    "Apply ethical and professional principles in pharmacy practice.",
+    "Prepare for the Swiss Federal Pharmacist Examination and professional registration or pursue doctoral studies. (Université de Genève)"
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally require:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A recognised Bachelor's degree in Pharmaceutical Sciences or an equivalent qualification.",
+    "Admission is based on academic evaluation of equivalent qualifications.",
+    "French language proficiency, as the programme is taught entirely in French.",
+    "Completed application including:",
+    "Academic transcripts",
+    "Degree certificate",
+    "CV",
+    "Supporting admission documents",
+    "Passport/identification",
+    "International applicants must satisfy Swiss visa requirements where applicable. (Université de Genève)"
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "All students",
+     "value": "CHF 500 per semester (Université de Genève)"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "University of Geneva (UNIGE) – Faculty of Science, Pharmaceutical Sciences Section"
+ },
+ {
+  "matchKeys": [
+   "masterofscienceinphysics",
+   "inphysics"
+  ],
+  "tokens": [
+   "physics",
+   "science"
+  ],
+  "docTitle": "Master of Science in Physics",
+  "programmeName": "Master of Science in Physics",
+  "university": "University of Geneva",
+  "degreeAwarded": "Master of Science (MSc)",
+  "department": null,
+  "duration": "2 years (4 semesters, 120 ECTS)",
+  "credits": null,
+  "language": "English and French",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Geneva, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "28 February for applicants with a foreign Bachelor's degree; 30 April for applicants with a Swiss Bachelor's degree or qualifying Swiss residence status. (unige.ch)",
+  "internship": null,
+  "otherFacts": {},
+  "about": "The Master of Science in Physics at the University of Geneva is a research-oriented programme designed to provide advanced theoretical and experimental training across the major fields of modern physics. Students acquire a strong foundation in fundamental physics while developing specialised expertise through coursework and research.\n\nThe programme is closely linked to the internationally recognised research activities of the University of Geneva and benefits from collaborations with leading scientific institutions, including CERN and other international research centres. Students gain hands-on experience in state-of-the-art laboratories and participate in cutting-edge research projects under the supervision of experienced faculty members.\n\nThe curriculum combines advanced lectures, seminars, laboratory work, and an extensive Master's research project, preparing graduates for doctoral studies and careers in research, industry, finance, and technology.",
+  "specialisations": {
+   "lead": "Students may choose advanced courses in areas such as:",
+   "items": [
+    "Particle Physics",
+    "Nuclear Physics",
+    "Quantum Physics",
+    "Quantum Matter Physics",
+    "Condensed Matter Physics",
+    "Astrophysics",
+    "Cosmology",
+    "Theoretical Physics",
+    "Experimental Physics",
+    "Atomic and Molecular Physics",
+    "Statistical Physics",
+    "Computational Physics",
+    "Materials Physics",
+    "Photonics and Optics"
+   ],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "",
+   "items": [
+    "The programme generally includes:",
+    "Core and advanced physics courses",
+    "Elective modules",
+    "Research seminars",
+    "Laboratory practicals",
+    "Scientific projects",
+    "Master's Thesis / Research Dissertation (approximately 60 ECTS)",
+    "Students may also undertake research projects in collaboration with international laboratories and partner institutions."
+   ],
+   "groups": {}
+  },
+  "highlights": [
+   "120 ECTS internationally recognised Master's degree",
+   "Research-intensive curriculum with flexible specialisations",
+   "Taught in English and French",
+   "Strong collaboration with CERN and international research organisations",
+   "Access to advanced experimental laboratories and research facilities",
+   "Extensive laboratory and computational training",
+   "Independent Master's research dissertation",
+   "Opportunities for international exchanges and collaborative research",
+   "Excellent preparation for PhD studies and careers in academia, research, and high-technology industries"
+  ],
+  "careers": {
+   "lead": "Graduates may pursue careers as:",
+   "roles": [
+    "Research Physicist",
+    "Particle Physicist",
+    "Nuclear Physicist",
+    "Astrophysicist",
+    "Quantum Physicist",
+    "Computational Physicist",
+    "Data Scientist",
+    "Scientific Software Developer",
+    "Research Engineer",
+    "Medical Physicist",
+    "Optical or Photonics Engineer",
+    "Materials Scientist",
+    "Scientific Consultant",
+    "University Lecturer (after PhD)",
+    "PhD Researcher in Physics or related disciplines"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completing the programme, students will be able to:",
+   "items": [
+    "Apply advanced theoretical and experimental physics concepts to scientific problems.",
+    "Design and conduct independent experimental and computational research.",
+    "Analyse and interpret complex physical data using advanced mathematical and computational techniques.",
+    "Use modern laboratory equipment and scientific instrumentation effectively.",
+    "Evaluate scientific literature and communicate research findings through reports and presentations.",
+    "Collaborate in multidisciplinary and international research environments.",
+    "Develop innovative solutions to scientific and technological challenges.",
+    "Prepare for doctoral studies or professional careers in physics, engineering, finance, data science, and technology."
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally require:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A recognised Bachelor's degree in Physics or an equivalent qualification.",
+    "Applicants with closely related degrees may be considered following an academic evaluation and may be required to complete supplementary coursework.",
+    "Knowledge of English and/or French, depending on the selected courses.",
+    "Completed application including:",
+    "Academic transcripts",
+    "Degree certificate",
+    "CV",
+    "Supporting admission documents",
+    "Passport/identification",
+    "International applicants must satisfy Swiss visa requirements where applicable."
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "All students",
+     "value": "CHF 500 per semester"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "University of Geneva (UNIGE) – Faculty of Science, Department of Nuclear and Particle Physics & Department of Quantum Matter Physics"
+ },
+ {
+  "matchKeys": [
+   "masterofscienceinprehistoricarchaeology",
+   "inprehistoricarchaeology"
+  ],
+  "tokens": [
+   "archaeology",
+   "prehistoric",
+   "science"
+  ],
+  "docTitle": "Master of Science in Prehistoric Archaeology",
+  "programmeName": "Master of Science in Prehistoric Archaeology",
+  "university": "University of Geneva",
+  "degreeAwarded": "Master of Science (MSc)",
+  "department": null,
+  "duration": "2 years (4 semesters, 120 ECTS)",
+  "credits": null,
+  "language": "French and English",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Geneva, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "28 February for applicants with a foreign Bachelor's degree; 30 April for applicants with a Swiss Bachelor's degree or qualifying Swiss residence status. (Université de Genève)",
+  "internship": null,
+  "otherFacts": {},
+  "about": "The Master of Science in Prehistoric Archaeology at the University of Geneva is a research-oriented programme that explores human prehistory through an interdisciplinary approach combining archaeology, anthropology, biology, and Earth sciences.\n\nThe programme focuses on the prehistory and protohistory of Europe and Africa, while also covering ethnoarchaeology, theoretical archaeology, palaeoanthropology, and archaeozoology. Strong collaborations with the University's Biology and Earth & Environmental Sciences programmes allow students to study prehistoric societies within their environmental context.\n\nA key feature of the programme is its emphasis on archaeological excavations (fieldwork), laboratory analysis, and the application of modern analytical techniques. Students gain practical experience through excavation projects, laboratory work, museum studies, and an independent research dissertation, ensuring a strong balance between theoretical knowledge and hands-on archaeological practice. (Université de Genève)",
+  "specialisations": {
+   "lead": "Students study advanced topics including:",
+   "items": [
+    "General Prehistory",
+    "European Prehistory and Protohistory",
+    "African Prehistory and Protohistory",
+    "Theoretical Archaeology",
+    "Ethnoarchaeology",
+    "Palaeoanthropology",
+    "Archaeozoology",
+    "Archaeological Excavation Techniques",
+    "Analytical Methods in Archaeology",
+    "Human–Environment Interactions"
+   ],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "",
+   "items": [
+    "Required Courses (18 ECTS)",
+    "Theoretical Archaeology",
+    "Ethnoarchaeology",
+    "Archaeozoology",
+    "Palaeoanthropology",
+    "Archaeological Excavations",
+    "Restricted Electives (18 ECTS)\nStudents choose 3 out of 4:",
+    "Neolithic Europe",
+    "Europe in the Bronze and Iron Ages",
+    "Paleolithic and Neolithic of Africa",
+    "Protohistory of Africa",
+    "Electives (24 ECTS)",
+    "Approved according to the student's research interests and Master's dissertation.",
+    "Master's Dissertation (60 ECTS)",
+    "Independent research project under faculty supervision. (Université de Genève)"
+   ],
+   "groups": {}
+  },
+  "highlights": [
+   "120 ECTS internationally recognised Master's degree",
+   "Bilingual programme taught in French and English",
+   "Strong emphasis on archaeological fieldwork and excavations",
+   "Interdisciplinary training integrating archaeology, anthropology, biology, and Earth sciences",
+   "Extensive laboratory and analytical methods training",
+   "Close links with the Laboratory of Prehistoric Archaeology and Anthropology",
+   "Independent 60-ECTS Master's dissertation",
+   "Opportunities for international student exchanges (up to 30 ECTS)",
+   "Possibility to undertake research or internships at external institutions",
+   "Excellent preparation for PhD studies and professional archaeological careers. (Université de Genève)"
+  ],
+  "careers": {
+   "lead": "Graduates may pursue careers as:",
+   "roles": [
+    "Archaeologist",
+    "Field Archaeologist",
+    "Rescue Archaeologist",
+    "Museum Curator",
+    "Heritage Conservation Specialist",
+    "Cultural Heritage Consultant",
+    "Palaeoanthropologist",
+    "Archaeozoologist",
+    "Archaeological Research Scientist",
+    "Scientific Researcher",
+    "University Lecturer (after PhD)",
+    "Cultural Resource Management Specialist",
+    "Heritage Project Coordinator",
+    "PhD Researcher in Archaeology or Anthropology. (Université de Genève)"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completing the programme, students will be able to:",
+   "items": [
+    "Apply advanced archaeological theories to the study of prehistoric societies.",
+    "Conduct archaeological excavations using professional field methodologies.",
+    "Analyse archaeological, palaeoanthropological, and archaeozoological evidence.",
+    "Apply analytical techniques to interpret prehistoric cultural and environmental data.",
+    "Integrate biological and Earth science perspectives into archaeological research.",
+    "Conduct independent scientific research and produce a Master's dissertation.",
+    "Communicate archaeological findings through professional reports and presentations.",
+    "Prepare for doctoral studies or careers in archaeology, heritage management, museums, and research. (Université de Genève)"
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally require:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A recognised Bachelor's degree in Prehistoric Archaeology, Archaeology, Prehistory, or an equivalent qualification.",
+    "Applicants with equivalent qualifications may be required to complete supplementary coursework (complementary credits).",
+    "Knowledge of French and English, as the programme is taught in both languages.",
+    "Completed application including:",
+    "Academic transcripts",
+    "Degree certificate",
+    "CV",
+    "Supporting admission documents",
+    "Passport/identification",
+    "International applicants must satisfy Swiss visa requirements where applicable. (Université de Genève)"
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "All students",
+     "value": "CHF 500 per semester (Université de Genève)"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "University of Geneva (UNIGE) – Faculty of Science"
+ },
+ {
+  "matchKeys": [
+   "bidisciplinarymasterofscience"
+  ],
+  "tokens": [
+   "bidisciplinary",
+   "science"
+  ],
+  "docTitle": "Bidisciplinary Master of Science",
+  "programmeName": "Bidisciplinary Master of Science",
+  "university": "University of Geneva",
+  "degreeAwarded": "Master of Science (MSc)",
+  "department": null,
+  "duration": "2 years (4 semesters, 120 ECTS)",
+  "credits": null,
+  "language": "French",
+  "studyMode": "Full-time, On-campus",
+  "campus": "Geneva, Switzerland",
+  "intake": "September (Autumn Semester)",
+  "applicationDeadline": "28 February for applicants with a foreign Bachelor's degree; 30 April for applicants with a Swiss Bachelor's degree or qualifying Swiss residence status. (Université de Genève)",
+  "internship": null,
+  "otherFacts": {},
+  "about": "The Bidisciplinary Master of Science at the University of Geneva is an interdisciplinary programme designed for students who wish to combine two scientific disciplines. It enables students who hold a Bachelor's degree in one scientific field to pursue advanced studies in a second complementary discipline, creating expertise at the interface of multiple scientific domains.\n\nThe programme promotes interdisciplinary thinking, allowing students to broaden their scientific knowledge while developing research skills applicable to complex scientific challenges. It is particularly suited for students aiming to work in multidisciplinary research, innovation, or science education.\n\nStudents complete advanced coursework in both their major and minor disciplines, followed by a research dissertation that integrates knowledge from the two selected fields. The programme also offers opportunities for international exchange and research placements in leading external laboratories. (Université de Genève)",
+  "specialisations": {
+   "lead": "Students choose a major and a minor from the following disciplines:",
+   "items": [
+    "Mathematics",
+    "Computer Science",
+    "Physics",
+    "Chemistry",
+    "Biology",
+    "Earth and Environmental Sciences"
+   ],
+   "groups": {}
+  },
+  "structure": {
+   "lead": "",
+   "items": [
+    "The 120 ECTS programme consists of:",
+    "Required Courses – 90 ECTS",
+    "Advanced coursework in the chosen major and minor disciplines",
+    "Research Paper and Master's Dissertation – 30 ECTS",
+    "Independent research project combining both fields of study",
+    "Students may also:",
+    "Earn up to 30 ECTS through international exchange programmes.",
+    "Conduct research outside UNIGE under faculty supervision.",
+    "Complete a work placement in a leading external laboratory. (Université de Genève)"
+   ],
+   "groups": {}
+  },
+  "highlights": [
+   "120 ECTS internationally recognised Master's degree",
+   "Unique interdisciplinary programme combining two scientific disciplines",
+   "Flexible choice of major and minor specialisations",
+   "Taught in French",
+   "Strong emphasis on interdisciplinary scientific research",
+   "Independent research dissertation integrating both fields of study",
+   "Opportunities for international student exchange (up to 30 ECTS)",
+   "Possibility of research placements in external laboratories",
+   "Ideal preparation for multidisciplinary research, science education, and PhD studies",
+   "Develops expertise across complementary scientific fields. (Université de Genève)"
+  ],
+  "careers": {
+   "lead": "Graduates may pursue careers as:",
+   "roles": [
+    "Interdisciplinary Research Scientist",
+    "Data and Computational Scientist",
+    "Scientific Consultant",
+    "Laboratory Research Scientist",
+    "Environmental Scientist",
+    "Scientific Project Manager",
+    "Research and Development (R&D) Specialist",
+    "Science Educator (secondary and higher education, subject to teaching qualifications)",
+    "Technology and Innovation Consultant",
+    "Government Research Officer",
+    "University Research Assistant",
+    "PhD Researcher in interdisciplinary scientific fields",
+    "The programme is particularly valuable for careers that require expertise across two scientific disciplines or for graduates intending to teach multiple science subjects. (Université de Genève)"
+   ],
+   "groups": {}
+  },
+  "outcomes": {
+   "lead": "After completing the programme, students will be able to:",
+   "items": [
+    "Integrate advanced knowledge from two scientific disciplines.",
+    "Apply interdisciplinary approaches to solve complex scientific problems.",
+    "Design and conduct independent research combining multiple scientific fields.",
+    "Analyse and interpret scientific data using appropriate theoretical and practical methods.",
+    "Communicate scientific findings effectively through written reports and presentations.",
+    "Collaborate across multidisciplinary research environments.",
+    "Apply scientific knowledge to research, innovation, and education.",
+    "Prepare for doctoral studies or careers requiring interdisciplinary scientific expertise. (Université de Genève)"
+   ]
+  },
+  "admission": {
+   "lead": "Applicants generally require:",
+   "academic": [],
+   "language": [],
+   "documents": [],
+   "other": {},
+   "items": [
+    "A recognised Bachelor's degree in one of the following or an equivalent qualification:",
+    "Mathematics",
+    "Computer Science",
+    "Physics",
+    "Chemistry",
+    "Biology",
+    "Earth and Environmental Sciences",
+    "Applicants may be required to complete up to 30 ECTS of supplementary coursework, depending on the chosen major–minor combination.",
+    "French language proficiency, as the programme is taught in French.",
+    "Completed application including:",
+    "Academic transcripts",
+    "Degree certificate",
+    "CV",
+    "Supporting admission documents",
+    "Passport/identification",
+    "International applicants must satisfy Swiss visa requirements where applicable. (Université de Genève)"
+   ]
+  },
+  "tuition": {
+   "fees": [
+    {
+     "label": "All students",
+     "value": "CHF 500 per semester (Université de Genève)"
+    }
+   ],
+   "living": [],
+   "total": "",
+   "note": ""
+  },
+  "ideal": "",
+  "why": [],
+  "universityInDocument": "University of Geneva (UNIGE) – Faculty of Science"
+ }
+]

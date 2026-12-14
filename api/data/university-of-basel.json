@@ -5668,7 +5668,11 @@
     "Students may choose to specialise in:",
     "Comparative Politics",
     "International Relations",
-    "The programme combines theoretical knowledge with empirical research and regional political analysis."
+    "The programme combines theoretical knowledge with empirical research and regional political analysis.",
+    "Students may specialise in:",
+    "Comparative Politics",
+    "International Relations",
+    "Additional extension modules allow students to explore interdisciplinary themes and strengthen expertise in selected political fields."
    ],
    "groups": {}
   },
@@ -5697,12 +5701,6 @@
      "Comparative Political Systems",
      "Regional Political Studies",
      "Independent Research Projects"
-    ],
-    "Specialisation Modules": [
-     "Students may specialise in:",
-     "Comparative Politics",
-     "International Relations",
-     "Additional extension modules allow students to explore interdisciplinary themes and strengthen expertise in selected political fields."
     ],
     "Second Subject": [
      "Students complete 75 ECTS in a second Bachelor's subject offered by the Faculty of Humanities and Social Sciences or an approved extra-faculty subject."
@@ -6539,7 +6537,11 @@
     "Students may specialise in:",
     "Comparative Politics",
     "International Relations",
-    "The programme combines theoretical foundations with empirical political analysis and interdisciplinary learning. (Philosophisch-Historische Fakultät)"
+    "The programme combines theoretical foundations with empirical political analysis and interdisciplinary learning. (Philosophisch-Historische Fakultät)",
+    "Students may specialise in:",
+    "Comparative Politics",
+    "International Relations",
+    "Extension modules allow students to deepen their knowledge in selected political science fields while gaining interdisciplinary perspectives."
    ],
    "groups": {}
   },
@@ -6568,12 +6570,6 @@
      "Comparative Political Systems",
      "Regional Political Studies",
      "Independent Research Projects"
-    ],
-    "Specialisation Modules": [
-     "Students may specialise in:",
-     "Comparative Politics",
-     "International Relations",
-     "Extension modules allow students to deepen their knowledge in selected political science fields while gaining interdisciplinary perspectives."
     ],
     "Second Subject": [
      "Students complete 75 ECTS in a second Bachelor's subject from the Faculty of Humanities and Social Sciences or an approved extra-faculty subject."
@@ -7903,8 +7899,37 @@
   },
   "about": "The Bachelor of Arts in Business and Economics (Wirtschaftswissenschaften) at the University of Basel provides a comprehensive education in business administration and economics, preparing students to understand how individuals, firms, markets, and economies make decisions and allocate scarce resources. The programme integrates theoretical knowledge with practical applications, enabling graduates to address economic, financial, managerial, and societal challenges.\n\nStudents may choose one of three study paths: Major in Business, Major in Economics, or Studium Generalis (without a major). Throughout the programme, students develop analytical, quantitative, and problem-solving skills while studying topics such as finance, marketing, management, accounting, microeconomics, macroeconomics, statistics, and business analytics.\n\nA distinctive feature of the programme is its flexibility. Students may complete up to one and a half semesters of coursework outside the faculty, choosing subjects such as Law, Philosophy, Sociology, Media Studies, Physics, and other disciplines. The Faculty also offers several optional Minors, allowing students to specialise in emerging areas such as Behavioural Science, Environment and Energy, Innovation and Distributed Ledger Technology (DLT), Quantitative Methods, Accounting and Auditing, European Integration, and Law and Political Science.",
   "specialisations": {
-   "lead": "",
-   "items": [],
+   "lead": "Students may choose one of the following study paths:",
+   "items": [
+    "Major in Business",
+    "Major in Economics",
+    "Studium Generalis (without a major)",
+    "Core study areas include:",
+    "Business Administration",
+    "Economics",
+    "Microeconomics",
+    "Macroeconomics",
+    "Finance",
+    "Accounting",
+    "Marketing",
+    "Management",
+    "Statistics",
+    "Econometrics",
+    "Business Analytics",
+    "Mathematics for Economics",
+    "Quantitative Methods",
+    "Economic Policy",
+    "Entrepreneurship",
+    "Sustainability in Business",
+    "Optional Minors include:",
+    "Behavioral Science",
+    "Environment and Energy",
+    "European Integration",
+    "Innovation and Distributed Ledger Technology (DLT)",
+    "Quantitative Methods",
+    "Accounting and Auditing",
+    "Law and Political Science"
+   ],
    "groups": {}
   },
   "structure": {
@@ -9581,7 +9606,7 @@
   ],
   "docTitle": "Master of Science in Biomedical Engineering",
   "programmeName": "Master of Science in Biomedical Engineering",
-  "university": "University of Basel (Jointly offered with the University of Applied Sciences and Arts Northwestern Switzerland – FHNW)",
+  "university": "University of Basel",
   "degreeAwarded": "Master of Science (MSc) (Joint Degree)",
   "department": "Department of Biomedical Engineering (DBE)",
   "duration": "2 years (4 semesters)",
@@ -9738,7 +9763,8 @@
    "note": "Students should also budget for living expenses, accommodation, health insurance, laboratory materials, study resources, and other personal expenses while studying in Switzerland."
   },
   "ideal": "",
-  "why": []
+  "why": [],
+  "universityInDocument": "University of Basel (Jointly offered with the University of Applied Sciences and Arts Northwestern Switzerland – FHNW)"
  },
  {
   "matchKeys": [
@@ -10550,8 +10576,17 @@
   },
   "about": "The Master in Economics and Public Policy focuses on how governments, institutions, and markets interact, and how economic analysis can be used to design better public policies.\n\nThe programme trains students to understand and solve real-world policy problems such as:\n\nClimate change and environmental regulation\n\nLabour market and employment policy\n\nCompetition policy and regulation of firms\n\nInequality and redistribution\n\nHealth care systems and public spending\n\nDigital markets and monopoly power\n\nStudents develop strong analytical and quantitative skills to evaluate policy interventions and their economic impact.\n\nA key feature of the programme is its applied policy orientation, where economic theory is directly linked to real government and societal challenges.",
   "specialisations": {
-   "lead": "",
-   "items": [],
+   "lead": "Students can specialise in one of the following areas:",
+   "items": [
+    "Energy and Environment Economics",
+    "Competition and Regulation",
+    "Health and Labour Markets",
+    "Each track focuses on real-world policy design and evaluation.",
+    "Students choose one track:",
+    "Environment & Energy",
+    "Competition & Regulation",
+    "Health & Labour"
+   ],
    "groups": {}
   },
   "structure": {
@@ -10571,12 +10606,6 @@
      "Economics of Public Policy",
      "Policy Analysis Tools",
      "Applied Economic Research Methods"
-    ],
-    "Specialisation (Policy Fields)": [
-     "Students choose one track:",
-     "Environment & Energy",
-     "Competition & Regulation",
-     "Health & Labour"
     ],
     "Electives": [
      "Advanced economics topics",
@@ -11082,7 +11111,7 @@
   ],
   "docTitle": "MS International and Monetary Economics",
   "programmeName": "Master of Science in International and Monetary Economics (MIME)",
-  "university": "ETH Zurich",
+  "university": "University of Basel",
   "degreeAwarded": "Master of Science (MSc)",
   "department": null,
   "duration": "3 semesters (1.5 years)",
@@ -11100,8 +11129,16 @@
   },
   "about": "The MIME (International and Monetary Economics) programme is a highly specialised joint Master’s degree offered by the Universities of Basel and Bern.\n\nIt focuses on advanced macroeconomics and monetary economics, with strong emphasis on:\n\nMonetary policy and central banking\n\nInternational macroeconomics\n\nFinancial markets and regulation\n\nMacroeconomic modelling and quantitative analysis\n\nThe programme is designed for students with a strong quantitative economics background, and it prepares graduates for analytical roles in policy institutions, central banks, and financial sectors.\n\nIt is considered a niche but highly rigorous programme in Europe, especially for students interested in macroeconomics and monetary systems.",
   "specialisations": {
-   "lead": "",
-   "items": [],
+   "lead": "Students can deepen knowledge in:",
+   "items": [
+    "Monetary Economics",
+    "International Trade and Finance",
+    "Financial Markets and Regulation",
+    "Macroeconomic Policy",
+    "Quantitative Macroeconomics",
+    "Banking and Financial Stability",
+    "Central Banking Systems"
+   ],
    "groups": {}
   },
   "structure": {
@@ -11530,8 +11567,30 @@
   },
   "about": "The Master of Science in Sustainable Development (MSD) at the University of Basel is an interdisciplinary programme designed to address today's global sustainability challenges by integrating perspectives from the natural sciences, social sciences, and economics.\n\nThe programme equips students with the analytical, methodological, and practical skills needed to tackle complex sustainability issues such as climate change, biodiversity conservation, resource management, social justice, and sustainable economic development. Students learn to evaluate problems from multiple disciplinary perspectives and develop integrated solutions for real-world sustainability challenges.\n\nA distinctive feature of the programme is its three-faculty structure, where environmental, social, and economic dimensions of sustainability are treated equally. Students develop interdisciplinary thinking, collaborative research skills, and the ability to work across different scientific disciplines.",
   "specialisations": {
-   "lead": "",
-   "items": [],
+   "lead": "Students may choose one of the following majors:",
+   "items": [
+    "Economics and Management",
+    "Natural Sciences",
+    "Social Sciences",
+    "Sustainable Development (without a major)",
+    "The selected major generally determines the focus of coursework and the Master's thesis, although students also complete interdisciplinary modules throughout the programme.",
+    "Depending on the selected major, students complete advanced courses in:",
+    "Economics and Management",
+    "Sustainable Business",
+    "Environmental Economics",
+    "Resource Management",
+    "Corporate Sustainability",
+    "Natural Sciences",
+    "Climate Science",
+    "Ecology",
+    "Environmental Systems",
+    "Biodiversity Conservation",
+    "Social Sciences",
+    "Sustainability Governance",
+    "Public Policy",
+    "Social Transformation",
+    "Development Studies"
+   ],
    "groups": {}
   },
   "structure": {
@@ -11547,24 +11606,6 @@
      "Project Management",
      "Sustainability Governance",
      "Transdisciplinary Collaboration"
-    ],
-    "Major-Specific Courses": [
-     "Depending on the selected major, students complete advanced courses in:",
-     "Economics and Management",
-     "Sustainable Business",
-     "Environmental Economics",
-     "Resource Management",
-     "Corporate Sustainability",
-     "Natural Sciences",
-     "Climate Science",
-     "Ecology",
-     "Environmental Systems",
-     "Biodiversity Conservation",
-     "Social Sciences",
-     "Sustainability Governance",
-     "Public Policy",
-     "Social Transformation",
-     "Development Studies"
     ],
     "Interdisciplinary Project Work": [
      "Students participate in collaborative research projects involving real sustainability challenges with interdisciplinary teams."
