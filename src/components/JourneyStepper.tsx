@@ -118,22 +118,6 @@ export default function JourneyStepper({ photos = [] }: { photos?: string[] }) {
 
             <div className="jmid">
               <p className="jcount">{at + 1} / {STEPS.length} steps</p>
-              {/* A compact rail to jump between stages; only the stage you are
-                  on is spelled out, as on the reference. */}
-              <ul className="jrail">
-                {STEPS.map((s, i) => (
-                  <li key={s.n} className={i === at ? "on" : undefined}>
-                    <button
-                      type="button"
-                      onClick={() => setAt(i)}
-                      aria-current={i === at ? "step" : undefined}
-                      aria-label={`Step ${s.n}: ${s.t}`}
-                    >
-                      ({s.n})
-                    </button>
-                  </li>
-                ))}
-              </ul>
               <p className="jactive">
                 <small>({STEPS[at].n})</small>
                 <b>{STEPS[at].t}</b>

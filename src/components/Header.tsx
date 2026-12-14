@@ -45,7 +45,7 @@ function NavList({ dark }: { dark: boolean }) {
       : (item.children || []).some((c) => pathname.startsWith(c.href));
 
   return (
-    <ul className="flex items-center gap-1 text-sm font-medium">
+    <ul className="flex items-center gap-1.5 text-[15.5px] font-medium">
       {NAV.map((item) => {
         const active = isActive(item);
         const shown = menu === item.label;
@@ -66,9 +66,9 @@ function NavList({ dark }: { dark: boolean }) {
             {item.href ? (
               <Link
                 href={item.href}
-                className={`relative px-3.5 py-2 transition-colors ${active ? on : rest} ${
+                className={`relative px-4 py-2 transition-colors ${active ? on : rest} ${
                   active && !dark
-                    ? "after:absolute after:bottom-0 after:left-3.5 after:right-3.5 after:h-[2px] after:bg-brand"
+                    ? "after:absolute after:bottom-0 after:left-4 after:right-4 after:h-[2px] after:bg-brand"
                     : ""
                 }`}
               >
@@ -79,10 +79,10 @@ function NavList({ dark }: { dark: boolean }) {
                 type="button"
                 aria-expanded={shown}
                 onClick={() => setMenu(shown ? null : item.label)}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 transition-colors ${active ? on : rest}`}
+                className={`inline-flex items-center gap-1.5 px-4 py-2 transition-colors ${active ? on : rest}`}
               >
                 {item.label}
-                <span aria-hidden="true" className={`text-[9px] transition-transform ${shown ? "rotate-180" : ""}`}>▾</span>
+                <span aria-hidden="true" className={`text-[10px] transition-transform ${shown ? "rotate-180" : ""}`}>▾</span>
               </button>
             )}
 
@@ -97,7 +97,7 @@ function NavList({ dark }: { dark: boolean }) {
                     key={c.href}
                     href={c.href}
                     onClick={() => setMenu(null)}
-                    className={`block rounded-lg px-3 py-2 text-[13px] transition-colors ${
+                    className={`block rounded-lg px-3 py-2.5 text-[14px] transition-colors ${
                       dark ? "text-white/85 hover:bg-white/10 hover:text-white" : "text-ink-muted hover:bg-paper hover:text-navy"
                     }`}
                   >
@@ -179,7 +179,7 @@ export default function Header() {
           </nav>
 
           <div className="hidden items-center gap-3 lg:flex">
-            <Link href={account.href} className="text-sm font-medium text-white/85 hover:text-white">
+            <Link href={account.href} className="text-[15.5px] font-medium text-white/85 hover:text-white">
               {account.label}
             </Link>
             <Link href="/contact" className="btn-primary bg-brand hover:bg-brand-600">Free counselling</Link>

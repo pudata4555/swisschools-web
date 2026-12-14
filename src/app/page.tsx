@@ -90,7 +90,8 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* HERO — the clip plays uncovered; the copy sits in the card below it */}
+      {/* HERO — the clip stays put while the card rises over it */}
+      <div className="hero-shell">
       <section className="hero">
         <div className="ph ph-bg" aria-hidden="true"><span>Banner video</span></div>
         <HeroVideo className="hero-video" />
@@ -144,6 +145,7 @@ export default async function HomePage() {
           </div>
           </div>
         </div>
+      </div>
       </div>
 
       {/* WHY SWITZERLAND */}
