@@ -18,6 +18,20 @@ const clean = (s) =>
     .replace(/\s+/g, ' ')
     .trim();
 
+/** Keys a university can be recognised by: the squashed name, the name with
+ *  any bracketed part removed, and the bracketed part on its own. Course rows
+ *  say "ETH Zurich" where the record says "ETH Zurich (Swiss Federal
+ *  Institute of Technology)", and vice versa. */
+const keysFor = (name) => {
+  const lower = clean(name).toLowerCase();
+  const squash = (x) => x.replace(/[^a-z0-9]/g, '');
+  const out = new Set([squash(lower), squash(lower.replace(/\([^)]*\)/g, ' '))]);
+  const bracketed = lower.match(/\(([^)]+)\)/);
+  if (bracketed) out.add(squash(bracketed[1]));
+  out.delete('');
+  return [...out];
+};
+
 const slugify = (s, fallback) => {
   const out = clean(s)
     .toLowerCase()
@@ -81,7 +95,27 @@ async function main() {
   if (universities.length === 0) throw new Error('No universities came back — refusing to run.');
 
   // ----------------------------------------------------------- universities
-  const idByName = new Map();
+  const idByKey = new Map();
+  const remember = (name, id) => {
+    for (const k of keysFor(name)) if (!idByKey.has(k)) idByKey.set(k, id);
+  };
+  const lookup = (name) => {
+    for (const k of keysFor(name)) {
+      const hit = idByKey.get(k);
+      if (hit) return hit;
+    }
+    return null;
+  };
+  /** Slugs are unique, so a late-created university needs a free one. */
+  const freeSlug = async (base) => {
+    let slug = base;
+    for (let n = 2; n < 60; n += 1) {
+      const taken = await prisma.university.findUnique({ where: { slug }, select: { id: true } });
+      if (!taken) return slug;
+      slug = `${base}-${n}`.slice(0, 200);
+    }
+    return `${base}-${Date.now()}`.slice(0, 200);
+  };
   let uniAdded = 0;
   let uniUpdated = 0;
 
@@ -102,16 +136,17 @@ async function main() {
     const existing = await prisma.university.findFirst({ where: { name }, select: { id: true } });
     if (DRY) {
       existing ? (uniUpdated += 1) : (uniAdded += 1);
-      if (existing) idByName.set(name.toLowerCase(), existing.id);
-      continue;
+      remember(name, existing ? existing.id : -1); // -1 stands in, so the
+      continue;                                    // programme pass can match
     }
     if (existing) {
       const row = await prisma.university.update({ where: { id: existing.id }, data });
-      idByName.set(name.toLowerCase(), row.id);
+      remember(name, row.id);
       uniUpdated += 1;
     } else {
+      data.slug = await freeSlug(data.slug);
       const row = await prisma.university.create({ data });
-      idByName.set(name.toLowerCase(), row.id);
+      remember(name, row.id);
       uniAdded += 1;
     }
   }
@@ -128,18 +163,19 @@ async function main() {
     const uniName = clean(c.universityName);
     if (!name || !uniName) continue;
 
-    let universityId = idByName.get(uniName.toLowerCase());
+    let universityId = lookup(uniName);
     if (!universityId && !DRY) {
       // A programme naming a university the list endpoint did not return still
       // belongs somewhere, so create a minimal record for it.
-      const row = await prisma.university.upsert({
-        where: { name: uniName },
-        create: { name: uniName, slug: slugify(uniName, `university-${c._id}`) },
-        update: {},
-      });
+      const existingByName = await prisma.university.findFirst({ where: { name: uniName }, select: { id: true } });
+      const row = existingByName
+        ? existingByName
+        : await prisma.university.create({
+            data: { name: uniName, slug: await freeSlug(slugify(uniName, `university-${c._id}`)) },
+          });
       universityId = row.id;
-      idByName.set(uniName.toLowerCase(), universityId);
-      missingUniversities.add(uniName);
+      remember(uniName, universityId);
+      if (!existingByName) missingUniversities.add(uniName);
     }
     if (!universityId) {
       orphaned += 1;
@@ -167,6 +203,7 @@ async function main() {
       added += 1;
       continue;
     }
+    if (universityId === -1) continue; // dry run placeholder
     const existing = await prisma.programme.findUnique({ where: { slug: data.slug }, select: { id: true } });
     if (existing) {
       await prisma.programme.update({ where: { id: existing.id }, data });
