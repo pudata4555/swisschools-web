@@ -32,6 +32,15 @@ const keysFor = (name) => {
   return [...out];
 };
 
+/** Legacy free-text fields run longer than these columns allow — a duration
+ *  of "36 Months (3 Years) full-time including internship" against
+ *  VarChar(60), for instance — so every string is fitted before it is saved. */
+const fit = (value, max) => {
+  if (value == null) return null;
+  const out = String(value);
+  return out.length <= max ? out : out.slice(0, max - 1).trimEnd() + '…';
+};
+
 const slugify = (s, fallback) => {
   const out = clean(s)
     .toLowerCase()
@@ -79,8 +88,8 @@ const tuitionOf = (c) => {
   const amount = t.amount ?? (typeof c.tuitionFeePerSemester === 'number' ? c.tuitionFeePerSemester : null);
   return {
     tuitionAmount: amount == null || Number.isNaN(Number(amount)) ? null : Number(amount),
-    tuitionCurrency: clean(t.currency || c.currency) || null,
-    tuitionPeriod: clean(t.period) || null,
+    tuitionCurrency: fit(clean(t.currency || c.currency) || null, 8),
+    tuitionPeriod: fit(clean(t.period) || null, 40),
   };
 };
 
@@ -123,14 +132,14 @@ async function main() {
     const name = clean(u.universityName || u.name);
     if (!name) continue;
     const data = {
-      name,
-      slug: slugify(u.slug || name, `university-${u._id}`),
-      imageUrl: clean(u.universityImage || u.imageUrl) || null,
-      description: clean(u.description) || null,
-      website: clean(u.website) || null,
-      city: clean(u.city) || null,
-      canton: clean(u.canton) || null,
-      kind: clean(u.kind || u.type) || null,
+      name: fit(name, 180),
+      slug: fit(slugify(u.slug || name, `university-${u._id}`), 180),
+      imageUrl: fit(clean(u.universityImage || u.imageUrl) || null, 500),
+      description: clean(u.description) || null, // TEXT column
+      website: fit(clean(u.website) || null, 255),
+      city: fit(clean(u.city) || null, 80),
+      canton: fit(clean(u.canton) || null, 80),
+      kind: fit(clean(u.kind || u.type) || null, 80),
     };
 
     const existing = await prisma.university.findFirst({ where: { name }, select: { id: true } });
@@ -185,15 +194,15 @@ async function main() {
 
     const data = {
       universityId,
-      name,
-      slug: slugify(c.slug || `${name}-${uniName}`, `programme-${c._id}`),
-      level: levelOf(c.levelOfStudy || c.degreeAwarded),
-      fieldOfStudy: clean(c.fieldOfStudy) || null,
-      duration: clean(c.duration) || null,
-      studyMode: clean(c.studyMode) || null,
-      language: clean(c.language) || null,
-      location: clean(c.location) || null,
-      intakes: Array.isArray(c.intakes) ? c.intakes.map(clean).filter(Boolean).join(', ').slice(0, 200) || null : clean(c.intakes) || null,
+      name: fit(name, 250),
+      slug: fit(slugify(c.slug || `${name}-${uniName}`, `programme-${c._id}`), 280),
+      level: fit(levelOf(c.levelOfStudy || c.degreeAwarded), 40),
+      fieldOfStudy: fit(clean(c.fieldOfStudy) || null, 120),
+      duration: fit(clean(c.duration) || null, 60),
+      studyMode: fit(clean(c.studyMode) || null, 60),
+      language: fit(clean(c.language) || null, 80),
+      location: fit(clean(c.location) || null, 120),
+      intakes: fit(Array.isArray(c.intakes) ? c.intakes.map(clean).filter(Boolean).join(', ') || null : clean(c.intakes) || null, 200),
       ects: Number.isInteger(c.ects) ? c.ects : (Number.isInteger(c.credits) ? c.credits : null),
       about: clean(c.about) || null,
       ...tuitionOf(c),
