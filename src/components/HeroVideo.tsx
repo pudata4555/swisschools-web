@@ -7,7 +7,7 @@ import { useEffect, useRef } from "react";
  * (it ends and freezes on a blank final frame), so we force muted autoplay
  * and restart on 'ended' as a belt-and-suspenders loop.
  */
-export default function HeroVideo() {
+export default function HeroVideo({ className = "absolute inset-0 h-full w-full object-cover" }: { className?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -37,7 +37,7 @@ export default function HeroVideo() {
   return (
     <video
       ref={ref}
-      className="absolute inset-0 h-full w-full object-cover"
+      className={className}
       autoPlay
       muted
       loop

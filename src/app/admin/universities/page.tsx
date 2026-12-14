@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { adminApi } from "@/lib/admin-api";
-import { apiFetch } from "@/lib/auth-client";
 import { Cell, controlClass, Empty, ErrorNote, Loading, PageHead, Table } from "@/components/admin/ui";
 
 type University = {
@@ -13,11 +12,22 @@ type University = {
   canton: string | null;
   kind: string | null;
   website: string | null;
-  active?: boolean;
+  imageUrl: string | null;
+  description: string | null;
+  active: boolean;
   _count?: { programmes: number };
 };
 
 const EMPTY = { name: "", city: "", canton: "", kind: "", website: "", imageUrl: "", description: "" };
+
+const FIELDS = [
+  ["name", "Name", "ETH Zurich"],
+  ["city", "City", "Zurich"],
+  ["canton", "Canton", "Zurich"],
+  ["kind", "Kind", "Federal institute of technology"],
+  ["website", "Website", "https://ethz.ch"],
+  ["imageUrl", "Image URL", "https://…"],
+] as const;
 
 export default function UniversitiesPage() {
   const [items, setItems] = useState<University[] | null>(null);
@@ -26,10 +36,11 @@ export default function UniversitiesPage() {
   const [busy, setBusy] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const [showForm, setShowForm] = useState(false);
+  const [editingId, setEditingId] = useState<number | null>(null);
 
   const load = useCallback(() => {
     setError(null);
-    apiFetch<{ universities: University[] }>("/api/universities")
+    adminApi<{ universities: University[] }>("/universities")
       .then((d) => setItems(d.universities))
       .catch((err) => setError((err as Error).message));
   }, []);
@@ -39,14 +50,47 @@ export default function UniversitiesPage() {
   const set = (key: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setForm((f) => ({ ...f, [key]: e.target.value }));
 
-  async function create(e: React.FormEvent) {
+  const startAdd = () => {
+    setEditingId(null);
+    setForm(EMPTY);
+    setFormError(null);
+    setShowForm(true);
+  };
+
+  const startEdit = (u: University) => {
+    setEditingId(u.id);
+    setForm({
+      name: u.name,
+      city: u.city ?? "",
+      canton: u.canton ?? "",
+      kind: u.kind ?? "",
+      website: u.website ?? "",
+      imageUrl: u.imageUrl ?? "",
+      description: u.description ?? "",
+    });
+    setFormError(null);
+    setShowForm(true);
+    if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const close = () => {
+    setShowForm(false);
+    setEditingId(null);
+    setForm(EMPTY);
+    setFormError(null);
+  };
+
+  async function submit(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true);
     setFormError(null);
     try {
-      await adminApi("/universities", { method: "POST", body: form });
-      setForm(EMPTY);
-      setShowForm(false);
+      if (editingId === null) {
+        await adminApi("/universities", { method: "POST", body: form });
+      } else {
+        await adminApi(`/universities/${editingId}`, { method: "PATCH", body: form });
+      }
+      close();
       load();
     } catch (err) {
       setFormError((err as Error).message);
@@ -55,24 +99,31 @@ export default function UniversitiesPage() {
     }
   }
 
+  /** Hiding keeps the record and its programmes; it just drops off the site. */
+  async function toggleActive(u: University) {
+    setError(null);
+    try {
+      await adminApi(`/universities/${u.id}`, { method: "PATCH", body: { active: !u.active } });
+      load();
+    } catch (err) {
+      setError((err as Error).message);
+    }
+  }
+
   return (
     <>
       <PageHead title="Universities" intro="Swiss institutions shown on the public site.">
-        <button type="button" onClick={() => setShowForm((v) => !v)} className="btn-navy px-4 py-2 text-sm">
+        <button type="button" onClick={showForm ? close : startAdd} className="btn-navy px-4 py-2 text-sm">
           {showForm ? "Cancel" : "Add university"}
         </button>
       </PageHead>
 
       {showForm && (
-        <form onSubmit={create} className="panel mt-6 grid gap-4 p-5 sm:grid-cols-2">
-          {([
-            ["name", "Name", "ETH Zurich"],
-            ["city", "City", "Zurich"],
-            ["canton", "Canton", "Zurich"],
-            ["kind", "Kind", "Federal institute of technology"],
-            ["website", "Website", "https://ethz.ch"],
-            ["imageUrl", "Image URL", "https://…"],
-          ] as const).map(([key, label, placeholder]) => (
+        <form onSubmit={submit} className="panel mt-6 grid gap-4 p-5 sm:grid-cols-2">
+          <p className="sm:col-span-2 text-[13px] font-semibold text-navy">
+            {editingId === null ? "New university" : `Editing ${form.name || "university"}`}
+          </p>
+          {FIELDS.map(([key, label, placeholder]) => (
             <label key={key} className="block">
               <span className="mb-1 block text-[12px] font-medium text-navy">{label}</span>
               <input
@@ -91,9 +142,12 @@ export default function UniversitiesPage() {
           </label>
           <div className="sm:col-span-2">
             {formError && <ErrorNote>{formError}</ErrorNote>}
-            <button type="submit" disabled={busy} className="btn-primary mt-2 disabled:opacity-60">
-              {busy ? "Saving…" : "Create university"}
-            </button>
+            <div className="mt-2 flex gap-2">
+              <button type="submit" disabled={busy} className="btn-primary disabled:opacity-60">
+                {busy ? "Saving…" : editingId === null ? "Create university" : "Save changes"}
+              </button>
+              <button type="button" onClick={close} className="btn-ghost">Cancel</button>
+            </div>
           </div>
         </form>
       )}
@@ -101,13 +155,13 @@ export default function UniversitiesPage() {
       {error && <ErrorNote>{error}</ErrorNote>}
       {!items && !error && <Loading />}
       {items && items.length === 0 && (
-        <Empty>No universities yet. Add them here, or import the existing data into MariaDB.</Empty>
+        <Empty>No universities yet. Add one here, or run the catalogue import.</Empty>
       )}
 
       {items && items.length > 0 && (
-        <Table head={["Name", "City", "Kind", "Programmes", "Website"]}>
+        <Table head={["Name", "City", "Kind", "Programmes", "Website", "Shown", ""]}>
           {items.map((u) => (
-            <tr key={u.id}>
+            <tr key={u.id} className={u.active ? undefined : "opacity-55"}>
               <Cell className="font-semibold text-navy">{u.name}</Cell>
               <Cell className="text-ink-muted">{u.city || "—"}</Cell>
               <Cell className="text-ink-muted">{u.kind || "—"}</Cell>
@@ -118,6 +172,24 @@ export default function UniversitiesPage() {
                 ) : (
                   <span className="text-ink-muted">—</span>
                 )}
+              </Cell>
+              <Cell>
+                <button
+                  type="button"
+                  onClick={() => toggleActive(u)}
+                  className="text-[12px] font-semibold text-ink-muted underline underline-offset-4 hover:text-navy"
+                >
+                  {u.active ? "Yes" : "Hidden"}
+                </button>
+              </Cell>
+              <Cell>
+                <button
+                  type="button"
+                  onClick={() => startEdit(u)}
+                  className="text-[12px] font-semibold text-brand underline underline-offset-4"
+                >
+                  Edit
+                </button>
               </Cell>
             </tr>
           ))}

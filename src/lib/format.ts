@@ -14,7 +14,7 @@ export function normalizeLevel(level?: string): string {
   const l = (level || "").toLowerCase();
   if (l.includes("phd") || l.includes("doctor")) return "Doctorate";
   if (l.includes("mba")) return "MBA";
-  if (l.includes("master")) return "Master";
+  if (l.includes("master")) return "Masters";
   if (l.includes("bachelor")) return "Bachelor";
   if (l.includes("diploma")) return "Diploma";
   if (l.includes("certificate")) return "Certificate";

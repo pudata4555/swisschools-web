@@ -5,13 +5,16 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // From the SwisSchools logo
+        // Swiss theme: white ground, red accent, near-black for text and
+        // dark surfaces. The token is still called `navy` so the hundreds of
+        // text-navy / bg-navy usages keep working; it now holds the dark
+        // neutral rather than a blue.
         navy: {
-          DEFAULT: "#092759",
-          900: "#05183A",
-          700: "#0C2F6B",
-          600: "#16458A",
-          500: "#2C5AA0",
+          DEFAULT: "#16161A",
+          900: "#0B0B0D",
+          700: "#26262C",
+          600: "#35353D",
+          500: "#4A4A54",
         },
         brand: {
           DEFAULT: "#E30510",
@@ -21,16 +24,17 @@ const config: Config = {
           50: "#FEECEC",
         },
         ink: {
-          DEFAULT: "#15233F", // body text (navy-grey)
-          muted: "#51607C",
-          soft: "#8793A8",
+          DEFAULT: "#2A2A30",
+          muted: "#5C5C63",
+          soft: "#8E8E96",
         },
-        line: "#E4E8F0",
-        paper: "#F5F7FA",
+        line: "rgba(0,0,0,.14)",
+        paper: "#F6F6F7", // alternating band
+        stone: "#FFFFFF", // page ground
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        display: ["var(--font-archivo)", "system-ui", "sans-serif"],
+        sans: ["var(--font-jakarta)", "system-ui", "sans-serif"],
+        display: ["var(--font-fraunces)", "Georgia", "serif"],
       },
       maxWidth: {
         container: "1220px",

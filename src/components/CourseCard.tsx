@@ -13,7 +13,7 @@ export default function CourseCard({ c }: { c: Course }) {
         {c.language && <span className="text-xs text-ink-soft">{clean(c.language)}</span>}
       </div>
 
-      <h3 className="mt-3 line-clamp-2 font-display text-[17px] font-bold leading-snug text-navy group-hover:text-brand">
+      <h3 className="mt-3 line-clamp-2 font-display text-[17px] font-light italic leading-snug text-navy group-hover:text-brand">
         {clean(c.programName)}
       </h3>
       <p className="mt-1 line-clamp-1 text-sm text-ink-muted">{clean(c.universityName)}</p>

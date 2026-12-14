@@ -278,3 +278,17 @@ model Enquiry {
 
   @@index([handled])
 }
+
+// ------------------------------------------------------------ site copy
+// Overrides for the site's marketing text. Only keys an admin has actually
+// changed are stored; everything else falls back to the defaults that ship
+// in the code (src/lib/site-text.ts), so the site still reads correctly on
+// an empty table.
+model SiteText {
+  key           String   @id @db.VarChar(160)
+  value         String   @db.Text
+  updatedByName String?  @db.VarChar(160)
+  updatedAt     DateTime @updatedAt
+
+  @@map("site_text")
+}

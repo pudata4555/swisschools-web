@@ -50,7 +50,7 @@ export function AuthShell({
     <section className="container-x py-16 lg:py-24">
       <div className="mx-auto w-full max-w-[26rem]">
         <span className="rule" />
-        <h1 className="mt-5 font-display text-3xl font-bold text-navy">{title}</h1>
+        <h1 className="mt-5 font-display text-3xl font-light italic text-navy">{title}</h1>
         {intro && <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">{intro}</p>}
         <div className="mt-8">{children}</div>
         {footer && <div className="mt-6 text-[14px] text-ink-muted">{footer}</div>}

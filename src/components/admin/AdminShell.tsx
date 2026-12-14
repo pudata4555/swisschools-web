@@ -17,6 +17,7 @@ const MENU = [
 const ADMIN_MENU = [
   { href: "/admin/universities", label: "Universities" },
   { href: "/admin/programmes", label: "Programmes" },
+  { href: "/admin/content", label: "Website text" },
   { href: "/admin/staff", label: "Staff" },
 ];
 

@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { adminApi, type Meta } from "@/lib/admin-api";
-import { apiFetch } from "@/lib/auth-client";
 import { Cell, controlClass, Empty, ErrorNote, Loading, Pager, PageHead, Table } from "@/components/admin/ui";
 
 type Programme = {
@@ -13,12 +12,24 @@ type Programme = {
   language: string | null;
   tuitionAmount: string | null;
   tuitionCurrency: string | null;
+  active?: boolean;
   university: { id: number; name: string };
+};
+
+/** The whole record, which the listing does not carry. */
+type FullProgramme = Programme & {
+  universityId: number;
+  fieldOfStudy: string | null;
+  studyMode: string | null;
+  location: string | null;
+  intakes: string | null;
+  tuitionPeriod: string | null;
+  about: string | null;
 };
 
 type University = { id: number; name: string };
 
-const LEVELS = ["Bachelor", "Master", "MBA", "Doctorate", "Diploma", "Certificate", "Foundation"];
+const LEVELS = ["Bachelor", "Masters", "MBA", "Doctorate", "Diploma", "Certificate", "Foundation"];
 
 const EMPTY = {
   universityId: "",
@@ -47,13 +58,15 @@ export default function ProgrammesPage() {
   const [showForm, setShowForm] = useState(false);
   const [busy, setBusy] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [page, setPage] = useState(1);
 
   const load = useCallback(
     (page: number) => {
       setError(null);
       const qs = new URLSearchParams({ page: String(page) });
       if (search) qs.set("q", search);
-      apiFetch<{ items: Programme[]; meta: Meta }>(`/api/programmes?${qs}`)
+      adminApi<{ items: Programme[]; meta: Meta }>(`/programmes?${qs}`)
         .then((d) => {
           setItems(d.items);
           setMeta(d.meta);
@@ -68,30 +81,88 @@ export default function ProgrammesPage() {
   }, [load]);
 
   useEffect(() => {
-    apiFetch<{ universities: University[] }>("/api/universities")
+    adminApi<{ universities: University[] }>("/universities")
       .then((d) => setUniversities(d.universities))
       .catch(() => setUniversities([]));
   }, []);
 
+  const startAdd = () => {
+    setEditingId(null);
+    setForm(EMPTY);
+    setFormError(null);
+    setShowForm(true);
+  };
+
+  const close = () => {
+    setShowForm(false);
+    setEditingId(null);
+    setForm(EMPTY);
+    setFormError(null);
+  };
+
+  /** The listing carries only a few columns, so fetch the whole record first. */
+  async function startEdit(id: number) {
+    setFormError(null);
+    try {
+      const { programme: p } = await adminApi<{ programme: FullProgramme }>(`/programmes/${id}`);
+      setForm({
+        universityId: String(p.universityId ?? p.university?.id ?? ""),
+        name: p.name ?? "",
+        level: p.level ?? "Bachelor",
+        fieldOfStudy: p.fieldOfStudy ?? "",
+        duration: p.duration ?? "",
+        language: p.language ?? "",
+        location: p.location ?? "",
+        intakes: p.intakes ?? "",
+        tuitionAmount: p.tuitionAmount == null ? "" : String(p.tuitionAmount),
+        tuitionCurrency: p.tuitionCurrency ?? "",
+        tuitionPeriod: p.tuitionPeriod ?? "",
+        about: p.about ?? "",
+      });
+      setEditingId(id);
+      setShowForm(true);
+      if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (err) {
+      setError((err as Error).message);
+    }
+  }
+
+  /** Hiding keeps the record; it just drops off the public site. */
+  async function toggleActive(p: Programme) {
+    setError(null);
+    try {
+      await adminApi(`/programmes/${p.id}`, { method: "PATCH", body: { active: p.active === false } });
+      load(page);
+    } catch (err) {
+      setError((err as Error).message);
+    }
+  }
+
   const set = (key: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
     setForm((f) => ({ ...f, [key]: e.target.value }));
 
-  async function create(e: React.FormEvent) {
+  async function submit(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true);
     setFormError(null);
+    const body = {
+      ...form,
+      universityId: Number(form.universityId),
+      tuitionAmount: form.tuitionAmount === "" ? null : Number(form.tuitionAmount),
+    };
     try {
-      await adminApi("/programmes", {
-        method: "POST",
-        body: {
-          ...form,
-          universityId: Number(form.universityId),
-          tuitionAmount: form.tuitionAmount === "" ? null : Number(form.tuitionAmount),
-        },
-      });
-      setForm(EMPTY);
-      setShowForm(false);
-      load(1);
+      if (editingId === null) {
+        await adminApi("/programmes", { method: "POST", body });
+        close();
+        load(1);
+      } else {
+        // The university a programme belongs to is not editable here.
+        const { universityId, ...rest } = body;
+        void universityId;
+        await adminApi(`/programmes/${editingId}`, { method: "PATCH", body: rest });
+        close();
+        load(page);
+      }
     } catch (err) {
       setFormError((err as Error).message);
     } finally {
@@ -104,7 +175,7 @@ export default function ProgrammesPage() {
       <PageHead title="Programmes" intro="Courses offered by the Swiss universities on the site.">
         <button
           type="button"
-          onClick={() => setShowForm((v) => !v)}
+          onClick={showForm ? close : startAdd}
           disabled={universities.length === 0}
           className="btn-navy px-4 py-2 text-sm disabled:opacity-50"
         >
@@ -117,10 +188,15 @@ export default function ProgrammesPage() {
       )}
 
       {showForm && universities.length > 0 && (
-        <form onSubmit={create} className="panel mt-6 grid gap-4 p-5 sm:grid-cols-2">
+        <form onSubmit={submit} className="panel mt-6 grid gap-4 p-5 sm:grid-cols-2">
+          <p className="sm:col-span-2 text-[13px] font-semibold text-navy">
+            {editingId === null ? "New programme" : `Editing ${form.name || "programme"}`}
+          </p>
           <label className="block">
-            <span className="mb-1 block text-[12px] font-medium text-navy">University</span>
-            <select value={form.universityId} onChange={set("universityId")} required className={`${controlClass} w-full`}>
+            <span className="mb-1 block text-[12px] font-medium text-navy">
+              University{editingId !== null && " (cannot be changed here)"}
+            </span>
+            <select value={form.universityId} onChange={set("universityId")} required disabled={editingId !== null} className={`${controlClass} w-full disabled:opacity-60`}>
               <option value="">Choose one</option>
               {universities.map((u) => (
                 <option key={u.id} value={u.id}>{u.name}</option>
@@ -164,9 +240,12 @@ export default function ProgrammesPage() {
           </label>
           <div className="sm:col-span-2">
             {formError && <ErrorNote>{formError}</ErrorNote>}
-            <button type="submit" disabled={busy} className="btn-primary mt-2 disabled:opacity-60">
-              {busy ? "Saving…" : "Create programme"}
-            </button>
+            <div className="mt-2 flex gap-2">
+              <button type="submit" disabled={busy} className="btn-primary disabled:opacity-60">
+                {busy ? "Saving…" : editingId === null ? "Create programme" : "Save changes"}
+              </button>
+              <button type="button" onClick={close} className="btn-ghost">Cancel</button>
+            </div>
           </div>
         </form>
       )}
@@ -194,9 +273,9 @@ export default function ProgrammesPage() {
 
       {items && items.length > 0 && (
         <>
-          <Table head={["Programme", "University", "Level", "Duration", "Language", "Tuition"]}>
+          <Table head={["Programme", "University", "Level", "Duration", "Language", "Tuition", "Shown", ""]}>
             {items.map((p) => (
-              <tr key={p.id}>
+              <tr key={p.id} className={p.active === false ? "opacity-55" : undefined}>
                 <Cell className="font-semibold text-navy">{p.name}</Cell>
                 <Cell className="text-ink-muted">{p.university.name}</Cell>
                 <Cell>{p.level}</Cell>
@@ -205,10 +284,34 @@ export default function ProgrammesPage() {
                 <Cell className="whitespace-nowrap text-ink-muted">
                   {p.tuitionAmount ? `${p.tuitionCurrency || ""} ${Number(p.tuitionAmount).toLocaleString()}` : "On request"}
                 </Cell>
+                <Cell>
+                  <button
+                    type="button"
+                    onClick={() => toggleActive(p)}
+                    className="text-[12px] font-semibold text-ink-muted underline underline-offset-4 hover:text-navy"
+                  >
+                    {p.active === false ? "Hidden" : "Yes"}
+                  </button>
+                </Cell>
+                <Cell>
+                  <button
+                    type="button"
+                    onClick={() => startEdit(p.id)}
+                    className="text-[12px] font-semibold text-brand underline underline-offset-4"
+                  >
+                    Edit
+                  </button>
+                </Cell>
               </tr>
             ))}
           </Table>
-          <Pager meta={meta} onPage={load} />
+          <Pager
+            meta={meta}
+            onPage={(n: number) => {
+              setPage(n);
+              load(n);
+            }}
+          />
         </>
       )}
     </>

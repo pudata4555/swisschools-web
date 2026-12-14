@@ -35,7 +35,7 @@ export default function ContactForm({ source = "contact" }: { source?: "contact"
   if (sent) {
     return (
       <div className="border-l-4 border-brand bg-white py-6 pl-6">
-        <h3 className="font-display text-lg font-bold text-navy">Thank you, {form.name.split(" ")[0] || "there"}.</h3>
+        <h3 className="font-display text-lg font-light italic text-navy">Thank you, {form.name.split(" ")[0] || "there"}.</h3>
         <p className="mt-2 max-w-md text-[15px] leading-relaxed text-ink-muted">{sent}</p>
       </div>
     );
