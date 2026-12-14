@@ -145,7 +145,8 @@ export default async function ProgramDetail({ params }: { params: { id: string }
   const fees = d?.tuition?.fees || [];
   const living = d?.tuition?.living || [];
   const livingTotal = clean(d?.tuition?.total);
-  const hasCosts = Boolean(fees.length || living.length || livingTotal);
+  const costNote = clean(d?.tuition?.note);
+  const hasCosts = Boolean(fees.length || living.length || livingTotal || costNote);
   const headlineFee = clean(fees[0]?.value) || tuitionLabel(c);
 
   return (
@@ -352,6 +353,9 @@ export default async function ProgramDetail({ params }: { params: { id: string }
                 ) : null}
                 {livingTotal ? (
                   <p className="measure text-[15px] leading-relaxed text-ink-muted">{livingTotal}</p>
+                ) : null}
+                {costNote ? (
+                  <p className="measure text-[15px] leading-relaxed text-ink-muted">{costNote}</p>
                 ) : null}
               </div>
             </Section>

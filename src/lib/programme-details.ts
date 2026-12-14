@@ -44,7 +44,7 @@ export type ProgrammeDetails = {
     other?: Record<string, string[]>;
     items?: string[];
   };
-  tuition?: { fees?: Pair[]; living?: Pair[]; total?: string };
+  tuition?: { fees?: Pair[]; living?: Pair[]; total?: string; note?: string };
   ideal?: string;
   why?: string[];
 };
