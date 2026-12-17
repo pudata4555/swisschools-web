@@ -100,14 +100,15 @@ echo "backup: dump has $rows INSERT statements"
 
 # --- application --------------------------------------------------------
 echo "backup: archiving the application"
+# The --exclude flags have to come before the path, or tar ignores them.
 tar -czf "$WORK/app.tar.gz" \
-  -C "$(dirname "$APP_DIR")" "$(basename "$APP_DIR")" \
   --exclude='*/node_modules' \
   --exclude='*/.next' \
   --exclude='*/.git' \
   --exclude='*/api/.env' \
   --exclude='*/.env.local' \
-  --exclude='*/public/media/*.mp4'
+  --exclude='*/public/media/*.mp4' \
+  -C "$(dirname "$APP_DIR")" "$(basename "$APP_DIR")"
 
 # --- one file -----------------------------------------------------------
 OUT="$DEST/swisschools-$STAMP.tar.gz"
