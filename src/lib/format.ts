@@ -10,6 +10,11 @@ export function clean(input?: string | null): string {
 }
 
 // Normalise the messy free-text level values into canonical buckets.
+const JUNK_LEVELS = new Set([
+  "duration", "programme type", "program type", "n/a", "na", "-", "level",
+  "programme", "program", "course", "type",
+]);
+
 export function normalizeLevel(level?: string): string {
   const l = (level || "").toLowerCase();
   if (l.includes("phd") || l.includes("doctor")) return "Doctorate";
@@ -20,6 +25,9 @@ export function normalizeLevel(level?: string): string {
   if (l.includes("certificate")) return "Certificate";
   if (l.includes("foundation")) return "Foundation";
   if (l.includes("minor")) return "Minor";
+  // The legacy data has column headers sitting in the level column. They are
+  // not levels and should not appear in the filter.
+  if (JUNK_LEVELS.has(l.trim())) return "Programme";
   return level ? clean(level) : "Programme";
 }
 

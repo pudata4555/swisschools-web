@@ -14,10 +14,17 @@ const LEVEL_RULES = [
   ['bachelor', 'Bachelor'], ['diploma', 'Diploma'], ['certificate', 'Certificate'],
   ['foundation', 'Foundation'], ['minor', 'Minor'],
 ];
+// Column headers that ended up in the legacy level column. Not levels.
+const JUNK_LEVELS = new Set([
+  'duration', 'programme type', 'program type', 'n/a', 'na', '-', 'level',
+  'programme', 'program', 'course', 'type',
+]);
 const levelBucket = (raw) => {
   const l = (raw || '').toLowerCase();
   const hit = LEVEL_RULES.find(([key]) => l.includes(key));
-  return hit ? hit[1] : (raw ? raw.trim() : 'Programme');
+  if (hit) return hit[1];
+  if (JUNK_LEVELS.has(l.trim())) return 'Programme';
+  return raw ? raw.trim() : 'Programme';
 };
 
 // GET /api/universities
@@ -202,6 +209,7 @@ router.get('/catalogue', async (_req, res) => {
     buckets.set(b, (buckets.get(b) || 0) + r._count._all);
   }
   const levels = [...buckets.entries()]
+    .filter(([level]) => level !== 'Programme')
     .sort((a, b) => b[1] - a[1])
     .map(([level, count]) => ({ level, count }));
 
