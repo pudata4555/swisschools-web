@@ -4,15 +4,41 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
+import { SERVICES } from "@/lib/services";
 
-type Child = { href: string; label: string };
-type NavItem = { label: string; href?: string; children?: Child[] };
+type Child = { href: string; label: string; note?: string };
+type NavItem = { label: string; href?: string; children?: Child[]; columns?: { heading: string; items: Child[] }[] };
 
-/** Three top-level menus. Students is a page of its own rather than a
- *  dropdown; Partners keeps one. */
+/** Three top-level menus. Students stays a page of its own and also opens a
+ *  menu of the services, so the services are reachable from anywhere rather
+ *  than only by landing on /students first. */
 const NAV: NavItem[] = [
   { label: "Universities", href: "/universities" },
-  { label: "Students", href: "/students" },
+  {
+    label: "Students",
+    href: "/students",
+    columns: [
+      {
+        heading: "Services",
+        items: SERVICES.map((s) => ({
+          href: `/services/${s.slug}`,
+          label: s.title,
+          note: s.tagline,
+        })),
+      },
+      {
+        heading: "Find and plan",
+        items: [
+          { href: "/students", label: "Studying in Switzerland", note: "The six steps, start to finish" },
+          { href: "/courses", label: "Course finder", note: "Filter by subject, level and budget" },
+          { href: "/scholarships", label: "Scholarships", note: "What exists and who can apply" },
+          { href: "/tools", label: "Tools", note: "Costs in CHF and INR, score converters" },
+          { href: "/guides", label: "Guides", note: "Visa, permits and working while studying" },
+          { href: "/services", label: "All services", note: "Everything we help with" },
+        ],
+      },
+    ],
+  },
   {
     label: "Partners",
     children: [
@@ -39,10 +65,11 @@ function NavList({ dark }: { dark: boolean }) {
 
   const rest = dark ? "text-white/85 hover:text-white" : "text-ink-muted hover:text-navy";
   const on = dark ? "text-white" : "text-navy";
+  const hasMenu = (item: NavItem) => Boolean(item.children || item.columns);
   const isActive = (item: NavItem) =>
-    item.href
-      ? pathname.startsWith(item.href)
-      : (item.children || []).some((c) => pathname.startsWith(c.href));
+    (item.href && pathname.startsWith(item.href)) ||
+    (item.children || []).some((c) => pathname.startsWith(c.href)) ||
+    (item.columns || []).some((col) => col.items.some((c) => c.href !== "/students" && pathname.startsWith(c.href)));
 
   return (
     <ul className="flex items-center gap-1.5 text-[15.5px] font-medium">
@@ -54,25 +81,29 @@ function NavList({ dark }: { dark: boolean }) {
             key={item.label}
             className="relative"
             onMouseEnter={() => {
-              if (!item.children) return;
+              if (!hasMenu(item)) return;
               window.clearTimeout(closeTimer.current);
               setMenu(item.label);
             }}
             onMouseLeave={() => {
-              if (!item.children) return;
+              if (!hasMenu(item)) return;
               closeTimer.current = window.setTimeout(() => setMenu(null), 120);
             }}
           >
             {item.href ? (
               <Link
                 href={item.href}
-                className={`relative px-4 py-2 transition-colors ${active ? on : rest} ${
+                aria-expanded={item.columns ? shown : undefined}
+                className={`relative inline-flex items-center gap-1.5 px-4 py-2 transition-colors ${active ? on : rest} ${
                   active && !dark
                     ? "after:absolute after:bottom-0 after:left-4 after:right-4 after:h-[2px] after:bg-brand"
                     : ""
                 }`}
               >
                 {item.label}
+                {item.columns && (
+                  <span aria-hidden="true" className={`text-[10px] transition-transform ${shown ? "rotate-180" : ""}`}>▾</span>
+                )}
               </Link>
             ) : (
               <button
@@ -84,6 +115,51 @@ function NavList({ dark }: { dark: boolean }) {
                 {item.label}
                 <span aria-hidden="true" className={`text-[10px] transition-transform ${shown ? "rotate-180" : ""}`}>▾</span>
               </button>
+            )}
+
+            {item.columns && shown && (
+              <div
+                className={`absolute left-1/2 top-full z-50 mt-2 w-[min(46rem,92vw)] -translate-x-1/2 overflow-hidden rounded-2xl border shadow-hover ${
+                  dark ? "border-white/15 bg-black/80 backdrop-blur" : "border-line bg-white"
+                }`}
+              >
+                <div className="grid gap-x-6 p-4 sm:grid-cols-2">
+                  {item.columns.map((col) => (
+                    <div key={col.heading}>
+                      <p className={`px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-[0.12em] ${dark ? "text-white/45" : "text-ink-soft"}`}>
+                        {col.heading}
+                      </p>
+                      {col.items.map((c) => (
+                        <Link
+                          key={c.href}
+                          href={c.href}
+                          onClick={() => setMenu(null)}
+                          className={`block rounded-lg px-3 py-2 transition-colors ${
+                            dark ? "hover:bg-white/10" : "hover:bg-paper"
+                          }`}
+                        >
+                          <span className={`block text-[14.5px] font-medium ${dark ? "text-white" : "text-navy"}`}>
+                            {c.label}
+                          </span>
+                          {c.note && (
+                            <span className={`block text-[12.5px] leading-snug ${dark ? "text-white/60" : "text-ink-soft"}`}>
+                              {c.note}
+                            </span>
+                          )}
+                        </Link>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+                <div className={`flex items-center justify-between gap-3 border-t px-6 py-3 text-[13px] ${
+                  dark ? "border-white/10 text-white/70" : "border-line bg-paper text-ink-muted"
+                }`}>
+                  <span>Every service is free to students.</span>
+                  <Link href="/contact" onClick={() => setMenu(null)} className={dark ? "font-medium text-white underline underline-offset-4" : "font-medium text-brand underline underline-offset-4"}>
+                    Book free counselling
+                  </Link>
+                </div>
+              </div>
             )}
 
             {item.children && shown && (
@@ -120,12 +196,38 @@ function MobileLinks({ dark, close }: { dark: boolean; close: () => void }) {
   const group = `px-3 pt-3 text-[11px] uppercase tracking-wide ${dark ? "text-white/45" : "text-ink-soft"}`;
   return (
     <>
-      {NAV.map((item) =>
-        item.href ? (
-          <Link key={item.label} href={item.href} onClick={close} className={link}>
-            {item.label}
-          </Link>
-        ) : (
+      {NAV.map((item) => {
+        if (item.columns) {
+          return (
+            <div key={item.label}>
+              {item.href && (
+                <Link href={item.href} onClick={close} className={link}>
+                  {item.label}
+                </Link>
+              )}
+              {item.columns.map((col) => (
+                <div key={col.heading}>
+                  <p className={group}>{col.heading}</p>
+                  {col.items
+                    .filter((c) => c.href !== item.href)
+                    .map((c) => (
+                      <Link key={c.href} href={c.href} onClick={close} className={link}>
+                        {c.label}
+                      </Link>
+                    ))}
+                </div>
+              ))}
+            </div>
+          );
+        }
+        if (item.href) {
+          return (
+            <Link key={item.label} href={item.href} onClick={close} className={link}>
+              {item.label}
+            </Link>
+          );
+        }
+        return (
           <div key={item.label}>
             <p className={group}>{item.label}</p>
             {item.children!.map((c) => (
@@ -134,8 +236,8 @@ function MobileLinks({ dark, close }: { dark: boolean; close: () => void }) {
               </Link>
             ))}
           </div>
-        )
-      )}
+        );
+      })}
     </>
   );
 }
