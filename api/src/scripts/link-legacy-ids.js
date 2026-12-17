@@ -135,11 +135,48 @@ async function main() {
     byUni.get(k).push(p);
   }
   const uniKeys = [...byUni.keys()];
+  // The two catalogues order a university's words differently — "Eastern
+  // Switzerland University of Applied Sciences (OST)" against "University of
+  // Applied Sciences of Eastern Switzerland" — so compare the words
+  // themselves, sorted, as well as the whole string.
+  const NOISE = new Set(['of', 'the', 'and', 'in', 'at']);
+  const wordKey = (s) =>
+    String(s ?? '')
+      .normalize('NFKD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/\(([^)]*)\)/g, ' $1 ')
+      .split(/[^a-z0-9]+/)
+      .filter((w) => w && !NOISE.has(w))
+      .sort()
+      .join('');
+
+  const byWords = new Map();
+  for (const [k, list] of byUni) byWords.set(wordKey(k === '' ? '' : list[0].university.name), list);
+
   const resolveUni = (name) => {
     const k = squash(name);
     if (byUni.has(k)) return byUni.get(k);
+    const w = wordKey(name);
+    if (w && byWords.has(w)) return byWords.get(w);
     const near = uniKeys.find((u) => u.includes(k) || k.includes(u));
-    return near ? byUni.get(near) : null;
+    if (near) return byUni.get(near);
+    // Last resort: most of one name's words appear in the other's.
+    const want = new Set(wordKey(name).length ? name.toLowerCase().split(/[^a-z0-9]+/).filter((x) => x && !NOISE.has(x)) : []);
+    let best = null;
+    let score = 0;
+    for (const [, list] of byUni) {
+      const have = new Set(list[0].university.name.toLowerCase().split(/[^a-z0-9]+/).filter((x) => x && !NOISE.has(x)));
+      if (!have.size || !want.size) continue;
+      let hit = 0;
+      for (const x of want) if (have.has(x)) hit += 1;
+      const s = hit / Math.max(want.size, have.size);
+      if (s > score) {
+        score = s;
+        best = list;
+      }
+    }
+    return score >= 0.7 ? best : null;
   };
 
   let linked = 0;
