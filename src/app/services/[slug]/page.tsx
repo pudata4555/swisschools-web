@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   const s = getService(params.slug);
   if (!s) return { title: "Service" };
   return {
-    title: `${s.title} — SwisSchools`,
+    title: s.title,
     description: s.tagline,
   };
 }

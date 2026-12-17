@@ -5,7 +5,7 @@ import { SERVICES } from "@/lib/services";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Services — SwisSchools",
+  title: "Services",
   description:
     "Admissions, test preparation, visa interview practice, education loans, accommodation, insurance and banking — everything we help students with, free.",
 };
