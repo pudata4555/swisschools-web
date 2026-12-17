@@ -144,6 +144,18 @@ async function main() {
       if (APPLY) {
         const left = await prisma.programme.count({ where: { universityId: dup.id } });
         if (left === 0) {
+          // The record being retired may be the one the legacy catalogue
+          // points at. Move that id to the keeper, or every existing
+          // /universities/<legacy id> link would stop resolving.
+          const [k, d] = await Promise.all([
+            prisma.university.findUnique({ where: { id: keep.id }, select: { legacyId: true } }),
+            prisma.university.findUnique({ where: { id: dup.id }, select: { legacyId: true } }),
+          ]);
+          if (d?.legacyId && !k?.legacyId) {
+            await prisma.university.update({ where: { id: dup.id }, data: { legacyId: null } });
+            await prisma.university.update({ where: { id: keep.id }, data: { legacyId: d.legacyId } });
+            console.log(`       legacy id ${d.legacyId} moved to the kept record`);
+          }
           await prisma.university.update({ where: { id: dup.id }, data: { active: false } });
           retired += 1;
           console.log('       retired (hidden, not deleted)');
