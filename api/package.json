@@ -10,7 +10,9 @@
     "db:generate": "prisma generate",
     "create-admin": "node src/scripts/create-admin.js",
     "import-catalogue": "node src/scripts/import-catalogue.js",
-    "import-details": "node src/scripts/import-programme-details.js"
+    "import-details": "node src/scripts/import-programme-details.js",
+    "merge-universities": "node src/scripts/merge-universities.js",
+    "link-legacy": "node src/scripts/link-legacy-ids.js"
   },
   "engines": {
     "node": ">=20"

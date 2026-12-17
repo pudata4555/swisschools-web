@@ -74,10 +74,15 @@ model University {
   imageUrl    String?  @db.VarChar(500)
   description String?  @db.Text
   active      Boolean  @default(true)
+  // The id this university has in the legacy catalogue, so links already in
+  // the wild keep resolving after the public pages move to this one.
+  legacyId    String?  @db.VarChar(40)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
   programmes Programme[]
+
+  @@index([legacyId])
 }
 
 model Programme {
@@ -105,6 +110,9 @@ model Programme {
   details        String?  @db.LongText
   detailsSource  String?  @db.VarChar(160)
   detailsUpdatedAt DateTime?
+  // The id this programme has in the legacy catalogue, so links already in
+  // the wild keep resolving after the public pages move to this one.
+  legacyId       String?  @db.VarChar(40)
   active         Boolean  @default(true)
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
@@ -115,6 +123,7 @@ model Programme {
 
   @@index([universityId])
   @@index([level])
+  @@index([legacyId])
 }
 
 model ShortlistItem {

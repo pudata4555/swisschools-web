@@ -35,9 +35,17 @@ router.get('/universities', async (req, res) => {
 });
 
 // GET /api/universities/:slug
+// A key may be the slug, the id this record has in the legacy catalogue, or
+// our own numeric id, so links made before the switch keep working.
+const byKey = (key) => {
+  const or = [{ slug: key }, { legacyId: key }];
+  if (/^\d+$/.test(key)) or.push({ id: Number(key) });
+  return or;
+};
+
 router.get('/universities/:slug', async (req, res) => {
   const university = await prisma.university.findFirst({
-    where: { slug: req.params.slug, active: true },
+    where: { OR: byKey(req.params.slug), active: true },
     include: {
       programmes: {
         where: { active: true },
@@ -119,7 +127,7 @@ router.get('/programmes', async (req, res) => {
 // GET /api/programmes/:slug
 router.get('/programmes/:slug', async (req, res) => {
   const programme = await prisma.programme.findFirst({
-    where: { slug: req.params.slug, active: true },
+    where: { OR: byKey(req.params.slug), active: true },
     include: {
       university: { select: { id: true, name: true, slug: true, city: true, canton: true, imageUrl: true, website: true } },
     },
@@ -154,6 +162,56 @@ router.post('/enquiries', async (req, res) => {
     },
   });
   res.status(201).json({ ok: true, message: 'Thank you. A counsellor will contact you shortly.' });
+});
+
+
+// GET /api/catalogue
+// The whole active catalogue in one response: every university, every
+// programme in listing shape, and the level counts. The listings and the
+// course finder render the full set client-side, and paging 800-odd rows a
+// hundred at a time would be slower and no cheaper. Cached for five minutes.
+router.get('/catalogue', async (_req, res) => {
+  const [universities, programmes, levelRows] = await Promise.all([
+    prisma.university.findMany({
+      where: { active: true },
+      orderBy: { name: 'asc' },
+      select: {
+        id: true, name: true, slug: true, legacyId: true, city: true, canton: true,
+        kind: true, website: true, imageUrl: true, description: true,
+        _count: { select: { programmes: { where: { active: true } } } },
+      },
+    }),
+    prisma.programme.findMany({
+      where: { active: true, university: { active: true } },
+      orderBy: [{ name: 'asc' }],
+      select: {
+        id: true, name: true, slug: true, legacyId: true, level: true,
+        fieldOfStudy: true, duration: true, studyMode: true, language: true,
+        location: true, intakes: true, ects: true, degreeAwarded: true,
+        tuitionAmount: true, tuitionCurrency: true, tuitionPeriod: true,
+        university: { select: { id: true, name: true, slug: true, legacyId: true, imageUrl: true } },
+      },
+    }),
+    prisma.programme.groupBy({ by: ['level'], where: { active: true }, _count: { _all: true } }),
+  ]);
+
+  const buckets = new Map();
+  for (const r of levelRows) {
+    if (r.level == null) continue;
+    const b = levelBucket(r.level);
+    buckets.set(b, (buckets.get(b) || 0) + r._count._all);
+  }
+  const levels = [...buckets.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .map(([level, count]) => ({ level, count }));
+
+  res.set('Cache-Control', 'public, max-age=300');
+  res.json({
+    universities,
+    programmes,
+    levels,
+    meta: { universities: universities.length, programmes: programmes.length },
+  });
 });
 
 
