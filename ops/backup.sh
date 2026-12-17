@@ -37,26 +37,56 @@ if [[ ! -f "$APP_DIR/api/.env" ]]; then
   exit 1
 fi
 
-DB_URL="$(grep -E '^DATABASE_URL=' "$APP_DIR/api/.env" | head -1 | cut -d= -f2- | tr -d '"'"'"'')"
+# The line is quoted and may carry a trailing comment, so take the value from
+# inside the quotes rather than everything after the first '='.
+DB_LINE="$(grep -E '^[[:space:]]*DATABASE_URL=' "$APP_DIR/api/.env" | head -1)"
+DB_URL="$(printf '%s' "$DB_LINE" | sed -E 's/^[[:space:]]*DATABASE_URL=//; s/^"([^"]*)".*$/\1/; s/^'\''([^'\'']*)'\''.*$/\1/; s/[[:space:]]*#.*$//')"
 if [[ -z "$DB_URL" ]]; then
   echo "backup: DATABASE_URL not found in api/.env" >&2
   exit 1
 fi
 
-# mysql://user:pass@host:port/dbname
-proto_removed="${DB_URL#*://}"
-creds="${proto_removed%%@*}"
-hostpart="${proto_removed#*@}"
+# mysql://user:pass@host[:port]/dbname[?socket=/path&...]
+# The query string can itself contain slashes, so the database name is taken
+# between the first slash after the host and the first question mark — not
+# after the last slash, which lands in the socket path.
+rest="${DB_URL#*://}"
+creds="${rest%%@*}"
+hostpart="${rest#*@}"
 DB_USER="${creds%%:*}"
 DB_PASS="${creds#*:}"
-DB_NAME="${hostpart##*/}"
-DB_NAME="${DB_NAME%%\?*}"
-DB_HOST="${hostpart%%:*}"
-DB_HOST="${DB_HOST%%/*}"
+
+hostport="${hostpart%%/*}"
+DB_HOST="${hostport%%:*}"
+DB_PORT=""
+[[ "$hostport" == *:* ]] && DB_PORT="${hostport#*:}"
+
+dbpath="${hostpart#*/}"
+DB_NAME="${dbpath%%\?*}"
+QUERY=""
+[[ "$dbpath" == *\?* ]] && QUERY="${dbpath#*\?}"
+DB_SOCKET=""
+if [[ "$QUERY" == *socket=* ]]; then
+  DB_SOCKET="${QUERY#*socket=}"
+  DB_SOCKET="${DB_SOCKET%%&*}"
+fi
+
+if [[ -z "$DB_NAME" ]]; then
+  echo "backup: could not read the database name out of DATABASE_URL" >&2
+  exit 1
+fi
 
 echo "backup: dumping database $DB_NAME"
+conn=(--user="$DB_USER")
+if [[ -n "$DB_SOCKET" ]]; then
+  conn+=(--socket="$DB_SOCKET")
+else
+  conn+=(--host="$DB_HOST")
+  [[ -n "$DB_PORT" ]] && conn+=(--port="$DB_PORT")
+fi
+
 MYSQL_PWD="$DB_PASS" mysqldump \
-  --host="$DB_HOST" --user="$DB_USER" \
+  "${conn[@]}" \
   --single-transaction --quick --default-character-set=utf8mb4 \
   --routines --events --no-tablespaces \
   "$DB_NAME" > "$WORK/$DB_NAME.sql"
