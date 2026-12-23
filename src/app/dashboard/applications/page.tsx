@@ -28,7 +28,8 @@ type Application = {
   counsellor?: { id: number; fullName: string } | null;
 };
 
-const CAN_WITHDRAW = ["DRAFT", "SUBMITTED", "IN_REVIEW"];
+/** Withdrawing only makes sense before a decision has been acted on. */
+const CAN_WITHDRAW = ["DRAFT", "SUBMITTED", "UNDER_REVIEW", "DOCUMENTS_REQUESTED", "OFFER_RECEIVED"];
 
 export default function ApplicationsPage() {
   const state = useApiData<{ items: Application[] }>("/applications?perPage=50");

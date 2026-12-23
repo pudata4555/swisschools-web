@@ -96,22 +96,25 @@ const TONES: Record<string, string> = {
 
 /** How each status reads to a student, and how urgent it looks. */
 const STATUS: Record<string, { label: string; tone: keyof typeof TONES }> = {
+  // ApplicationStatus
   DRAFT: { label: "Draft", tone: "neutral" },
   SUBMITTED: { label: "Submitted", tone: "live" },
-  IN_REVIEW: { label: "In review", tone: "live" },
-  OFFER: { label: "Offer received", tone: "good" },
-  CONDITIONAL_OFFER: { label: "Conditional offer", tone: "good" },
-  ACCEPTED: { label: "Accepted", tone: "good" },
+  UNDER_REVIEW: { label: "Under review", tone: "live" },
+  DOCUMENTS_REQUESTED: { label: "Documents needed", tone: "warn" },
+  OFFER_RECEIVED: { label: "Offer received", tone: "good" },
+  OFFER_ACCEPTED: { label: "Offer accepted", tone: "good" },
   REJECTED: { label: "Not successful", tone: "bad" },
+  VISA_APPLIED: { label: "Visa applied", tone: "live" },
+  ENROLLED: { label: "Enrolled", tone: "good" },
   WITHDRAWN: { label: "Withdrawn", tone: "neutral" },
-  PENDING: { label: "Pending", tone: "warn" },
+  // DocumentStatus
+  PENDING: { label: "Awaiting review", tone: "warn" },
   APPROVED: { label: "Approved", tone: "good" },
-  VERIFIED: { label: "Verified", tone: "good" },
+  // ServiceStatus
   OPEN: { label: "Open", tone: "live" },
   IN_PROGRESS: { label: "In progress", tone: "live" },
-  DONE: { label: "Done", tone: "good" },
+  RESOLVED: { label: "Resolved", tone: "good" },
   CLOSED: { label: "Closed", tone: "neutral" },
-  UPLOADED: { label: "Awaiting review", tone: "warn" },
 };
 
 export function StatusPill({ status }: { status?: string | null }) {

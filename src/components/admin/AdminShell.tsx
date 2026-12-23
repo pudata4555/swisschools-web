@@ -11,7 +11,7 @@ const MENU = [
   { href: "/admin/applications", label: "Applications" },
   { href: "/admin/documents", label: "Documents" },
   { href: "/admin/services", label: "Service requests" },
-  { href: "/admin/enquiries", label: "Enquiries" },
+  { href: "/admin/enquiries", label: "Leads" },
 ];
 
 const ADMIN_MENU = [

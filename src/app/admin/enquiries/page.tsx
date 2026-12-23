@@ -1,85 +1,134 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { adminApi, formatDate, type Enquiry, type Meta } from "@/lib/admin-api";
-import { Cell, controlClass, Empty, ErrorNote, Loading, Pager, PageHead, Table } from "@/components/admin/ui";
+import {
+  adminApi,
+  LEAD_STAGES,
+  OPEN_STAGES,
+  STAGE_LABELS,
+  type Enquiry,
+  type LeadStage,
+  type Meta,
+  type Person,
+} from "@/lib/admin-api";
+import { controlClass, Empty, ErrorNote, Loading, Pager, PageHead } from "@/components/admin/ui";
+import LeadCard from "@/components/admin/LeadCard";
 
-export default function EnquiriesPage() {
-  const [handled, setHandled] = useState("0");
+type Counts = Record<LeadStage, number>;
+
+export default function LeadsPage() {
+  const [stage, setStage] = useState<string>("open");
+  const [owner, setOwner] = useState<string>("");
+  const [due, setDue] = useState(false);
+  const [q, setQ] = useState("");
   const [items, setItems] = useState<Enquiry[] | null>(null);
+  const [counts, setCounts] = useState<Counts | null>(null);
   const [meta, setMeta] = useState<Meta>({ total: 0, page: 1, perPage: 25 });
+  const [staff, setStaff] = useState<Person[]>([]);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    adminApi<{ people: Person[] }>("/counsellors")
+      .then((d) => setStaff(d.people ?? []))
+      .catch(() => setStaff([]));
+  }, []);
 
   const load = useCallback(
     (page: number) => {
       setError(null);
       const qs = new URLSearchParams({ page: String(page) });
-      if (handled !== "") qs.set("handled", handled);
-      adminApi<{ items: Enquiry[]; meta: Meta }>(`/enquiries?${qs}`)
+      if (stage === "open") qs.set("open", "1");
+      else if (stage) qs.set("stage", stage);
+      if (owner) qs.set("ownerId", owner);
+      if (due) qs.set("due", "1");
+      if (q.trim()) qs.set("q", q.trim());
+
+      adminApi<{ items: Enquiry[]; counts: Counts; meta: Meta }>(`/enquiries?${qs}`)
         .then((d) => {
           setItems(d.items);
+          setCounts(d.counts);
           setMeta(d.meta);
         })
         .catch((err) => setError((err as Error).message));
     },
-    [handled],
+    [stage, owner, due, q],
   );
 
   useEffect(() => {
-    load(1);
-  }, [load]);
+    const t = setTimeout(() => load(1), q ? 300 : 0);
+    return () => clearTimeout(t);
+  }, [load, q]);
 
-  async function mark(id: number, value: boolean) {
-    await adminApi(`/enquiries/${id}`, { method: "PATCH", body: { handled: value } }).catch(() => {});
-    load(meta.page);
-  }
+  const openTotal = counts ? OPEN_STAGES.reduce((n, s) => n + (counts[s] ?? 0), 0) : 0;
 
   return (
     <>
-      <PageHead title="Enquiries" intro="Counselling, contact and callback requests from the website." />
+      <PageHead
+        title="Leads"
+        intro="Every enquiry, with the stage it is at, who owns it and what happens next."
+      />
 
-      <label className="mt-6 block w-56">
-        <span className="mb-1 block text-[12px] font-medium text-navy">Show</span>
-        <select value={handled} onChange={(e) => setHandled(e.target.value)} className={`${controlClass} w-full`}>
-          <option value="0">Not yet handled</option>
-          <option value="1">Handled</option>
-          <option value="">All</option>
+      {counts && (
+        <div className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-4 lg:grid-cols-8">
+          <button
+            type="button"
+            onClick={() => setStage("open")}
+            className={`p-3 text-left transition-colors ${stage === "open" ? "bg-navy text-white" : "bg-white hover:bg-paper"}`}
+          >
+            <div className="font-display text-2xl font-light">{openTotal}</div>
+            <div className="mt-0.5 text-[12px] opacity-80">Open</div>
+          </button>
+          {LEAD_STAGES.map((s) => (
+            <button
+              key={s}
+              type="button"
+              onClick={() => setStage(s)}
+              className={`p-3 text-left transition-colors ${stage === s ? "bg-navy text-white" : "bg-white hover:bg-paper"}`}
+            >
+              <div className="font-display text-2xl font-light">{counts[s] ?? 0}</div>
+              <div className="mt-0.5 text-[12px] opacity-80">{STAGE_LABELS[s]}</div>
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div className="mt-5 flex flex-wrap items-center gap-3">
+        <input
+          type="search"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder="Search name, email or phone"
+          className={`${controlClass} min-w-[16rem] flex-1`}
+        />
+        <select value={owner} onChange={(e) => setOwner(e.target.value)} className={controlClass}>
+          <option value="">Anyone</option>
+          <option value="none">Unassigned</option>
+          {staff.map((p) => (
+            <option key={p.id} value={String(p.id)}>
+              {p.fullName}
+            </option>
+          ))}
         </select>
-      </label>
+        <label className="flex items-center gap-2 text-[14px] text-ink-muted">
+          <input type="checkbox" checked={due} onChange={(e) => setDue(e.target.checked)} />
+          Due or overdue
+        </label>
+        <span className="text-[13px] text-ink-soft">{meta.total} lead{meta.total === 1 ? "" : "s"}</span>
+      </div>
 
       {error && <ErrorNote>{error}</ErrorNote>}
       {!items && !error && <Loading />}
-      {items && items.length === 0 && <Empty>Nothing waiting here.</Empty>}
+      {items && items.length === 0 && <Empty>No leads match this view.</Empty>}
 
       {items && items.length > 0 && (
-        <>
-          <Table head={["Name", "Contact", "Message", "Source", "Received", ""]}>
-            {items.map((e) => (
-              <tr key={e.id}>
-                <Cell className="font-semibold text-navy">{e.name}</Cell>
-                <Cell>
-                  <a href={`mailto:${e.email}`} className="text-navy hover:text-brand">{e.email}</a>
-                  {e.phone && <span className="block text-[12px] text-ink-muted">{e.phone}</span>}
-                  {e.country && <span className="block text-[12px] text-ink-muted">{e.country}</span>}
-                </Cell>
-                <Cell className="max-w-sm text-ink-muted">{e.message || "—"}</Cell>
-                <Cell className="text-ink-muted">{e.source}</Cell>
-                <Cell className="whitespace-nowrap text-ink-muted">{formatDate(e.createdAt)}</Cell>
-                <Cell>
-                  <button
-                    type="button"
-                    onClick={() => mark(e.id, !e.handled)}
-                    className="text-[13px] font-semibold text-brand"
-                  >
-                    {e.handled ? "Reopen" : "Mark handled"}
-                  </button>
-                </Cell>
-              </tr>
-            ))}
-          </Table>
-          <Pager meta={meta} onPage={load} />
-        </>
+        <div className="mt-6 space-y-3">
+          {items.map((lead) => (
+            <LeadCard key={lead.id} lead={lead} staff={staff} onChanged={() => load(meta.page)} />
+          ))}
+        </div>
       )}
+
+      <Pager meta={meta} onPage={load} />
     </>
   );
 }

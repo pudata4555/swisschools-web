@@ -42,6 +42,9 @@ model User {
   serviceRequests      ServiceRequest[]   @relation("StudentServiceRequests")
   assignedServices     ServiceRequest[]   @relation("ServiceAssignee")
   applicationEvents    ApplicationEvent[]
+  ownedLeads           Enquiry[]          @relation("LeadOwner")
+  leadRecord           Enquiry[]          @relation("LeadStudent")
+  leadEvents           LeadEvent[]
 
   @@index([role])
 }
@@ -282,6 +285,18 @@ model ServiceRequest {
 }
 
 // Counselling and callback requests from the public site.
+/// Where a lead sits in the funnel. A lead moves forward through these; LOST
+/// and WON are the two ways it leaves.
+enum LeadStage {
+  NEW
+  CONTACTED
+  QUALIFIED
+  COUNSELLING
+  APPLYING
+  WON
+  LOST
+}
+
 model Enquiry {
   id        Int      @id @default(autoincrement())
   name      String   @db.VarChar(120)
@@ -293,7 +308,42 @@ model Enquiry {
   handled   Boolean  @default(false)
   createdAt DateTime @default(now())
 
+  // The pipeline. An enquiry used to be a message with a handled flag; these
+  // turn it into something a counsellor can work: a stage, an owner, a date
+  // for the next action, and the reason it was won or lost.
+  stage        LeadStage @default(NEW)
+  ownerId      Int?
+  nextActionAt DateTime?
+  nextAction   String?   @db.VarChar(200)
+  lostReason   String?   @db.VarChar(200)
+  studentId    Int?
+  updatedAt    DateTime  @updatedAt
+
+  owner   User? @relation("LeadOwner", fields: [ownerId], references: [id], onDelete: SetNull)
+  student User? @relation("LeadStudent", fields: [studentId], references: [id], onDelete: SetNull)
+
+  events LeadEvent[]
+
   @@index([handled])
+  @@index([stage])
+  @@index([ownerId])
+  @@index([nextActionAt])
+}
+
+/// Everything that has happened to a lead, so a counsellor picking it up can
+/// see what was tried before.
+model LeadEvent {
+  id        Int      @id @default(autoincrement())
+  enquiryId Int
+  actorId   Int?
+  kind      String   @db.VarChar(40) // stage, assigned, note, contacted
+  detail    String?  @db.Text
+  createdAt DateTime @default(now())
+
+  enquiry Enquiry @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  actor   User?   @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([enquiryId])
 }
 
 // ------------------------------------------------------------ site copy

@@ -373,23 +373,157 @@ router.patch('/services/:id', async (req, res) => {
 // --------------------------------------------------------------- enquiries
 
 // GET /api/admin/enquiries?handled=0
-router.get('/enquiries', async (req, res) => {
-  const { page, perPage, skip, take } = pageArgs(req.query);
-  const where = req.query.handled === undefined ? {} : { handled: req.query.handled === '1' };
-  const [total, items] = await Promise.all([
-    prisma.enquiry.count({ where }),
-    prisma.enquiry.findMany({ where, orderBy: { createdAt: 'desc' }, skip, take }),
-  ]);
-  res.json({ items, meta: { total, page, perPage } });
+// GET /api/admin/counsellors
+// Just the names, for assignment. /staff is admin-only because it carries
+// emails and roles; a counsellor still needs to hand a lead to a colleague.
+router.get('/counsellors', async (_req, res) => {
+  const people = await prisma.user.findMany({
+    where: { role: { in: ['COUNSELLOR', 'ADMIN'] }, active: true },
+    orderBy: { fullName: 'asc' },
+    select: { id: true, fullName: true },
+  });
+  res.json({ people });
 });
 
-// PATCH /api/admin/enquiries/:id  { handled }
+const LEAD_STAGES = ['NEW', 'CONTACTED', 'QUALIFIED', 'COUNSELLING', 'APPLYING', 'WON', 'LOST'];
+const OPEN_STAGES = ['NEW', 'CONTACTED', 'QUALIFIED', 'COUNSELLING', 'APPLYING'];
+
+const leadCard = {
+  id: true, name: true, email: true, phone: true, country: true, message: true,
+  source: true, handled: true, stage: true, nextActionAt: true, nextAction: true,
+  lostReason: true, createdAt: true, updatedAt: true,
+  owner: { select: { id: true, fullName: true } },
+  student: { select: { id: true, fullName: true, email: true } },
+};
+
+// GET /api/admin/enquiries
+// The pipeline. Filterable by stage, owner and whether the next action is due,
+// because those are the three questions a counsellor opens this page to answer.
+router.get('/enquiries', async (req, res) => {
+  const { page, perPage, skip, take } = pageArgs(req.query);
+  const where = {};
+
+  if (req.query.stage && LEAD_STAGES.includes(req.query.stage)) where.stage = req.query.stage;
+  else if (req.query.open === '1') where.stage = { in: OPEN_STAGES };
+  if (req.query.handled !== undefined) where.handled = req.query.handled === '1';
+
+  if (req.query.ownerId === 'none') where.ownerId = null;
+  else if (req.query.ownerId) where.ownerId = Number(req.query.ownerId) || 0;
+
+  if (req.query.due === '1') where.nextActionAt = { lte: new Date() };
+
+  const q = trimmed(req.query.q);
+  if (q) {
+    where.OR = [
+      { name: { contains: q } },
+      { email: { contains: q } },
+      { phone: { contains: q } },
+    ];
+  }
+
+  const [total, items, byStage] = await Promise.all([
+    prisma.enquiry.count({ where }),
+    prisma.enquiry.findMany({
+      where,
+      // Oldest next action first: what is overdue should surface, and a lead
+      // with no date set should not bury one that has one.
+      orderBy: [{ nextActionAt: { sort: 'asc', nulls: 'last' } }, { createdAt: 'desc' }],
+      skip,
+      take,
+      select: leadCard,
+    }),
+    prisma.enquiry.groupBy({ by: ['stage'], _count: { _all: true } }),
+  ]);
+
+  const counts = Object.fromEntries(LEAD_STAGES.map((st) => [st, 0]));
+  for (const row of byStage) counts[row.stage] = row._count._all;
+
+  res.json({ items, counts, meta: { total, page, perPage } });
+});
+
+// GET /api/admin/enquiries/:id
+router.get('/enquiries/:id', async (req, res) => {
+  const id = Number(req.params.id) || 0;
+  const lead = await prisma.enquiry.findUnique({
+    where: { id },
+    select: {
+      ...leadCard,
+      events: {
+        orderBy: { createdAt: 'desc' },
+        select: {
+          id: true, kind: true, detail: true, createdAt: true,
+          actor: { select: { id: true, fullName: true } },
+        },
+      },
+    },
+  });
+  if (!lead) return res.status(404).json({ error: 'Lead not found.' });
+  res.json({ lead });
+});
+
+// PATCH /api/admin/enquiries/:id
+// Moving a lead on, assigning it, or setting the next action. Every change
+// writes an event, so the next person to open it can see what was done.
 router.patch('/enquiries/:id', async (req, res) => {
   const id = Number(req.params.id) || 0;
-  const { count } = await prisma.enquiry.updateMany({ where: { id }, data: { handled: req.body?.handled !== false } });
-  if (!count) return res.status(404).json({ error: 'Enquiry not found.' });
-  res.json({ ok: true });
+  const before = await prisma.enquiry.findUnique({
+    where: { id },
+    select: { id: true, stage: true, ownerId: true, owner: { select: { fullName: true } } },
+  });
+  if (!before) return res.status(404).json({ error: 'Lead not found.' });
+
+  const data = {};
+  const events = [];
+  const body = req.body ?? {};
+
+  if (body.stage !== undefined) {
+    if (!LEAD_STAGES.includes(body.stage)) return res.status(400).json({ error: 'Unknown stage.' });
+    if (body.stage !== before.stage) {
+      data.stage = body.stage;
+      // A lead that reaches an end state is no longer outstanding.
+      if (body.stage === 'WON' || body.stage === 'LOST') data.handled = true;
+      events.push({ kind: 'stage', detail: `${before.stage} to ${body.stage}` });
+    }
+  }
+
+  if (body.ownerId !== undefined) {
+    const ownerId = body.ownerId === null || body.ownerId === '' ? null : Number(body.ownerId) || 0;
+    if (ownerId !== null) {
+      const owner = await prisma.user.findFirst({
+        where: { id: ownerId, role: { in: ['COUNSELLOR', 'ADMIN'] }, active: true },
+        select: { id: true, fullName: true },
+      });
+      if (!owner) return res.status(400).json({ error: 'That counsellor was not found.' });
+      if (ownerId !== before.ownerId) events.push({ kind: 'assigned', detail: `to ${owner.fullName}` });
+    } else if (before.ownerId !== null) {
+      events.push({ kind: 'assigned', detail: 'unassigned' });
+    }
+    data.ownerId = ownerId;
+  }
+
+  if (body.nextActionAt !== undefined) {
+    const when = body.nextActionAt ? new Date(body.nextActionAt) : null;
+    if (when && Number.isNaN(when.getTime())) return res.status(400).json({ error: 'That date could not be read.' });
+    data.nextActionAt = when;
+  }
+  if (body.nextAction !== undefined) data.nextAction = trimmed(body.nextAction)?.slice(0, 200) ?? null;
+  if (body.lostReason !== undefined) data.lostReason = trimmed(body.lostReason)?.slice(0, 200) ?? null;
+  if (body.handled !== undefined) data.handled = body.handled !== false;
+
+  const note = trimmed(body.note);
+  if (note) events.push({ kind: 'note', detail: note.slice(0, 2000) });
+
+  if (!Object.keys(data).length && !events.length) return res.json({ ok: true, unchanged: true });
+
+  const lead = await prisma.enquiry.update({ where: { id }, data, select: leadCard });
+  if (events.length) {
+    await prisma.leadEvent.createMany({
+      data: events.map((e) => ({ ...e, enquiryId: id, actorId: req.user.id })),
+    });
+  }
+  res.json({ lead });
 });
+
 
 // -------------------------------------------------------------- catalogue
 

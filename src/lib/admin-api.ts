@@ -79,6 +79,30 @@ export type AdminService = {
   assignedTo: Person | null;
 };
 
+export const LEAD_STAGES = [
+  "NEW",
+  "CONTACTED",
+  "QUALIFIED",
+  "COUNSELLING",
+  "APPLYING",
+  "WON",
+  "LOST",
+] as const;
+export type LeadStage = (typeof LEAD_STAGES)[number];
+
+export const STAGE_LABELS: Record<LeadStage, string> = {
+  NEW: "New",
+  CONTACTED: "Contacted",
+  QUALIFIED: "Qualified",
+  COUNSELLING: "Counselling",
+  APPLYING: "Applying",
+  WON: "Won",
+  LOST: "Lost",
+};
+
+/** The stages a lead is still being worked in. */
+export const OPEN_STAGES: LeadStage[] = ["NEW", "CONTACTED", "QUALIFIED", "COUNSELLING", "APPLYING"];
+
 export type Enquiry = {
   id: number;
   name: string;
@@ -89,6 +113,21 @@ export type Enquiry = {
   source: string;
   handled: boolean;
   createdAt: string;
+  updatedAt?: string;
+  stage: LeadStage;
+  nextActionAt: string | null;
+  nextAction: string | null;
+  lostReason: string | null;
+  owner: Person | null;
+  student: Person | null;
+};
+
+export type LeadEvent = {
+  id: number;
+  kind: string;
+  detail: string | null;
+  createdAt: string;
+  actor: Person | null;
 };
 
 // ---------------------------------------------------------------- helpers
