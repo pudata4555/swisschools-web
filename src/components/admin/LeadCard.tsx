@@ -12,6 +12,7 @@ import {
   type Person,
 } from "@/lib/admin-api";
 import { controlClass } from "@/components/admin/ui";
+import Conversation from "@/components/admin/Conversation";
 
 const TONE: Record<LeadStage, string> = {
   NEW: "bg-amber-50 text-amber-700",
@@ -212,7 +213,11 @@ export default function LeadCard({
 
           {error && <p className="mt-3 text-[13.5px] text-brand">{error}</p>}
 
-          <div className="mt-5">
+          <div className="mt-6 border-t border-line pt-5">
+            <Conversation enquiryId={lead.id} />
+          </div>
+
+          <div className="mt-6 border-t border-line pt-5">
             <h3 className="text-[12px] font-semibold uppercase tracking-[0.1em] text-ink-soft">History</h3>
             {events === null && <p className="mt-2 text-[13.5px] text-ink-soft">Loading…</p>}
             {events && events.length === 0 && (

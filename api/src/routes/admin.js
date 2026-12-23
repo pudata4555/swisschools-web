@@ -3,6 +3,7 @@ import bcrypt from 'bcryptjs';
 import { prisma } from '../prisma.js';
 import { requireAuth, requireRole, pageArgs, oneOf, trimmed, publicUser } from '../middleware.js';
 import { passwordProblem } from '../password.js';
+import { sendMail } from '../mailer.js';
 
 const router = Router();
 router.use(requireAuth, requireRole('ADMIN', 'COUNSELLOR'));
@@ -373,6 +374,149 @@ router.patch('/services/:id', async (req, res) => {
 // --------------------------------------------------------------- enquiries
 
 // GET /api/admin/enquiries?handled=0
+// ------------------------------------------------------- communication log
+
+const CHANNELS = ['EMAIL', 'WHATSAPP', 'CALL', 'SMS', 'NOTE'];
+
+const messageCard = {
+  id: true, channel: true, direction: true, subject: true, body: true,
+  failed: true, failReason: true, createdAt: true,
+  sentBy: { select: { id: true, fullName: true } },
+};
+
+/** Fills {{name}} and {{firstName}} so a template reads like it was written. */
+function fillTemplate(text, person) {
+  const name = person?.fullName || person?.name || '';
+  return String(text ?? '')
+    .replace(/\{\{\s*name\s*\}\}/gi, name)
+    .replace(/\{\{\s*firstName\s*\}\}/gi, name.split(' ')[0] || name);
+}
+
+// GET /api/admin/messages?studentId= | ?enquiryId=
+router.get('/messages', async (req, res) => {
+  const studentId = Number(req.query.studentId) || null;
+  const enquiryId = Number(req.query.enquiryId) || null;
+  if (!studentId && !enquiryId) return res.status(400).json({ error: 'Pass a student or a lead.' });
+
+  const messages = await prisma.message.findMany({
+    where: studentId ? { studentId } : { enquiryId },
+    orderBy: { createdAt: 'desc' },
+    take: 200,
+    select: messageCard,
+  });
+  res.json({ messages });
+});
+
+// POST /api/admin/messages
+// Records a message, and for EMAIL actually sends it first. A send that fails
+// is still recorded, marked failed with the reason — losing the record of an
+// attempt is worse than the attempt failing.
+router.post('/messages', async (req, res) => {
+  const body = req.body ?? {};
+  const channel = oneOf(body.channel, CHANNELS) || 'NOTE';
+  const direction = body.direction === 'IN' ? 'IN' : 'OUT';
+  const studentId = Number(body.studentId) || null;
+  const enquiryId = Number(body.enquiryId) || null;
+  const text = trimmed(body.body);
+  const subject = trimmed(body.subject)?.slice(0, 200) ?? null;
+
+  if (!studentId && !enquiryId) return res.status(400).json({ error: 'Pass a student or a lead.' });
+  if (!text) return res.status(400).json({ error: 'The message cannot be empty.' });
+
+  const person = studentId
+    ? await prisma.user.findUnique({ where: { id: studentId }, select: { id: true, fullName: true, email: true } })
+    : await prisma.enquiry.findUnique({ where: { id: enquiryId }, select: { id: true, name: true, email: true } });
+  if (!person) return res.status(404).json({ error: 'That person was not found.' });
+
+  const filledBody = fillTemplate(text, person);
+  const filledSubject = subject ? fillTemplate(subject, person) : null;
+
+  let failed = false;
+  let failReason = null;
+  if (channel === 'EMAIL' && direction === 'OUT') {
+    if (!person.email) {
+      failed = true;
+      failReason = 'No email address on file.';
+    } else {
+      try {
+        await sendMail({ to: person.email, subject: filledSubject || 'SwisSchools', text: filledBody });
+      } catch (err) {
+        failed = true;
+        failReason = String(err?.message || err).slice(0, 300);
+      }
+    }
+  }
+
+  const message = await prisma.message.create({
+    data: {
+      studentId, enquiryId, channel, direction,
+      subject: filledSubject, body: filledBody,
+      failed, failReason, sentById: req.user.id,
+    },
+    select: messageCard,
+  });
+
+  // Talking to a lead is itself progress worth recording on the lead.
+  if (enquiryId) {
+    await prisma.leadEvent.create({
+      data: {
+        enquiryId,
+        actorId: req.user.id,
+        kind: 'contacted',
+        detail: `${channel.toLowerCase()}${failed ? ' (failed)' : ''}`,
+      },
+    });
+    await prisma.enquiry.updateMany({
+      where: { id: enquiryId, stage: 'NEW' },
+      data: { stage: 'CONTACTED' },
+    });
+  }
+
+  res.status(201).json({ message, failed, failReason });
+});
+
+// ----------------------------------------------------------------- templates
+
+router.get('/templates', async (_req, res) => {
+  const templates = await prisma.messageTemplate.findMany({
+    where: { active: true },
+    orderBy: { name: 'asc' },
+    select: { id: true, name: true, channel: true, subject: true, body: true },
+  });
+  res.json({ templates });
+});
+
+router.post('/templates', adminOnly, async (req, res) => {
+  const body = req.body ?? {};
+  const name = trimmed(body.name);
+  const text = trimmed(body.body);
+  if (!name || !text) return res.status(400).json({ error: 'A template needs a name and a body.' });
+  const template = await prisma.messageTemplate.create({
+    data: {
+      name: name.slice(0, 120),
+      channel: oneOf(body.channel, CHANNELS) || 'EMAIL',
+      subject: trimmed(body.subject)?.slice(0, 200) ?? null,
+      body: text,
+    },
+    select: { id: true, name: true, channel: true, subject: true, body: true },
+  });
+  res.status(201).json({ template });
+});
+
+router.patch('/templates/:id', adminOnly, async (req, res) => {
+  const id = Number(req.params.id) || 0;
+  const body = req.body ?? {};
+  const data = {};
+  if (body.name !== undefined) data.name = trimmed(body.name)?.slice(0, 120);
+  if (body.subject !== undefined) data.subject = trimmed(body.subject)?.slice(0, 200) ?? null;
+  if (body.body !== undefined) data.body = trimmed(body.body);
+  if (body.channel !== undefined) data.channel = oneOf(body.channel, CHANNELS) || undefined;
+  if (body.active !== undefined) data.active = body.active !== false;
+  const { count } = await prisma.messageTemplate.updateMany({ where: { id }, data });
+  if (!count) return res.status(404).json({ error: 'Template not found.' });
+  res.json({ ok: true });
+});
+
 // GET /api/admin/counsellors
 // Just the names, for assignment. /staff is admin-only because it carries
 // emails and roles; a counsellor still needs to hand a lead to a colleague.

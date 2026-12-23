@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { adminApi, formatDate } from "@/lib/admin-api";
 import { Cell, controlClass, Empty, ErrorNote, Loading, PageHead, StatusTag, Table } from "@/components/admin/ui";
+import Conversation from "@/components/admin/Conversation";
 
 type StudentDetail = {
   id: number;
@@ -196,6 +197,10 @@ export default function StudentDetailPage() {
             ))}
           </Table>
         )}
+      </section>
+
+      <section className="mt-12 border-t border-line pt-8">
+        <Conversation studentId={student.id} />
       </section>
 
       <section className="mt-12">
