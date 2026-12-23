@@ -6,11 +6,23 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 /** Ported from the approved design demo, behaviour included: the step advances
  *  with scroll while the panel is pinned, the titles stay clickable at any
  *  width, and the card cross-fades rather than snapping. */
-const STEPS = [
+type Step = {
+  n: string;
+  t: string;
+  d: string;
+  /** Artwork pinned to this stage. Stages without one fall back to a campus photograph. */
+  img?: string;
+  c: string[];
+  a: string;
+  s: string;
+};
+
+const STEPS: Step[] = [
   {
     n: "01",
     t: "Profile Assessment",
     d: "We review your marks, test scores and budget against what Swiss universities ask for, so you know where you stand before you apply.",
+    img: "/media/journey/01-profile-assessment.jpg",
     c: ["#B6B6BD", "#16161A"],
     a: "135deg",
     s: "13px",
@@ -27,6 +39,7 @@ const STEPS = [
     n: "03",
     t: "Application & Documents",
     d: "Transcripts, statements and recommendations prepared, submitted and tracked until each decision lands.",
+    img: "/media/journey/03-application-documents.jpg",
     c: ["#D9D9DE", "#35353D"],
     a: "90deg",
     s: "9px",
@@ -91,6 +104,13 @@ export default function JourneyStepper({
     return () => window.clearTimeout(id);
   }, [at, drawn]);
 
+  // Fetch the stage artwork up front so the card does not flash mid-scroll.
+  useEffect(() => {
+    for (const s of STEPS) {
+      if (s.img) new window.Image().src = s.img;
+    }
+  }, []);
+
   useEffect(() => {
     const sec = secRef.current;
     if (!sec) return;
@@ -116,6 +136,8 @@ export default function JourneyStepper({
   }, []);
 
   const step = steps[drawn];
+  // A stage keeps its own artwork; the rest borrow a campus photograph.
+  const art = step.img ?? (photos.length > 0 ? photos[drawn % photos.length] : null);
 
   return (
     <section className="journey" id="journey" ref={secRef}>
@@ -158,10 +180,10 @@ export default function JourneyStepper({
                   } as CSSProperties
                 }
               >
-                {photos.length > 0 ? (
+                {art ? (
                   <div className="swap" aria-hidden="true">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img className="cover" src={photos[drawn % photos.length]} alt="" />
+                    <img className="cover" src={art} alt="" />
                     <div className="wash" />
                   </div>
                 ) : (
@@ -172,7 +194,7 @@ export default function JourneyStepper({
                   <span>{step.n}</span> <sup>step</sup>
                 </div>
                 <div className="ttl serif swap">{step.t}</div>
-                {photos.length === 0 && <div className="jtag">Image</div>}
+                {!art && <div className="jtag">Image</div>}
               </div>
             </div>
           </div>
