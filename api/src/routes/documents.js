@@ -5,6 +5,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import { prisma } from '../prisma.js';
 import { requireAuth, trimmed } from '../middleware.js';
+import { notifyDocumentUploaded } from '../notify.js';
 
 const router = Router();
 router.use(requireAuth);
@@ -94,6 +95,8 @@ router.post('/', (req, res) => {
         status: true, createdAt: true,
       },
     });
+
+    void notifyDocumentUploaded({ documentId: document.id });
     res.status(201).json({ document });
   });
 });

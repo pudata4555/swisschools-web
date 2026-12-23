@@ -4,6 +4,7 @@ import { prisma } from '../prisma.js';
 import { requireAuth, requireRole, pageArgs, oneOf, trimmed, publicUser } from '../middleware.js';
 import { passwordProblem } from '../password.js';
 import { sendMail } from '../mailer.js';
+import { notifyApplicationStatus } from '../notify.js';
 
 const router = Router();
 router.use(requireAuth, requireRole('ADMIN', 'COUNSELLOR'));
@@ -225,6 +226,15 @@ router.patch('/applications/:id', async (req, res) => {
     data: { ...data, ...(events.length ? { events: { create: events } } : {}) },
     select: { id: true, reference: true, status: true, intake: true, counsellorId: true, updatedAt: true },
   });
+
+  // Only a status change is worth an email; assignment and notes are internal.
+  if (data.status) {
+    void notifyApplicationStatus({
+      applicationId: application.id,
+      toStatus: data.status,
+      note: trimmed(req.body?.message, 500) || null,
+    });
+  }
   res.json({ application: updated });
 });
 

@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { prisma } from '../prisma.js';
 import { pageArgs, trimmed } from '../middleware.js';
+import { notifyNewLead } from '../notify.js';
 
 // Public: the Switzerland-only university and programme listings, and the enquiry form.
 const router = Router();
@@ -158,7 +159,7 @@ router.post('/enquiries', async (req, res) => {
   });
   if (recent >= 3) return res.status(429).json({ error: 'We already have your message. A counsellor will be in touch.' });
 
-  await prisma.enquiry.create({
+  const enquiry = await prisma.enquiry.create({
     data: {
       name,
       email,
@@ -167,8 +168,11 @@ router.post('/enquiries', async (req, res) => {
       message: trimmed(req.body?.message, 4000),
       source,
     },
+    select: { id: true },
   });
+  // Answer the student straight away; telling the team can take its time.
   res.status(201).json({ ok: true, message: 'Thank you. A counsellor will contact you shortly.' });
+  void notifyNewLead({ enquiryId: enquiry.id });
 });
 
 
