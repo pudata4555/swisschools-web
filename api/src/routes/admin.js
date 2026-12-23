@@ -384,6 +384,90 @@ router.patch('/services/:id', async (req, res) => {
 // --------------------------------------------------------------- enquiries
 
 // GET /api/admin/enquiries?handled=0
+
+// ------------------------------------------------------------------ reports
+
+// GET /api/admin/reports?days=90
+// The four questions the team actually asks: where leads come from, how many
+// get through each stage, who is carrying what, and how applications end.
+router.get('/reports', async (req, res) => {
+  const days = Math.min(Math.max(Number(req.query.days) || 90, 7), 365);
+  const since = new Date(Date.now() - days * 86400000);
+  const window = { gte: since };
+
+  const [
+    leadsByStage, leadsBySource, leadsTotal, leadsWon, leadsLost,
+    appsByStatus, appsTotal, newStudents,
+    leadsByOwner, appsByCounsellor, staff,
+    overdue, docsPending,
+  ] = await Promise.all([
+    prisma.enquiry.groupBy({ by: ['stage'], where: { createdAt: window }, _count: { _all: true } }),
+    prisma.enquiry.groupBy({ by: ['source'], where: { createdAt: window }, _count: { _all: true } }),
+    prisma.enquiry.count({ where: { createdAt: window } }),
+    prisma.enquiry.count({ where: { createdAt: window, stage: 'WON' } }),
+    prisma.enquiry.count({ where: { createdAt: window, stage: 'LOST' } }),
+    prisma.application.groupBy({ by: ['status'], where: { createdAt: window }, _count: { _all: true } }),
+    prisma.application.count({ where: { createdAt: window } }),
+    prisma.user.count({ where: { role: 'STUDENT', createdAt: window } }),
+    prisma.enquiry.groupBy({ by: ['ownerId'], where: { stage: { in: OPEN_STAGES } }, _count: { _all: true } }),
+    prisma.application.groupBy({
+      by: ['counsellorId'],
+      where: { status: { notIn: ['ENROLLED', 'REJECTED', 'WITHDRAWN'] } },
+      _count: { _all: true },
+    }),
+    prisma.user.findMany({
+      where: { role: { in: ['COUNSELLOR', 'ADMIN'] }, active: true },
+      select: { id: true, fullName: true },
+      orderBy: { fullName: 'asc' },
+    }),
+    prisma.enquiry.count({ where: { stage: { in: OPEN_STAGES }, nextActionAt: { lte: new Date() } } }),
+    prisma.document.count({ where: { status: 'PENDING' } }),
+  ]);
+
+  const tally = (rows, key) => {
+    const out = {};
+    for (const r of rows) out[r[key] ?? 'none'] = r._count._all;
+    return out;
+  };
+
+  // Counsellor load, leads and applications side by side, so an unbalanced
+  // queue is visible rather than inferred.
+  const leadLoad = tally(leadsByOwner, 'ownerId');
+  const appLoad = tally(appsByCounsellor, 'counsellorId');
+  const byPerson = staff.map((p) => ({
+    id: p.id,
+    fullName: p.fullName,
+    openLeads: leadLoad[p.id] ?? 0,
+    openApplications: appLoad[p.id] ?? 0,
+  }));
+  byPerson.push({
+    id: null,
+    fullName: 'Unassigned',
+    openLeads: leadLoad.none ?? 0,
+    openApplications: appLoad.none ?? 0,
+  });
+
+  const decided = leadsWon + leadsLost;
+
+  res.json({
+    days,
+    since,
+    leads: {
+      total: leadsTotal,
+      won: leadsWon,
+      lost: leadsLost,
+      // Of the leads that reached a decision, how many came good.
+      conversion: decided ? Math.round((leadsWon / decided) * 1000) / 10 : null,
+      byStage: tally(leadsByStage, 'stage'),
+      bySource: tally(leadsBySource, 'source'),
+    },
+    applications: { total: appsTotal, byStatus: tally(appsByStatus, 'status') },
+    students: { joined: newStudents },
+    workload: byPerson,
+    attention: { overdueLeads: overdue, documentsPending: docsPending },
+  });
+});
+
 // ------------------------------------------------------- communication log
 
 const CHANNELS = ['EMAIL', 'WHATSAPP', 'CALL', 'SMS', 'NOTE'];

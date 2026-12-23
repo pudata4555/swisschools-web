@@ -7,6 +7,7 @@ import { useAuth } from "@/components/AuthProvider";
 
 const MENU = [
   { href: "/admin", label: "Dashboard" },
+  { href: "/admin/reports", label: "Reports" },
   { href: "/admin/students", label: "Students" },
   { href: "/admin/applications", label: "Applications" },
   { href: "/admin/documents", label: "Documents" },
