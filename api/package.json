@@ -12,7 +12,8 @@
     "import-catalogue": "node src/scripts/import-catalogue.js",
     "import-details": "node src/scripts/import-programme-details.js",
     "merge-universities": "node src/scripts/merge-universities.js",
-    "link-legacy": "node src/scripts/link-legacy-ids.js"
+    "link-legacy": "node src/scripts/link-legacy-ids.js",
+    "set-image": "node src/scripts/set-university-image.js"
   },
   "engines": {
     "node": ">=20"
