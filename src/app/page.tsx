@@ -72,16 +72,15 @@ export default async function HomePage() {
     .slice(0, 3)
     .map(([name, count]) => ({ name, count, u: findUni(name) }));
 
-  // A real campus photograph for the statement band. Prefer the institutions
-  // with the largest catalogues — their photographs are the strongest — and
-  // fall back to any university that has one.
+  // Campus photographs for the journey stages. Prefer the institutions with
+  // the largest catalogues — their photographs are the strongest — and fall
+  // back to any university that has one.
   const rankedPhotos = [...perUniversity.entries()]
     .sort((a, b) => b[1] - a[1])
     .map(([name]) => findUni(name)?.universityImage)
     .filter((x): x is string => Boolean(x));
   const anyPhotos = universities.map((u) => u.universityImage).filter((x): x is string => Boolean(x));
   const photos = rankedPhotos.length > 0 ? rankedPhotos : anyPhotos;
-  const statementPhoto = photos[0];
   const journeyPhotos = photos.slice(0, 5);
 
   const rail: RailItem[] = blogs.map((b) => ({
@@ -155,12 +154,14 @@ export default async function HomePage() {
             <p className="big">{t("home.why.statement")}</p>
           </div>
           <figure>
-            {statementPhoto ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={statementPhoto} alt="" />
-            ) : (
-              <div className="ph" aria-hidden="true"><span>Image</span></div>
-            )}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/media/why-switzerland.webp"
+              width={605}
+              height={756}
+              loading="lazy"
+              alt="A student going through her university shortlist, marking up the programmes that fit her marks and budget."
+            />
           </figure>
         </div>
       </section>
