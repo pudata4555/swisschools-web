@@ -89,3 +89,12 @@ export const api = <T = unknown>(
   path: string,
   options: { method?: string; body?: unknown; auth?: boolean } = {},
 ) => apiFetch<T>(`/api/auth${path}`, options);
+
+/**
+ * Shorthand for the /api/me routes — the logged-in student's own records.
+ * These always need the token, so it is sent without asking.
+ */
+export const apiMe = <T = unknown>(
+  path: string,
+  options: { method?: string; body?: unknown } = {},
+) => apiFetch<T>(`/api/me${path}`, { ...options, auth: true });
