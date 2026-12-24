@@ -8,6 +8,15 @@ import { getSiteText, textReader } from "@/lib/site-text";
 
 export const revalidate = 300;
 
+/** Cover art for the guides, keyed by slug. The guides themselves live in the
+ *  legacy API, which has no field for artwork, so the pairing is kept here.
+ *  A guide with no entry falls back to the marked placeholder. */
+const GUIDE_ART: Record<string, string> = {
+  "public-vs-private-universities-in-switzerland": "/media/guides/public-vs-private.jpg",
+  "top-10-universities-in-switzerland-for-international-students":
+    "/media/guides/top-10-universities.jpg",
+};
+
 /** The leaf-and-stem mark the demo sets before each section label. */
 function Leaf() {
   return (
@@ -87,7 +96,9 @@ export default async function HomePage() {
     slug: b.slug,
     title: b.title,
     tag: "Guide",
-    image: b.image,
+    // Guides come from the legacy API, which carries no artwork, so the cover
+    // is matched here by slug. A guide with no entry keeps the placeholder.
+    image: b.image || GUIDE_ART[b.slug],
   }));
 
   return (
@@ -306,8 +317,12 @@ export default async function HomePage() {
       )}
 
       {/* READY TO BEGIN */}
-      <section className="cta-band" id="cta">
-        <div className="ph ph-dark ph-bg" aria-hidden="true"><span>Image — Swiss scenery</span></div>
+      <section className="cta-band cta-band--photo" id="cta">
+        <div className="bg" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/media/cta/scenery.jpg" alt="" width={1920} height={1080} loading="lazy" />
+          <div className="scrim" />
+        </div>
         <div className="wrap">
           <h2 className="serif">{t("home.cta.title")}</h2>
           <p>{t("home.cta.body")}</p>
