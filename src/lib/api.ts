@@ -1,4 +1,5 @@
 import type { Blog, Course, CourseFilters, University } from "./types";
+import { clean, normalizeLevel } from "./format";
 
 /**
  * Where the public pages get their data.
@@ -189,4 +190,90 @@ export async function getBlogBySlug(slug: string): Promise<Blog | null> {
     `/api/blogs?slug=${encodeURIComponent(slug)}`
   );
   return data?.blogs?.[0] ?? null;
+}
+
+// ---------------------------------------------------------------- tools
+
+export type ToolProgramme = {
+  slug: string;
+  name: string;
+  uni: string;
+  uniSlug: string;
+  kind: string;
+  level: string;
+  field: string;
+  language: string;
+  tuitionYear: number | null;
+  duration: string;
+};
+
+export type ToolUniversity = {
+  slug: string;
+  name: string;
+  city: string;
+  canton: string;
+  kind: string;
+  website: string;
+  programmes: number;
+  levels: Record<string, number>;
+  englishTaught: number;
+  tuitionMin: number | null;
+  tuitionMax: number | null;
+  fields: string[];
+};
+
+/** Tuition per year in CHF, or null when the period or currency is unclear. */
+function tuitionPerYear(p: ApiProgramme): number | null {
+  const amount = p.tuitionAmount == null ? NaN : Number(p.tuitionAmount);
+  if (!Number.isFinite(amount) || amount <= 0) return null;
+  const cur = (p.tuitionCurrency || "CHF").toUpperCase();
+  if (cur !== "CHF") return null;
+  const period = (p.tuitionPeriod || "").toLowerCase();
+  if (period.includes("semester")) return Math.round(amount * 2);
+  if (period.includes("year") || period.includes("annual") || period === "") return Math.round(amount);
+  return null;
+}
+
+/** The catalogue in the compact shape the tools work from. */
+export async function getToolData(): Promise<{ universities: ToolUniversity[]; programmes: ToolProgramme[] }> {
+  const { universities, programmes } = await getCatalogue();
+  const kindOf = new Map(universities.map((u) => [u.slug, clean(u.kind) || "University"]));
+
+  const progs: ToolProgramme[] = programmes.map((p) => ({
+    slug: p.slug,
+    name: clean(p.name),
+    uni: clean(p.university?.name),
+    uniSlug: p.university?.slug ?? "",
+    kind: kindOf.get(p.university?.slug ?? "") ?? "University",
+    level: normalizeLevel(p.level ?? undefined),
+    field: clean(p.fieldOfStudy),
+    language: clean(p.language),
+    tuitionYear: tuitionPerYear(p),
+    duration: clean(p.duration),
+  }));
+
+  const unis: ToolUniversity[] = universities.map((u) => {
+    const mine = progs.filter((p) => p.uniSlug === u.slug);
+    const levels: Record<string, number> = {};
+    for (const p of mine) levels[p.level] = (levels[p.level] ?? 0) + 1;
+    const fees = mine.map((p) => p.tuitionYear).filter((x): x is number => x != null);
+    const fieldCount = new Map<string, number>();
+    for (const p of mine) if (p.field) fieldCount.set(p.field, (fieldCount.get(p.field) ?? 0) + 1);
+    return {
+      slug: u.slug,
+      name: clean(u.name),
+      city: clean(u.city),
+      canton: clean(u.canton),
+      kind: clean(u.kind) || "University",
+      website: u.website ?? "",
+      programmes: mine.length,
+      levels,
+      englishTaught: mine.filter((p) => /english/i.test(p.language)).length,
+      tuitionMin: fees.length ? Math.min(...fees) : null,
+      tuitionMax: fees.length ? Math.max(...fees) : null,
+      fields: [...fieldCount.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([f]) => f),
+    };
+  });
+
+  return { universities: unis.sort((a, b) => a.name.localeCompare(b.name)), programmes: progs };
 }

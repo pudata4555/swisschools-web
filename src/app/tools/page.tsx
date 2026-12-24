@@ -9,11 +9,11 @@ export const metadata: Metadata = {
 
 const TOOLS = [
   { href: "/tools/cost-calculator", title: "Cost calculator", body: "Tuition, living costs and insurance for a year, in francs and rupees.", ready: true },
-  { href: "/tools/eligibility", title: "Eligibility checker", body: "Where your marks and test scores sit against each school's entry route.", ready: false },
-  { href: "/tools/cgpa-converter", title: "CGPA converter", body: "Indian percentage and CGPA against the ECTS and Swiss scales.", ready: false },
-  { href: "/tools/english-score", title: "English score converter", body: "IELTS, TOEFL and PTE side by side.", ready: false },
-  { href: "/tools/profile-evaluation", title: "Profile evaluation", body: "A few questions, then a shortlist that fits your profile.", ready: false },
-  { href: "/tools/compare", title: "Compare universities", body: "Up to three institutions in one table.", ready: false },
+  { href: "/tools/eligibility", title: "Eligibility checker", body: "Where your marks and test scores sit against each school's entry route.", ready: true },
+  { href: "/tools/cgpa-converter", title: "CGPA converter", body: "Indian percentage and CGPA against the ECTS and Swiss scales.", ready: true },
+  { href: "/tools/english-score", title: "English score converter", body: "IELTS, TOEFL and PTE side by side.", ready: true },
+  { href: "/tools/profile-evaluation", title: "Profile evaluation", body: "A few questions, then a shortlist that fits your profile.", ready: true },
+  { href: "/tools/compare", title: "Compare universities", body: "Up to three institutions in one table.", ready: true },
 ];
 
 export default function ToolsPage() {
@@ -53,7 +53,7 @@ export default function ToolsPage() {
       <section className="container-x py-14 lg:py-20">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 className="font-display text-2xl font-light italic text-navy sm:text-3xl">All tools</h2>
-          <p className="text-sm text-ink-muted">{ready} of {TOOLS.length} ready so far</p>
+          <p className="text-sm text-ink-muted">{ready} free tools, no sign-up</p>
         </div>
 
         <ul className="mt-8 divide-y divide-line border-y border-line">
@@ -74,8 +74,7 @@ export default function ToolsPage() {
         </ul>
 
         <p className="mt-8 max-w-2xl text-sm leading-relaxed text-ink-muted">
-          The tools marked in progress are being built. In the meantime a counsellor can answer the same
-          questions directly —{" "}
+          Prefer to talk it through? A counsellor can answer the same questions with you:{" "}
           <Link href="/contact" className="font-semibold text-navy underline decoration-brand decoration-2 underline-offset-4 hover:text-brand">
             book a free session
           </Link>.
