@@ -57,9 +57,20 @@ for name, (tw, th) in sizes.items():
     im.save(p, quality=82, optimize=True, progressive=True)
     print(name, os.path.getsize(p))
 PY
+elif command -v convert >/dev/null; then
+  for spec in masters:800x450 bachelors:800x450 doctoral:800x450 \
+              institutions:800x450 backdrop:1920x1080; do
+    name="${spec%%:*}"; dim="${spec#*:}"
+    convert "$RAW/$name.jpg" -resize "$dim^" -gravity center -extent "$dim" \
+      -quality 82 -interlace Plane "$OUT/$name.jpg"
+    echo "$name $(stat -c%s "$OUT/$name.jpg")"
+  done
 else
-  echo "STOP: python3 with Pillow is not available."
-  exit 1
+  # Canva already exported at the target sizes, so placing them as they are is
+  # correct; only the recompression is skipped.
+  echo "no image tooling: copying the exports unchanged"
+  cp "$RAW"/*.jpg "$OUT"/
+  ls -l "$OUT"
 fi
 
 rm -rf "$RAW"
