@@ -1,36 +1,40 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getAllCourses } from "@/lib/api";
 import CourseFinder from "@/components/CourseFinder";
+import PageIntro, { Stone } from "@/components/PageIntro";
 
 export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Find a Course",
   description:
-    "Search Swiss degree programmes by subject, level and city. Bachelor, Master, MBA and doctoral programmes for international students.",
+    "Search Swiss degree programmes by subject, level and language. Bachelor, Master, MBA and doctoral programmes for international students.",
 };
 
-export default async function CoursesPage({ searchParams }: { searchParams: { q?: string } }) {
+export default async function CoursesPage({ searchParams }: { searchParams: { q?: string; level?: string } }) {
   const courses = await getAllCourses();
 
   return (
     <>
-      <section className="bg-white">
-        <div className="container-x py-12 lg:py-14">
-          <span className="rule" />
-          <h1 className="mt-6 font-display text-4xl font-light italic leading-[1.05] text-navy sm:text-5xl">
-            Find your programme
-          </h1>
-          <p className="measure mt-5 text-[17px] leading-relaxed text-ink-muted">
-            {courses.length > 0 ? `${courses.length.toLocaleString()} Swiss programmes` : "Swiss programmes"},
-            filtered by level and language, with the tuition each one lists.
-          </p>
-        </div>
-      </section>
+      <PageIntro
+        label="Courses"
+        title="Find your programme"
+        aside={
+          <div className="flex flex-wrap gap-3 lg:justify-end">
+            <Link className="pill pill-line" href="/tools/profile-evaluation">Get a shortlist for your profile <i>→</i></Link>
+          </div>
+        }
+      >
+        <p>
+          {courses.length > 0 ? `${courses.length.toLocaleString()} Swiss programmes` : "Swiss programmes"}, filtered by
+          level and language, with the tuition each one lists.
+        </p>
+      </PageIntro>
 
-      <section className="container-x pb-16">
-        <CourseFinder courses={courses} initialQuery={searchParams.q ?? ""} />
-      </section>
+      <Stone>
+        <CourseFinder courses={courses} initialQuery={searchParams.q ?? ""} initialLevel={searchParams.level ?? "All"} />
+      </Stone>
     </>
   );
 }

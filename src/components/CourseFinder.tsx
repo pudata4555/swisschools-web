@@ -8,9 +8,9 @@ import { clean, normalizeLevel, tuitionLabel } from "@/lib/format";
 
 const PAGE_SIZE = 24;
 
-export default function CourseFinder({ courses, initialQuery = "" }: { courses: Course[]; initialQuery?: string }) {
+export default function CourseFinder({ courses, initialQuery = "", initialLevel = "All" }: { courses: Course[]; initialQuery?: string; initialLevel?: string }) {
   const [q, setQ] = useState(initialQuery);
-  const [level, setLevel] = useState("All");
+  const [level, setLevel] = useState(initialLevel || "All");
   const [language, setLanguage] = useState("All");
   const [page, setPage] = useState(1);
 

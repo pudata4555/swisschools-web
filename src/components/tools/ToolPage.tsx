@@ -58,7 +58,7 @@ export default function ToolPage({
         </section>
       )}
 
-      <section className="band" style={{ paddingTop: "3.5rem" }}>
+      <section style={{ padding: "3.5rem 0 4.5rem" }}>
         <div className="wrap" style={{ display: "grid", gap: "2.5rem" }}>
           <div className="rounded-2xl p-8" style={{ background: "#092759", color: "#fff" }}>
             <h2 className="font-display text-3xl font-light italic" style={{ color: "#fff" }}>Want a counsellor to check this with you?</h2>

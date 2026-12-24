@@ -1,58 +1,52 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageIntro, { NavyCta, Stone } from "@/components/PageIntro";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: "SwisSchools helps international students explore higher education in Switzerland with personalised, transparent guidance.",
+  description: "SwisSchools helps students from India and South Asia study in Switzerland, with free, Switzerland-only guidance from shortlist to arrival.",
 };
+
+const PRINCIPLES = [
+  { t: "Switzerland only", b: "We work on one country, so we know its universities, deadlines, cantons and visa rules in detail rather than in outline." },
+  { t: "Plain about costs", b: "Tuition, living costs and the proof of funds are set out in francs and rupees before you apply, not after." },
+  { t: "The whole journey", b: "Shortlist, applications, English tests, funding, the Type D visa and your first weeks: one counsellor follows it through." },
+  { t: "Free where it counts", b: "Your account, shortlist, applications and loan help cost nothing. Paid services are named as paid, up front." },
+];
 
 export default function AboutPage() {
   return (
     <>
-      <section className="border-b border-line bg-paper">
-        <div className="container-x py-14">
-          <h1 className="mt-3 text-4xl font-bold">Your trusted guide to studying in Switzerland</h1>
-        </div>
-      </section>
-      <section className="container-x grid gap-10 py-14 lg:grid-cols-2">
-        <div className="space-y-4 text-ink-muted">
-          <p>
-            Switzerland offers an exceptional combination of academic excellence, international
-            exposure, innovation and career-focused education. At SwisSchools, we help aspiring
-            students explore higher education opportunities that align with their qualifications,
-            interests and professional ambitions.
-          </p>
-          <p>
-            Our team provides personalised guidance throughout the study-abroad journey — from
-            identifying suitable universities and programmes to preparing applications,
-            understanding admission requirements, organising visa documentation and planning
-            your departure. We simplify each step.
-          </p>
-          <p>
-            We focus exclusively on Switzerland, so our guidance is specialised, current and
-            genuinely useful for international students, particularly from India and South Asia.
-          </p>
-        </div>
-        <div className="grid grid-cols-2 gap-4 h-fit">
-          {[
-            ["Switzerland-only", "Deep, specialised expertise rather than generic study-abroad advice."],
-            ["Transparent", "Clear costs, requirements and timelines — no surprises."],
-            ["End-to-end", "From shortlist to visa, we support the whole journey."],
-            ["Student-first", "Free counselling and honest recommendations."],
-          ].map(([t, b]) => (
-            <div key={t} className="panel p-5">
-              <h3 className="text-sm font-semibold">{t}</h3>
-              <p className="mt-2 text-xs text-ink-muted">{b}</p>
-            </div>
+      <PageIntro label="About SwisSchools" title="Your guide to studying in Switzerland">
+        <p>
+          Switzerland pairs world-class universities with low public tuition, English-taught Master&apos;s programmes and a
+          strong job market. It also has more rules than most destinations: entry routes that differ by school, a visa that
+          asks for proof of funds, and permits issued canton by canton.
+        </p>
+        <p>
+          SwisSchools exists to make that manageable for students from India and South Asia. We help you choose programmes
+          you can realistically get into, prepare applications that hold up, fund the year and arrive ready.
+        </p>
+      </PageIntro>
+
+      <Stone>
+        <h2 className="font-display text-3xl font-light italic text-navy">How we work</h2>
+        <ul className="mt-6 grid gap-5 sm:grid-cols-2" style={{ listStyle: "none", padding: 0 }}>
+          {PRINCIPLES.map((p) => (
+            <li key={p.t} className="rounded-2xl bg-white p-7" style={{ border: "1px solid #E8EEF6", borderTop: "3px solid var(--red)" }}>
+              <h3 className="font-display text-2xl font-light italic text-navy">{p.t}</h3>
+              <p className="mt-2.5 text-[14.5px] leading-relaxed text-ink-muted">{p.b}</p>
+            </li>
           ))}
+        </ul>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link className="pill pill-line" href="/students">The seven steps <i>→</i></Link>
+          <Link className="pill pill-line" href="/services">Our services <i>→</i></Link>
+          <Link className="pill pill-line" href="/universities">Universities we cover <i>→</i></Link>
         </div>
-      </section>
-      <section className="container-x pb-16">
-        <div className="rounded-2xl bg-brand p-8 text-center text-white">
-          <h2 className="text-2xl font-bold text-white">Let&apos;s plan your Swiss education</h2>
-          <Link href="/contact" className="btn bg-white text-brand hover:bg-white/90 mt-5">Book free counselling</Link>
-        </div>
-      </section>
+      </Stone>
+
+      <NavyCta title="Let's plan your Swiss education" body="A free session covers your shortlist, the entry requirements for your marks, your costs and the visa steps." href="/contact" cta="Book free counselling" />
     </>
   );
 }

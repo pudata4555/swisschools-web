@@ -4,41 +4,17 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
-import { SERVICES } from "@/lib/services";
 
 type Child = { href: string; label: string; note?: string };
 type NavItem = { label: string; href?: string; children?: Child[]; columns?: { heading: string; items: Child[] }[] };
 
-/** Three top-level menus. Students stays a page of its own and also opens a
- *  menu of the services, so the services are reachable from anywhere rather
- *  than only by landing on /students first. */
-const NAV: NavItem[] = [
+type Nav = NavItem & { also?: string[] };
+
+/** Students is a plain link: its page carries the services as a step-by-step
+ *  menu of its own, so the header no longer needs a dropdown for them. */
+const NAV: Nav[] = [
   { label: "Universities", href: "/universities" },
-  {
-    label: "Students",
-    href: "/students",
-    columns: [
-      {
-        heading: "Services",
-        items: SERVICES.map((s) => ({
-          href: `/services/${s.slug}`,
-          label: s.title,
-          note: s.tagline,
-        })),
-      },
-      {
-        heading: "Find and plan",
-        items: [
-          { href: "/students", label: "Studying in Switzerland", note: "The six steps, start to finish" },
-          { href: "/courses", label: "Course finder", note: "Filter by subject, level and budget" },
-          { href: "/scholarships", label: "Scholarships", note: "What exists and who can apply" },
-          { href: "/tools", label: "Tools", note: "Costs in CHF and INR, score converters" },
-          { href: "/guides", label: "Guides", note: "Visa, permits and working while studying" },
-          { href: "/services", label: "All services", note: "Everything we help with" },
-        ],
-      },
-    ],
-  },
+  { label: "Students", href: "/students", also: ["/services", "/scholarships", "/tools", "/courses", "/guides"] },
   {
     label: "Partners",
     children: [
@@ -66,8 +42,9 @@ function NavList({ dark }: { dark: boolean }) {
   const rest = dark ? "text-white/85 hover:text-white" : "text-ink-muted hover:text-navy";
   const on = dark ? "text-white" : "text-navy";
   const hasMenu = (item: NavItem) => Boolean(item.children || item.columns);
-  const isActive = (item: NavItem) =>
+  const isActive = (item: Nav) =>
     (item.href && pathname.startsWith(item.href)) ||
+    (item.also || []).some((p) => pathname.startsWith(p)) ||
     (item.children || []).some((c) => pathname.startsWith(c.href)) ||
     (item.columns || []).some((col) => col.items.some((c) => c.href !== "/students" && pathname.startsWith(c.href)));
 
