@@ -176,7 +176,9 @@
    the clip takes the whole viewport. svh keeps it honest on mobile, where the
    browser chrome comes and goes; vh is the fallback. */
 .hero-shell { position: relative; }
-.hero { position: sticky; top: 0; overflow: hidden; background: #EDEDEF; z-index: 0;
+/* Deep navy rather than light grey: this is what shows for the moment before
+   the poster paints, and the white logo and menu sit over it. */
+.hero { position: sticky; top: 0; overflow: hidden; background: #0B2142; z-index: 0;
   height: 100vh; height: 100svh; }
 /* A short neutral fade at the very top, so the white logo and menu stay
    readable over a bright frame. The clip itself is left untinted. */

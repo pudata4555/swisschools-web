@@ -106,7 +106,6 @@ export default async function HomePage() {
       {/* HERO — the clip stays put while the card rises over it */}
       <div className="hero-shell">
       <section className="hero">
-        <div className="ph ph-bg" aria-hidden="true"><span>Banner video</span></div>
         <HeroVideo className="hero-video" />
       </section>
 
