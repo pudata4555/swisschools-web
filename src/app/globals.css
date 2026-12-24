@@ -292,7 +292,11 @@
 
 /* The essentials — glass panels that stack */
 .glass-wrap { position: relative; padding: clamp(3rem,7vh,5rem) 0 clamp(5rem,14vh,9rem); background: var(--paper, #F6F6F7); }
-.glass-wrap .bg { display: none; }
+/* Photographic backdrop. The section is several screens tall, so the picture is
+   pinned to the viewport rather than stretched over the whole height. */
+.glass-wrap .bg { position: absolute; inset: 0; z-index: 0; }
+.glass-wrap .bg img { position: sticky; top: 0; display: block; width: 100%; height: 100vh; object-fit: cover; }
+.glass-wrap .bg .scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,26,61,.58), rgba(6,26,61,.74)); }
 .glass-wrap .wrap { position: relative; z-index: 2; }
 .glass { background: var(--light); border: 1px solid var(--rule); border-top: 3px solid var(--red);
   border-radius: 12px; padding: clamp(1.6rem,3.5vw,2.8rem); color: var(--dark); display: grid; gap: 1.6rem;
@@ -317,6 +321,7 @@
 .glass h3 { color: var(--dark); font-size: clamp(2.2rem,5vw,4rem); font-weight: 300; font-style: italic; font-family: var(--serif); line-height: 1; margin-top: 1.2rem; max-width: 11ch; letter-spacing: -.02em; }
 .glass-side { display: grid; gap: 1rem; }
 .glass-side .ph { border-radius: 10px; aspect-ratio: 16/9; }
+.glass-side img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 10px; }
 .glass-side a { font-size: 12.5px; color: var(--dark); border-bottom: 1px solid var(--red); padding-bottom: 3px; justify-self: start; }
 .glass-side p { font-size: 12.5px; color: var(--body); line-height: 1.6; }
 .brackets { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 11px; color: var(--body); letter-spacing: .03em; }

@@ -223,7 +223,9 @@ export default async function HomePage() {
       {/* THE ESSENTIALS */}
       <section className="glass-wrap" id="essentials">
         <div className="bg" aria-hidden="true">
-          <div className="ph ph-dark ph-bg"><span>Image — Swiss landscape backdrop</span></div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/media/essentials/backdrop.jpg" alt="" width={1920} height={1080} loading="lazy" />
+          <div className="scrim" />
         </div>
         <div className="wrap">
           <div className="glass">
@@ -232,7 +234,8 @@ export default async function HomePage() {
               <h3>{masters} Master&rsquo;s Programmes</h3>
             </div>
             <div className="glass-side">
-              <div className="ph" aria-hidden="true"><span>Image</span></div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/media/essentials/masters.jpg" alt="" width={800} height={450} loading="lazy" />
               <Link href="/courses?level=Masters">{t("home.essentials.masters.link")}</Link>
               <p>{t("home.essentials.masters.body")}</p>
               <div className="brackets"><span>( 1&ndash;2 years )</span><span>( 90&ndash;120 ECTS )</span></div>
@@ -245,7 +248,8 @@ export default async function HomePage() {
               <h3>{bachelors} Bachelor&rsquo;s Degrees</h3>
             </div>
             <div className="glass-side">
-              <div className="ph" aria-hidden="true"><span>Image</span></div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/media/essentials/bachelors.jpg" alt="" width={800} height={450} loading="lazy" />
               <Link href="/courses?level=Bachelor">{t("home.essentials.bachelors.link")}</Link>
               <p>{t("home.essentials.bachelors.body")}</p>
               <div className="brackets"><span>( 3 years )</span><span>( 180 ECTS )</span></div>
@@ -258,7 +262,8 @@ export default async function HomePage() {
               <h3>{doctoral} Doctoral Routes</h3>
             </div>
             <div className="glass-side">
-              <div className="ph" aria-hidden="true"><span>Image</span></div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/media/essentials/doctoral.jpg" alt="" width={800} height={450} loading="lazy" />
               <Link href="/courses?level=Doctorate">{t("home.essentials.doctoral.link")}</Link>
               <p>{t("home.essentials.doctoral.body")}</p>
               <div className="brackets"><span>( Doctorate )</span><span>( PhD )</span></div>
@@ -271,7 +276,8 @@ export default async function HomePage() {
               <h3>{institutionCount} Institutions</h3>
             </div>
             <div className="glass-side">
-              <div className="ph" aria-hidden="true"><span>Image</span></div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/media/essentials/institutions.jpg" alt="" width={800} height={450} loading="lazy" />
               <Link href="/universities">{t("home.essentials.institutions.link")}</Link>
               <p>{t("home.essentials.institutions.body")}</p>
               <div className="brackets"><span>( Public )</span><span>( Applied sciences )</span><span>( Hospitality )</span></div>
