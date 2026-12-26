@@ -378,7 +378,7 @@ model Enquiry {
   nextAction   String?   @db.VarChar(200)
   lostReason   String?   @db.VarChar(200)
   studentId    Int?
-  updatedAt    DateTime  @updatedAt
+  updatedAt    DateTime  @default(now()) @updatedAt
 
   owner   User? @relation("LeadOwner", fields: [ownerId], references: [id], onDelete: SetNull)
   student User? @relation("LeadStudent", fields: [studentId], references: [id], onDelete: SetNull)
