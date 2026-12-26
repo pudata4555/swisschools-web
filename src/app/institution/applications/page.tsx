@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import DocLink from "@/components/DocLink";
+import { kindLabel } from "@/lib/documents";
 import { portalApi } from "@/components/PortalShell";
 import { Cell, controlClass, Empty, ErrorNote, Loading, PageHead, Pager, StatusTag, Table } from "@/components/admin/ui";
 
@@ -85,7 +87,7 @@ export default function InstitutionApplications() {
             <div>
               <p className="text-[13px] font-semibold text-navy">Documents</p>
               {open.documents.length === 0 ? <p className="mt-1 text-[13px] text-ink-muted">None attached yet.</p> : (
-                <ul className="mt-1 space-y-1 text-[13.5px]">{open.documents.map((d) => <li key={d.id}>{d.kind}: {d.originalName} <StatusTag value={d.status} /></li>)}</ul>
+                <ul className="mt-1 space-y-1 text-[13.5px]">{open.documents.map((d) => <li key={d.id}>{kindLabel(d.kind)}: <DocLink id={d.id} name={d.originalName} /> <StatusTag value={d.status} /></li>)}</ul>
               )}
               <p className="mt-2 text-[12px] text-ink-muted">Ask SwisSchools for copies of any document you need to see.</p>
               <p className="mt-4 text-[13px] font-semibold text-navy">History</p>

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { assess, type Lang, type Profile } from "@/lib/eligibility";
+import { assess, DEFAULT_RULES, type Lang, type Profile, type Rules } from "@/lib/eligibility";
 import { TESTS, bandLabel, toIelts, type Test } from "@/lib/scores";
 import { Card, Chip, Label, Segmented, control } from "./ui";
 
@@ -13,7 +13,7 @@ const LANGS: { value: Lang; label: string }[] = [
   { value: "C1", label: "C1 or higher" },
 ];
 
-export default function EligibilityChecker() {
+export default function EligibilityChecker({ rules = DEFAULT_RULES }: { rules?: Rules }) {
   const [level, setLevel] = useState<Profile["level"]>("master");
   const [marksMode, setMarksMode] = useState<"percent" | "cgpa">("percent");
   const [marks, setMarks] = useState("72");
@@ -24,7 +24,7 @@ export default function EligibilityChecker() {
   const [german, setGerman] = useState<Lang>("none");
   const [french, setFrench] = useState<Lang>("none");
 
-  const pct = marksMode === "cgpa" ? parseFloat(marks) * 9.5 : parseFloat(marks);
+  const pct = marksMode === "cgpa" ? parseFloat(marks) * rules.cgpaFactor : parseFloat(marks);
   const ielts = test === "none" ? null : toIelts(test, parseFloat(score));
   const ready = Number.isFinite(pct) && pct > 0 && pct <= 100;
 
@@ -39,9 +39,9 @@ export default function EligibilityChecker() {
             uniYears: Number(uniYears) as 0 | 1 | 2,
             german,
             french,
-          })
+          }, rules)
         : [],
-    [ready, level, pct, ielts, degreeYears, uniYears, german, french]
+    [ready, level, pct, ielts, degreeYears, uniYears, german, french, rules]
   );
 
   return (
@@ -66,7 +66,7 @@ export default function EligibilityChecker() {
               </select>
             </Label>
           </div>
-          {marksMode === "cgpa" && ready && <p className="-mt-2 text-[12.5px] text-[#6B7A94]">Read as {pct.toFixed(1)}% (CGPA × 9.5).</p>}
+          {marksMode === "cgpa" && ready && <p className="-mt-2 text-[12.5px] text-[#6B7A94]">Read as {pct.toFixed(1)}% (CGPA × {rules.cgpaFactor}).</p>}
 
           {level === "master" ? (
             <Label text="Length of your Bachelor's">

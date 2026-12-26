@@ -8,6 +8,7 @@ import {
 import { passwordProblem } from '../password.js';
 import { sendMail } from '../mailer.js';
 import { notifyApplicationStatus } from '../notify.js';
+import { leadScope, routeLead } from '../lead-routing.js';
 
 const router = Router();
 router.use(requireAuth, requireRole(...STAFF));
@@ -20,6 +21,19 @@ const viaStudent = (req) => {
   const s = scope(req);
   return Object.keys(s).length ? { student: s } : {};
 };
+
+// Leads: admins see all; branch staff their branch's and their own.
+const leadWhere = (req, where = {}) => ({ AND: [where, leadScope(req.user)] });
+
+/** Whether this staff member may see the student or lead a message belongs to. */
+async function canReach(req, { studentId, enquiryId }) {
+  if (studentId) {
+    const sc = scope(req);
+    if (sc.id === -1) return false;
+    return Boolean(await prisma.user.findFirst({ where: { id: studentId, ...(sc.branchId ? { branchId: sc.branchId } : {}) }, select: { id: true } }));
+  }
+  return Boolean(await prisma.enquiry.findFirst({ where: leadWhere(req, { id: enquiryId }), select: { id: true } }));
+}
 
 const APPLICATION_STATUSES = [
   'DRAFT', 'SUBMITTED', 'UNDER_REVIEW', 'DOCUMENTS_REQUESTED', 'OFFER_RECEIVED',
@@ -42,7 +56,7 @@ router.get('/summary', async (req, res) => {
       prisma.application.groupBy({ by: ['status'], where: viaStudent(req), _count: { _all: true } }),
       prisma.document.count({ where: { status: 'PENDING', ...viaStudent(req) } }),
       prisma.serviceRequest.count({ where: { status: { in: ['OPEN', 'IN_PROGRESS'] }, ...viaStudent(req) } }),
-      prisma.enquiry.count({ where: { handled: false } }),
+      prisma.enquiry.count({ where: leadWhere(req, { handled: false }) }),
       prisma.application.findMany({
         where: viaStudent(req),
         orderBy: { updatedAt: 'desc' },
@@ -293,6 +307,7 @@ router.get('/documents', async (req, res) => {
         status: true, reviewNote: true, createdAt: true,
         student: { select: { id: true, fullName: true, email: true } },
         application: { select: { id: true, reference: true } },
+        uploadedBy: { select: { id: true, fullName: true, role: true } },
       },
     }),
   ]);
@@ -421,26 +436,26 @@ router.get('/reports', async (req, res) => {
     leadsByOwner, appsByCounsellor, staff,
     overdue, docsPending,
   ] = await Promise.all([
-    prisma.enquiry.groupBy({ by: ['stage'], where: { createdAt: window }, _count: { _all: true } }),
-    prisma.enquiry.groupBy({ by: ['source'], where: { createdAt: window }, _count: { _all: true } }),
-    prisma.enquiry.count({ where: { createdAt: window } }),
-    prisma.enquiry.count({ where: { createdAt: window, stage: 'WON' } }),
-    prisma.enquiry.count({ where: { createdAt: window, stage: 'LOST' } }),
+    prisma.enquiry.groupBy({ by: ['stage'], where: leadWhere(req, { createdAt: window }), _count: { _all: true } }),
+    prisma.enquiry.groupBy({ by: ['source'], where: leadWhere(req, { createdAt: window }), _count: { _all: true } }),
+    prisma.enquiry.count({ where: leadWhere(req, { createdAt: window }) }),
+    prisma.enquiry.count({ where: leadWhere(req, { createdAt: window, stage: 'WON' }) }),
+    prisma.enquiry.count({ where: leadWhere(req, { createdAt: window, stage: 'LOST' }) }),
     prisma.application.groupBy({ by: ['status'], where: { createdAt: window }, _count: { _all: true } }),
     prisma.application.count({ where: { createdAt: window } }),
     prisma.user.count({ where: { role: 'STUDENT', createdAt: window } }),
-    prisma.enquiry.groupBy({ by: ['ownerId'], where: { stage: { in: OPEN_STAGES } }, _count: { _all: true } }),
+    prisma.enquiry.groupBy({ by: ['ownerId'], where: leadWhere(req, { stage: { in: OPEN_STAGES } }), _count: { _all: true } }),
     prisma.application.groupBy({
       by: ['counsellorId'],
       where: { status: { notIn: ['ENROLLED', 'REJECTED', 'WITHDRAWN'] } },
       _count: { _all: true },
     }),
     prisma.user.findMany({
-      where: { role: { in: ['COUNSELLOR', 'ADMIN'] }, active: true },
+      where: { role: { in: STAFF }, active: true, ...(isAdmin(req.user) ? {} : scope(req)) },
       select: { id: true, fullName: true },
       orderBy: { fullName: 'asc' },
     }),
-    prisma.enquiry.count({ where: { stage: { in: OPEN_STAGES }, nextActionAt: { lte: new Date() } } }),
+    prisma.enquiry.count({ where: leadWhere(req, { stage: { in: OPEN_STAGES }, nextActionAt: { lte: new Date() } }) }),
     prisma.document.count({ where: { status: 'PENDING' } }),
   ]);
 
@@ -511,6 +526,7 @@ router.get('/messages', async (req, res) => {
   const studentId = Number(req.query.studentId) || null;
   const enquiryId = Number(req.query.enquiryId) || null;
   if (!studentId && !enquiryId) return res.status(400).json({ error: 'Pass a student or a lead.' });
+  if (!(await canReach(req, { studentId, enquiryId }))) return res.status(404).json({ error: 'That person was not found.' });
 
   const messages = await prisma.message.findMany({
     where: studentId ? { studentId } : { enquiryId },
@@ -536,6 +552,7 @@ router.post('/messages', async (req, res) => {
 
   if (!studentId && !enquiryId) return res.status(400).json({ error: 'Pass a student or a lead.' });
   if (!text) return res.status(400).json({ error: 'The message cannot be empty.' });
+  if (!(await canReach(req, { studentId, enquiryId }))) return res.status(404).json({ error: 'That person was not found.' });
 
   const person = studentId
     ? await prisma.user.findUnique({ where: { id: studentId }, select: { id: true, fullName: true, email: true } })
@@ -636,7 +653,7 @@ router.patch('/templates/:id', adminOnly, async (req, res) => {
 // emails and roles; a counsellor still needs to hand a lead to a colleague.
 router.get('/counsellors', async (req, res) => {
   const people = await prisma.user.findMany({
-    where: { role: { in: STAFF }, active: true, ...(req.user.role === 'BRANCH_MANAGER' && req.user.branchId ? { branchId: req.user.branchId } : {}) },
+    where: { role: { in: STAFF }, active: true, ...(!isAdmin(req.user) && req.user.branchId ? { branchId: req.user.branchId } : {}) },
     orderBy: { fullName: 'asc' },
     select: { id: true, fullName: true },
   });
@@ -647,10 +664,11 @@ const LEAD_STAGES = ['NEW', 'CONTACTED', 'QUALIFIED', 'COUNSELLING', 'APPLYING',
 const OPEN_STAGES = ['NEW', 'CONTACTED', 'QUALIFIED', 'COUNSELLING', 'APPLYING'];
 
 const leadCard = {
-  id: true, name: true, email: true, phone: true, country: true, message: true,
+  id: true, name: true, email: true, phone: true, country: true, city: true, message: true,
   source: true, handled: true, stage: true, nextActionAt: true, nextAction: true,
   lostReason: true, createdAt: true, updatedAt: true,
   owner: { select: { id: true, fullName: true } },
+  branch: { select: { id: true, name: true } },
   student: { select: { id: true, fullName: true, email: true } },
 };
 
@@ -669,6 +687,8 @@ router.get('/enquiries', async (req, res) => {
   else if (req.query.ownerId) where.ownerId = Number(req.query.ownerId) || 0;
 
   if (req.query.due === '1') where.nextActionAt = { lte: new Date() };
+  if (req.query.branchId === 'none') where.branchId = null;
+  else if (req.query.branchId) where.branchId = Number(req.query.branchId) || 0;
 
   const q = trimmed(req.query.q);
   if (q) {
@@ -679,10 +699,11 @@ router.get('/enquiries', async (req, res) => {
     ];
   }
 
+  const scoped = leadWhere(req, where);
   const [total, items, byStage] = await Promise.all([
-    prisma.enquiry.count({ where }),
+    prisma.enquiry.count({ where: scoped }),
     prisma.enquiry.findMany({
-      where,
+      where: scoped,
       // Oldest next action first: what is overdue should surface, and a lead
       // with no date set should not bury one that has one.
       orderBy: [{ nextActionAt: { sort: 'asc', nulls: 'last' } }, { createdAt: 'desc' }],
@@ -690,7 +711,7 @@ router.get('/enquiries', async (req, res) => {
       take,
       select: leadCard,
     }),
-    prisma.enquiry.groupBy({ by: ['stage'], _count: { _all: true } }),
+    prisma.enquiry.groupBy({ by: ['stage'], where: leadWhere(req), _count: { _all: true } }),
   ]);
 
   const counts = Object.fromEntries(LEAD_STAGES.map((st) => [st, 0]));
@@ -699,11 +720,31 @@ router.get('/enquiries', async (req, res) => {
   res.json({ items, counts, meta: { total, page, perPage } });
 });
 
+// POST /api/admin/enquiries/route
+// Runs the branch routing over open leads that have no branch yet: the ones
+// that came in before branches were set up, or before their area was listed.
+router.post('/enquiries/route', adminOnly, async (_req, res) => {
+  const leads = await prisma.enquiry.findMany({
+    where: { branchId: null, stage: { in: OPEN_STAGES } },
+    select: { id: true },
+    orderBy: { createdAt: 'asc' },
+    take: 2000,
+  });
+  let routed = 0;
+  let assigned = 0;
+  for (const { id } of leads) {
+    const { branch, owner } = await routeLead(id);
+    if (branch) routed += 1;
+    if (owner) assigned += 1;
+  }
+  res.json({ checked: leads.length, routed, assigned });
+});
+
 // GET /api/admin/enquiries/:id
 router.get('/enquiries/:id', async (req, res) => {
   const id = Number(req.params.id) || 0;
-  const lead = await prisma.enquiry.findUnique({
-    where: { id },
+  const lead = await prisma.enquiry.findFirst({
+    where: leadWhere(req, { id }),
     select: {
       ...leadCard,
       events: {
@@ -724,9 +765,9 @@ router.get('/enquiries/:id', async (req, res) => {
 // writes an event, so the next person to open it can see what was done.
 router.patch('/enquiries/:id', async (req, res) => {
   const id = Number(req.params.id) || 0;
-  const before = await prisma.enquiry.findUnique({
-    where: { id },
-    select: { id: true, stage: true, ownerId: true, owner: { select: { fullName: true } } },
+  const before = await prisma.enquiry.findFirst({
+    where: leadWhere(req, { id }),
+    select: { id: true, stage: true, ownerId: true, branchId: true, owner: { select: { fullName: true } }, branch: { select: { name: true } } },
   });
   if (!before) return res.status(404).json({ error: 'Lead not found.' });
 
@@ -747,16 +788,31 @@ router.patch('/enquiries/:id', async (req, res) => {
   if (body.ownerId !== undefined) {
     const ownerId = body.ownerId === null || body.ownerId === '' ? null : Number(body.ownerId) || 0;
     if (ownerId !== null) {
+      // Branch staff hand leads within their branch; admins to anyone on staff.
       const owner = await prisma.user.findFirst({
-        where: { id: ownerId, role: { in: ['COUNSELLOR', 'ADMIN'] }, active: true },
+        where: {
+          id: ownerId, role: { in: STAFF }, active: true,
+          ...(isAdmin(req.user) || ownerId === req.user.id ? {} : { branchId: req.user.branchId ?? -1 }),
+        },
         select: { id: true, fullName: true },
       });
-      if (!owner) return res.status(400).json({ error: 'That counsellor was not found.' });
+      if (!owner) return res.status(400).json({ error: 'That counsellor was not found in your branch.' });
       if (ownerId !== before.ownerId) events.push({ kind: 'assigned', detail: `to ${owner.fullName}` });
     } else if (before.ownerId !== null) {
       events.push({ kind: 'assigned', detail: 'unassigned' });
     }
     data.ownerId = ownerId;
+  }
+
+  if (body.branchId !== undefined) {
+    if (!isAdmin(req.user)) return res.status(403).json({ error: 'Only an admin can move a lead to another branch.' });
+    const branchId = body.branchId === null || body.branchId === '' ? null : Number(body.branchId) || 0;
+    if (branchId !== before.branchId) {
+      const branch = branchId ? await prisma.branch.findUnique({ where: { id: branchId }, select: { name: true } }) : null;
+      if (branchId && !branch) return res.status(400).json({ error: 'That branch was not found.' });
+      data.branchId = branchId;
+      events.push({ kind: 'routed', detail: branch ? `Moved to ${branch.name}.` : 'Removed from its branch.' });
+    }
   }
 
   if (body.nextActionAt !== undefined) {

@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { prisma } from '../prisma.js';
 import { pageArgs, trimmed } from '../middleware.js';
 import { notifyNewLead } from '../notify.js';
+import { routeLead } from '../lead-routing.js';
 import { withFee } from '../fees.js';
 import { fixName } from '../names.js';
 
@@ -146,7 +147,7 @@ router.get('/programmes/:slug', async (req, res) => {
   res.json({ programme: { ...withFee(programme, programme.details), name: fixName(programme.name) } });
 });
 
-// POST /api/enquiries  { name, email, phone?, country?, message?, source? }
+// POST /api/enquiries  { name, email, phone?, country?, city?, message?, source? }
 router.post('/enquiries', async (req, res) => {
   const name = trimmed(req.body?.name, 120);
   const email = String(req.body?.email || '').trim().toLowerCase();
@@ -167,6 +168,7 @@ router.post('/enquiries', async (req, res) => {
       email,
       phone: trimmed(req.body?.phone, 40),
       country: trimmed(req.body?.country, 80),
+      city: trimmed(req.body?.city, 80),
       message: trimmed(req.body?.message, 4000),
       source,
     },
@@ -174,7 +176,10 @@ router.post('/enquiries', async (req, res) => {
   });
   // Answer the student straight away; telling the team can take its time.
   res.status(201).json({ ok: true, message: 'Thank you. A counsellor will contact you shortly.' });
-  void notifyNewLead({ enquiryId: enquiry.id });
+  // Route it to a branch (and a counsellor) first, so the email goes to them.
+  void routeLead(enquiry.id)
+    .catch((err) => console.error('[routing]', err?.message || err))
+    .then(() => notifyNewLead({ enquiryId: enquiry.id }));
 });
 
 

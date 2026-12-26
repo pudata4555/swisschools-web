@@ -42,10 +42,13 @@ function dueState(when: string | null) {
 export default function LeadCard({
   lead,
   staff,
+  branches = [],
   onChanged,
 }: {
   lead: Enquiry;
   staff: Person[];
+  /** Given to admins only: they can move a lead between branches. */
+  branches?: { id: number; name: string }[];
   onChanged: () => void;
 }) {
   const [open, setOpen] = useState(false);
@@ -106,7 +109,8 @@ export default function LeadCard({
                 {lead.phone}
               </a>
             )}
-            {lead.country && <span>{lead.country}</span>}
+            {(lead.city || lead.country) && <span>{[lead.city, lead.country].filter(Boolean).join(", ")}</span>}
+            <span className={lead.branch ? "text-navy" : ""}>{lead.branch ? lead.branch.name : "No branch"}</span>
             <span>via {lead.source}</span>
             <span>{formatDate(lead.createdAt)}</span>
           </p>
@@ -145,6 +149,20 @@ export default function LeadCard({
               </option>
             ))}
           </select>
+          {branches.length > 0 && (
+            <select
+              value={lead.branch?.id ?? ""}
+              disabled={busy}
+              onChange={(e) => patch({ branchId: e.target.value === "" ? null : e.target.value })}
+              className={`${controlClass} text-[13px]`}
+              aria-label="Branch"
+            >
+              <option value="">No branch</option>
+              {branches.map((b) => (
+                <option key={b.id} value={String(b.id)}>{b.name}</option>
+              ))}
+            </select>
+          )}
           <button type="button" onClick={toggle} className="btn-ghost border border-line text-[13px]">
             {open ? "Close" : "Open"}
           </button>

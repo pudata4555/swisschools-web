@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { ToolProgramme } from "@/lib/api";
-import { assess } from "@/lib/eligibility";
+import { assess, DEFAULT_RULES, type Rules } from "@/lib/eligibility";
 import { TESTS, bandLabel, toIelts, type Test } from "@/lib/scores";
 import { apiFetch, ApiError } from "@/lib/auth-client";
 import { Card, Chip, Label, Segmented, control } from "./ui";
@@ -32,7 +32,7 @@ const STEPS = ["Level", "Subject", "Language", "Budget", "Marks", "English", "In
 
 const chf = (n: number) => `CHF ${n.toLocaleString("en-CH")}`;
 
-export default function ProfileQuiz({ programmes }: { programmes: ToolProgramme[] }) {
+export default function ProfileQuiz({ programmes, rules = DEFAULT_RULES }: { programmes: ToolProgramme[]; rules?: Rules }) {
   const [a, setA] = useState<Answers>(START);
   const [step, setStep] = useState(0);
   const set = <K extends keyof Answers>(k: K, v: Answers[K]) => setA((x) => ({ ...x, [k]: v }));
@@ -72,8 +72,8 @@ export default function ProfileQuiz({ programmes }: { programmes: ToolProgramme[
       uniYears: 0,
       german: a.language === "german" ? "B2" : "none",
       french: a.language === "french" ? "B2" : "none",
-    });
-  }, [done, pct, ielts, a.level, a.language]);
+    }, rules);
+  }, [done, pct, ielts, a.level, a.language, rules]);
 
   const canNext =
     (STEPS[step] === "Marks" && Number.isFinite(pct) && pct > 0 && pct <= 100) ||
@@ -183,7 +183,7 @@ export default function ProfileQuiz({ programmes }: { programmes: ToolProgramme[
           </Q>
         )}
         {name === "Marks" && (
-          <Q title={a.level === "Bachelor" ? "Your Class XII marks, as a percentage" : "Your Bachelor's marks, as a percentage"} hint="With a CGPA out of 10, multiply by 9.5.">
+          <Q title={a.level === "Bachelor" ? "Your Class XII marks, as a percentage" : "Your Bachelor's marks, as a percentage"} hint={`With a CGPA out of 10, multiply by ${rules.cgpaFactor}.`}>
             <div className="max-w-[220px]">
               <input autoFocus type="number" inputMode="decimal" min={0} max={100} value={a.marks} onChange={(e) => set("marks", e.target.value)} className={control} aria-label="Marks as a percentage" />
             </div>
@@ -234,7 +234,7 @@ function Q({ title, hint, children }: { title: string; hint?: string; children: 
 }
 
 function LeadForm({ answers, pct, ielts, matches }: { answers: Answers; pct: number; ielts: number | null; matches: ToolProgramme[] }) {
-  const [f, setF] = useState({ name: "", email: "", phone: "" });
+  const [f, setF] = useState({ name: "", email: "", phone: "", city: "" });
   const [sent, setSent] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -276,12 +276,13 @@ function LeadForm({ answers, pct, ielts, matches }: { answers: Answers; pct: num
     <Card>
       <h2 className="font-display text-2xl font-light italic text-navy">Get this reviewed by a counsellor, free</h2>
       <p className="mt-2 max-w-xl text-[14px] text-[#4A5A78]">We&apos;ll send your answers and shortlist with your request, so you don&apos;t have to explain it all again.</p>
-      <form onSubmit={submit} className="mt-5 grid gap-4 sm:grid-cols-3" noValidate>
+      <form onSubmit={submit} className="mt-5 grid gap-4 sm:grid-cols-2" noValidate>
         <Label text="Full name"><input required autoComplete="name" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} className={control} /></Label>
         <Label text="Email"><input required type="email" autoComplete="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} className={control} /></Label>
         <Label text="Phone or WhatsApp"><input type="tel" autoComplete="tel" placeholder="+91 ..." value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} className={control} /></Label>
-        {error && <p className="text-[13px] text-[#9B0A12] sm:col-span-3" role="alert">{error}</p>}
-        <div className="sm:col-span-3">
+        <Label text="City"><input autoComplete="address-level2" placeholder="e.g. Pune" value={f.city} onChange={(e) => setF({ ...f, city: e.target.value })} className={control} /></Label>
+        {error && <p className="text-[13px] text-[#9B0A12] sm:col-span-2" role="alert">{error}</p>}
+        <div className="sm:col-span-2">
           <button type="submit" disabled={busy} className="pill pill-dark disabled:opacity-50">{busy ? "Sending…" : "Request a review"} <i>→</i></button>
         </div>
       </form>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import DocLink from "@/components/DocLink";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { adminApi, formatDate } from "@/lib/admin-api";
@@ -125,7 +126,7 @@ export default function StudentDetailPage() {
           <Table head={["File", "Kind", "Status", "Uploaded", ""]}>
             {student.documents.map((d) => (
               <tr key={d.id}>
-                <Cell>{d.originalName}</Cell>
+                <Cell><DocLink id={d.id} name={d.originalName} /></Cell>
                 <Cell className="text-ink-muted">{d.kind}</Cell>
                 <Cell><StatusTag value={d.status} /></Cell>
                 <Cell className="whitespace-nowrap text-ink-muted">{formatDate(d.createdAt)}</Cell>

@@ -75,7 +75,7 @@ async function staffFor(counsellorId) {
     if (one?.email) return [one];
   }
   return prisma.user.findMany({
-    where: { role: 'ADMIN', active: true },
+    where: { role: { in: ['SUPER_ADMIN', 'ADMIN'] }, active: true },
     select: { email: true, fullName: true },
   });
 }
@@ -128,17 +128,22 @@ export async function notifyDocumentUploaded({ documentId }) {
       where: { id: documentId },
       select: {
         id: true, kind: true, originalName: true,
-        student: { select: { id: true, fullName: true } },
+        student: { select: { id: true, fullName: true, email: true } },
         application: { select: { reference: true, counsellorId: true } },
+        uploadedBy: { select: { fullName: true, role: true, agency: { select: { name: true } } } },
       },
     });
     if (!doc) return;
+    // The role check's temporary accounts: nobody needs an email about those.
+    if (doc.student.email?.endsWith('@test.invalid')) return;
 
     const staff = await staffFor(doc.application?.counsellorId);
     if (!staff.length) return;
 
     const text = [
-      `${doc.student.fullName} has sent a document.`,
+      doc.uploadedBy?.role === 'PARTNER'
+        ? `${doc.uploadedBy.fullName}${doc.uploadedBy.agency ? ` (${doc.uploadedBy.agency.name})` : ''} has sent a document for ${doc.student.fullName}.`
+        : `${doc.student.fullName} has sent a document.`,
       '',
       `Type: ${doc.kind}`,
       `File: ${doc.originalName}`,
@@ -162,19 +167,32 @@ export async function notifyDocumentUploaded({ documentId }) {
   }
 }
 
-/** A new enquiry came in. Tell the admins so it does not sit unseen. */
+/**
+ * A new enquiry came in. Tell whoever it was routed to (the counsellor and the
+ * branch's managers) and the admins, so it does not sit unseen.
+ */
 export async function notifyNewLead({ enquiryId }) {
   try {
     const lead = await prisma.enquiry.findUnique({
       where: { id: enquiryId },
-      select: { id: true, name: true, email: true, phone: true, country: true, source: true, message: true },
+      select: {
+        id: true, name: true, email: true, phone: true, country: true, city: true, source: true, message: true,
+        branchId: true, branch: { select: { name: true } }, owner: { select: { email: true, fullName: true, active: true } },
+      },
     });
     if (!lead) return;
 
-    const admins = await prisma.user.findMany({
-      where: { role: 'ADMIN', active: true },
+    const people = await prisma.user.findMany({
+      where: {
+        active: true,
+        OR: [
+          { role: { in: ['SUPER_ADMIN', 'ADMIN'] } },
+          ...(lead.branchId ? [{ role: 'BRANCH_MANAGER', branchId: lead.branchId }] : []),
+        ],
+      },
       select: { email: true },
     });
+    const admins = [...new Set([...(lead.owner?.active ? [lead.owner.email] : []), ...people.map((p) => p.email)])].map((email) => ({ email }));
     if (!admins.length) return;
 
     const text = [
@@ -182,7 +200,9 @@ export async function notifyNewLead({ enquiryId }) {
       '',
       `Email: ${lead.email}`,
       lead.phone ? `Phone: ${lead.phone}` : null,
-      lead.country ? `Country: ${lead.country}` : null,
+      lead.city || lead.country ? `From: ${[lead.city, lead.country].filter(Boolean).join(', ')}` : null,
+      lead.branch ? `Branch: ${lead.branch.name}` : 'Branch: none matched',
+      lead.owner ? `Counsellor: ${lead.owner.fullName}` : 'Counsellor: not assigned yet',
       `Came in via: ${lead.source}`,
       lead.message ? `\n${lead.message}` : null,
       '',

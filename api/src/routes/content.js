@@ -14,8 +14,15 @@ const slugify = (s) =>
 const COLLECTIONS = {
   branches: {
     model: 'branch', order: [{ name: 'asc' }], title: 'name',
-    fields: { name: ['s', 120, true], region: ['s', 120], description: ['t'], active: ['b'] },
-    count: { users: true },
+    fields: {
+      name: ['s', 120, true], region: ['s', 120], description: ['t'],
+      areas: ['t', 5000], isDefault: ['b'], autoAssign: ['b'], active: ['b'],
+    },
+    count: { users: true, leads: true },
+    // Only one branch can catch the enquiries no other branch matches.
+    afterSave: async (item) => {
+      if (item.isDefault) await prisma.branch.updateMany({ where: { id: { not: item.id }, isDefault: true }, data: { isDefault: false } });
+    },
   },
   agencies: {
     model: 'partnerAgency', order: [{ name: 'asc' }], title: 'name', slug: true,
@@ -135,6 +142,7 @@ adminContent.post('/:collection', async (req, res) => {
   if (col.model === 'blog' && data.published && !data.publishedAt) data.publishedAt = new Date();
   try {
     const item = await prisma[col.model].create({ data });
+    if (col.afterSave) await col.afterSave(item);
     res.status(201).json({ item });
   } catch (e) {
     if (e.code === 'P2002') return res.status(409).json({ error: 'An item with that name already exists.' });
@@ -154,6 +162,7 @@ adminContent.patch('/:collection/:id', async (req, res) => {
   if (col.model === 'blog' && data.published && !current.publishedAt && !data.publishedAt) data.publishedAt = new Date();
   try {
     const item = await prisma[col.model].update({ where: { id }, data });
+    if (col.afterSave) await col.afterSave(item);
     res.json({ item });
   } catch (e) {
     if (e.code === 'P2002') return res.status(409).json({ error: 'An item with that name already exists.' });

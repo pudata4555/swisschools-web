@@ -5,6 +5,7 @@
 import 'dotenv/config';
 import { prisma } from '../prisma.js';
 import { signToken } from '../middleware.js';
+import { routeLead } from '../lead-routing.js';
 
 const BASE = `http://127.0.0.1:${process.env.PORT || 4300}`;
 const stamp = Date.now().toString(36);
@@ -21,6 +22,17 @@ const call = async (user, method, path, body) => {
   try { data = await r.json(); } catch { /* empty */ }
   return { status: r.status, data };
 };
+const upload = async (user, path, kind) => {
+  const form = new FormData();
+  form.append('kind', kind);
+  form.append('file', new Blob(['%PDF-1.4\n% role check\n'], { type: 'application/pdf' }), 'zz-role-check.pdf');
+  const r = await fetch(BASE + path, { method: 'POST', headers: { Authorization: `Bearer ${signToken(user)}` }, body: form });
+  let data = null;
+  try { data = await r.json(); } catch { /* empty */ }
+  return { status: r.status, data };
+};
+const fileStatus = async (user, id) =>
+  (await fetch(`${BASE}/api/documents/${id}/file`, { headers: { Authorization: `Bearer ${signToken(user)}` } })).status;
 const check = (label, ok, detail = '') => {
   if (!ok) fails += 1;
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${label}${detail ? `  (${detail})` : ''}`);
@@ -103,7 +115,39 @@ try {
     check('institution: sees the application to its programme', Boolean(mine));
     const dec = await call(ins, 'PATCH', `/api/institution/applications/${pa.data.application.id}`, { status: 'UNDER_REVIEW', message: 'Role check' });
     check('institution: records a decision', dec.status === 200 && dec.data.application.status === 'UNDER_REVIEW');
+
+    // Documents sent by the partner
+    const up = await upload(par, `/api/partner/students/${ps.data.student.id}/documents`, 'PASSPORT');
+    check('partner: uploads a document for their student', up.status === 201 && up.data?.document?.uploadedBy?.id === par.id, `status ${up.status}`);
+    const docId = up.data?.document?.id;
+    check('partner: cannot upload for another student', (await upload(par, `/api/partner/students/${stuOut.id}/documents`, 'PASSPORT')).status === 404);
+    if (docId) {
+      check('partner: opens it', (await fileStatus(par, docId)) === 200);
+      check('admin: opens it', (await fileStatus(adm, docId)) === 200);
+      check('institution: opens it (student applied there)', (await fileStatus(ins, docId)) === 200);
+      check('another student: refused', (await fileStatus(stuOut, docId)) === 403);
+      check('counsellor of another branch: refused', (await fileStatus(cns, docId)) === 403);
+      const det = await call(ins, 'GET', `/api/institution/applications/${pa.data.application.id}`);
+      check('institution: sees it on the application', det.data?.application?.documents?.some((d) => d.id === docId));
+      check('institution: cannot remove it', (await call(ins, 'DELETE', `/api/documents/${docId}`)).status === 403);
+      check('partner: removes it while pending', (await call(par, 'DELETE', `/api/documents/${docId}`)).status === 200);
+    }
   }
+
+  // Leads: routed by city to the branch, given to its counsellor, seen by branch staff only
+  await prisma.branch.update({ where: { id: branch.id }, data: { areas: `Zztestville${stamp}`, autoAssign: true } });
+  const lead = await prisma.enquiry.create({ data: { name: 'ZZ Lead', email: `zz-lead-${stamp}@test.invalid`, source: 'contact', city: `zztestville${stamp}, Somewhere`, country: 'India' } });
+  const routed = await routeLead(lead.id);
+  check('routing: lead goes to the branch listing its city', routed.branch?.id === branch.id);
+  check('routing: and to the branch counsellor', routed.owner?.id === cns.id);
+  check('branch manager: sees the branch lead', (await call(mgr, 'GET', `/api/admin/enquiries/${lead.id}`)).status === 200);
+  check('admin: sees the branch lead', (await call(adm, 'GET', `/api/admin/enquiries/${lead.id}`)).status === 200);
+  const stray = await prisma.enquiry.create({ data: { name: 'ZZ Stray', email: `zz-stray-${stamp}@test.invalid`, source: 'contact' } });
+  check('branch manager: lead outside the branch refused', (await call(mgr, 'GET', `/api/admin/enquiries/${stray.id}`)).status === 404);
+  const mList = await call(mgr, 'GET', '/api/admin/enquiries?perPage=100');
+  check('branch manager: lead list is the branch only', mList.status === 200 && mList.data.items.every((l) => l.branch?.id === branch.id || l.owner?.id === mgr.id));
+  check('counsellor: cannot hand a lead outside the branch', (await call(cns, 'PATCH', `/api/admin/enquiries/${lead.id}`, { ownerId: adm.id })).status === 400);
+  check('counsellor: cannot move a lead to another branch', (await call(cns, 'PATCH', `/api/admin/enquiries/${lead.id}`, { branchId: null })).status === 403);
   check('institution: partner portal refused', (await call(ins, 'GET', '/api/partner/summary')).status === 403);
   const ie = await call(ins, 'POST', '/api/institution/edits', { entity: 'UNIVERSITY', data: { ranking: 'Role check' } });
   check('institution: proposes a page change', ie.status === 201);
@@ -115,6 +159,7 @@ try {
   check('admin: rejects it (nothing published)', rj.status === 200);
 } finally {
   // Clean up everything this run created.
+  await prisma.enquiry.deleteMany({ where: { email: { endsWith: `${stamp}@test.invalid` } } });
   await prisma.contentEdit.deleteMany({ where: { OR: [{ id: { in: made.edits } }, { submittedById: { in: made.users } }] } });
   await prisma.application.deleteMany({ where: { studentId: { in: made.users } } });
   await prisma.user.deleteMany({ where: { id: { in: made.users } } });

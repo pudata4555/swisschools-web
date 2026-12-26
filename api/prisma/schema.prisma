@@ -26,11 +26,19 @@ model Branch {
   name        String   @unique @db.VarChar(120)
   region      String?  @db.VarChar(120)
   description String?  @db.Text
+  // New enquiries from these places come to this branch: one city, state or
+  // country per line, matched against the city and country the student gives.
+  areas       String?  @db.Text
+  // Enquiries that match no branch's areas come here.
+  isDefault   Boolean  @default(false)
+  // Hand each new enquiry to the branch counsellor with the fewest open leads.
+  autoAssign  Boolean  @default(true)
   active      Boolean  @default(true)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
   users User[]
+  leads Enquiry[]
 }
 
 // A recruitment agency. Its agents log in as PARTNER; the students they register carry the agency too.
@@ -76,6 +84,7 @@ model User {
   assignedApplications Application[]      @relation("CounsellorApplications")
   documents            Document[]         @relation("StudentDocuments")
   reviewedDocuments    Document[]         @relation("DocumentReviewer")
+  uploadedDocuments    Document[]         @relation("DocumentUploader")
   tasks                Task[]             @relation("StudentTasks")
   createdTasks         Task[]             @relation("TaskAuthor")
   serviceRequests      ServiceRequest[]   @relation("StudentServiceRequests")
@@ -281,9 +290,12 @@ model Document {
   reviewNote    String?        @db.VarChar(500)
   reviewedById  Int?
   reviewedAt    DateTime?
+  // Who sent it, when it was not the student (a partner agent or staff).
+  uploadedById  Int?
   createdAt     DateTime       @default(now())
 
   student     User         @relation("StudentDocuments", fields: [studentId], references: [id], onDelete: Cascade)
+  uploadedBy  User?        @relation("DocumentUploader", fields: [uploadedById], references: [id], onDelete: SetNull)
   reviewedBy  User?        @relation("DocumentReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
   application Application? @relation(fields: [applicationId], references: [id], onDelete: SetNull)
 
@@ -364,6 +376,7 @@ model Enquiry {
   email     String   @db.VarChar(191)
   phone     String?  @db.VarChar(40)
   country   String?  @db.VarChar(80)
+  city      String?  @db.VarChar(80)
   message   String?  @db.Text
   source    String   @db.VarChar(40) // contact, callback, counselling
   handled   Boolean  @default(false)
@@ -378,8 +391,10 @@ model Enquiry {
   nextAction   String?   @db.VarChar(200)
   lostReason   String?   @db.VarChar(200)
   studentId    Int?
+  branchId     Int?
   updatedAt    DateTime  @default(now()) @updatedAt
 
+  branch  Branch? @relation(fields: [branchId], references: [id], onDelete: SetNull)
   owner   User? @relation("LeadOwner", fields: [ownerId], references: [id], onDelete: SetNull)
   student User? @relation("LeadStudent", fields: [studentId], references: [id], onDelete: SetNull)
 
@@ -390,6 +405,7 @@ model Enquiry {
   @@index([stage])
   @@index([ownerId])
   @@index([nextActionAt])
+  @@index([branchId])
 }
 
 /// Everything that has happened to a lead, so a counsellor picking it up can

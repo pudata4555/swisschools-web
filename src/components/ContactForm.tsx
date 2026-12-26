@@ -7,7 +7,7 @@ import { Alert, Field, inputClass } from "@/components/form";
 const COUNTRIES = ["India", "Nepal", "Sri Lanka", "Bangladesh", "Pakistan", "Bhutan", "Other"];
 
 export default function ContactForm({ source = "contact" }: { source?: "contact" | "callback" | "counselling" }) {
-  const [form, setForm] = useState({ name: "", email: "", phone: "", country: "India", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", phone: "", city: "", country: "India", message: "" });
   const [sent, setSent] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -54,9 +54,13 @@ export default function ContactForm({ source = "contact" }: { source?: "contact"
         </Field>
       </div>
 
+      <Field label="Phone or WhatsApp" hint="With country code.">
+        <input type="tel" autoComplete="tel" value={form.phone} onChange={set("phone")} placeholder="+91 ..." className={inputClass} />
+      </Field>
+
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Phone or WhatsApp" hint="With country code.">
-          <input type="tel" autoComplete="tel" value={form.phone} onChange={set("phone")} placeholder="+91 ..." className={inputClass} />
+        <Field label="City" hint="So the counsellor nearest you picks it up.">
+          <input type="text" autoComplete="address-level2" value={form.city} onChange={set("city")} placeholder="e.g. Pune" className={inputClass} />
         </Field>
         <Field label="Country">
           <select value={form.country} onChange={set("country")} className={inputClass}>

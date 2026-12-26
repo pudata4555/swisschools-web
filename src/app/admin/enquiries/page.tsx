@@ -13,6 +13,8 @@ import {
 } from "@/lib/admin-api";
 import { controlClass, Empty, ErrorNote, Loading, Pager, PageHead } from "@/components/admin/ui";
 import LeadCard from "@/components/admin/LeadCard";
+import { useAuth } from "@/components/AuthProvider";
+import { isAdminRole } from "@/lib/roles";
 
 type Counts = Record<LeadStage, number>;
 
@@ -26,12 +28,24 @@ export default function LeadsPage() {
   const [meta, setMeta] = useState<Meta>({ total: 0, page: 1, perPage: 25 });
   const [staff, setStaff] = useState<Person[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [branch, setBranch] = useState<string>("");
+  const [branches, setBranches] = useState<{ id: number; name: string; active: boolean }[]>([]);
+  const [routing, setRouting] = useState<string | null>(null);
+  const { student: account } = useAuth();
+  const admin = account ? isAdminRole(account.role) : false;
 
   useEffect(() => {
     adminApi<{ people: Person[] }>("/counsellors")
       .then((d) => setStaff(d.people ?? []))
       .catch(() => setStaff([]));
   }, []);
+
+  useEffect(() => {
+    if (!admin) return;
+    adminApi<{ branches: { id: number; name: string; active: boolean }[] }>("/lookups")
+      .then((d) => setBranches(d.branches.filter((b) => b.active)))
+      .catch(() => setBranches([]));
+  }, [admin]);
 
   const load = useCallback(
     (page: number) => {
@@ -40,6 +54,7 @@ export default function LeadsPage() {
       if (stage === "open") qs.set("open", "1");
       else if (stage) qs.set("stage", stage);
       if (owner) qs.set("ownerId", owner);
+      if (branch) qs.set("branchId", branch);
       if (due) qs.set("due", "1");
       if (q.trim()) qs.set("q", q.trim());
 
@@ -51,7 +66,7 @@ export default function LeadsPage() {
         })
         .catch((err) => setError((err as Error).message));
     },
-    [stage, owner, due, q],
+    [stage, owner, due, q, branch],
   );
 
   useEffect(() => {
@@ -59,13 +74,28 @@ export default function LeadsPage() {
     return () => clearTimeout(t);
   }, [load, q]);
 
+  async function routeUnassigned() {
+    setRouting("Routing…");
+    try {
+      const d = await adminApi<{ checked: number; routed: number; assigned: number }>("/enquiries/route", { method: "POST" });
+      setRouting(
+        d.checked === 0
+          ? "Every open lead already has a branch."
+          : `${d.routed} of ${d.checked} open leads without a branch were routed; ${d.assigned} given to a counsellor.${d.routed < d.checked ? " The rest match no branch's areas and there is no default branch." : ""}`,
+      );
+      load(1);
+    } catch (err) {
+      setRouting((err as Error).message);
+    }
+  }
+
   const openTotal = counts ? OPEN_STAGES.reduce((n, s) => n + (counts[s] ?? 0), 0) : 0;
 
   return (
     <>
       <PageHead
         title="Leads"
-        intro="Every enquiry, with the stage it is at, who owns it and what happens next."
+        intro="Every enquiry, with the stage it is at, who owns it and what happens next. New enquiries go to a branch by the student's city or country, then to the counsellor there with the fewest open leads."
       />
 
       {counts && (
@@ -109,12 +139,27 @@ export default function LeadsPage() {
             </option>
           ))}
         </select>
+        {admin && (
+          <select value={branch} onChange={(e) => setBranch(e.target.value)} className={controlClass} aria-label="Branch">
+            <option value="">All branches</option>
+            <option value="none">No branch</option>
+            {branches.map((b) => (
+              <option key={b.id} value={String(b.id)}>{b.name}</option>
+            ))}
+          </select>
+        )}
         <label className="flex items-center gap-2 text-[14px] text-ink-muted">
           <input type="checkbox" checked={due} onChange={(e) => setDue(e.target.checked)} />
           Due or overdue
         </label>
         <span className="text-[13px] text-ink-soft">{meta.total} lead{meta.total === 1 ? "" : "s"}</span>
+        {admin && branches.length > 0 && (
+          <button type="button" onClick={routeUnassigned} className="btn-ghost ml-auto border border-line text-[13px]">
+            Route leads without a branch
+          </button>
+        )}
       </div>
+      {routing && <p role="status" className="mt-3 text-[13.5px] text-ink-muted">{routing}</p>}
 
       {error && <ErrorNote>{error}</ErrorNote>}
       {!items && !error && <Loading />}
@@ -123,7 +168,7 @@ export default function LeadsPage() {
       {items && items.length > 0 && (
         <div className="mt-6 space-y-3">
           {items.map((lead) => (
-            <LeadCard key={lead.id} lead={lead} staff={staff} onChanged={() => load(meta.page)} />
+            <LeadCard key={lead.id} lead={lead} staff={staff} branches={admin ? branches : []} onChanged={() => load(meta.page)} />
           ))}
         </div>
       )}

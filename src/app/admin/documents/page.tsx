@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useCallback, useEffect, useState } from "react";
+import DocLink from "@/components/DocLink";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { adminApi, formatBytes, formatDate, type AdminDocument, type Meta } from "@/lib/admin-api";
@@ -75,14 +76,10 @@ function DocumentsList() {
             {items.map((d) => (
               <tr key={d.id}>
                 <Cell>
-                  <a
-                    href={`/api/documents/${d.id}/file`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="font-semibold text-navy hover:text-brand"
-                  >
-                    {d.originalName}
-                  </a>
+                  <DocLink id={d.id} name={d.originalName} />
+                  {d.uploadedBy && d.uploadedBy.role !== "STUDENT" && (
+                    <span className="block text-[12px] text-ink-muted">Sent by {d.uploadedBy.fullName}</span>
+                  )}
                   {d.application && (
                     <span className="block text-[12px] text-ink-muted">{d.application.reference}</span>
                   )}

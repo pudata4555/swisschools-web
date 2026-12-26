@@ -16,6 +16,8 @@ export type Field = {
   hint?: string;
   wide?: boolean;
   placeholder?: string;
+  /** For a bool on a new item; "active" is on by default. */
+  defaultOn?: boolean;
 };
 
 export type Column = { key: string; label: string; render?: (row: Row) => React.ReactNode };
@@ -43,7 +45,7 @@ const toForm = (fields: Field[], row?: Row) =>
   Object.fromEntries(
     fields.map((f) => {
       const v = row?.[f.key];
-      if (f.type === "bool") return [f.key, row ? Boolean(v) : f.key === "active"];
+      if (f.type === "bool") return [f.key, row ? Boolean(v) : f.key === "active" || f.defaultOn === true];
       if (f.type === "steps") return [f.key, stepsToText(v)];
       if (f.type === "date") return [f.key, v ? String(v).slice(0, 10) : ""];
       return [f.key, v == null ? "" : String(v)];

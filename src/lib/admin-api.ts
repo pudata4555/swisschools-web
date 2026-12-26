@@ -65,6 +65,7 @@ export type AdminDocument = {
   createdAt: string;
   student: Person;
   application: { id: number; reference: string } | null;
+  uploadedBy?: { id: number; fullName: string; role: string } | null;
 };
 
 export type AdminService = {
@@ -120,6 +121,8 @@ export type Enquiry = {
   lostReason: string | null;
   owner: Person | null;
   student: Person | null;
+  city?: string | null;
+  branch?: { id: number; name: string } | null;
 };
 
 export type LeadEvent = {

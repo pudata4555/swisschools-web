@@ -3,8 +3,9 @@ import bcrypt from 'bcryptjs';
 import { prisma } from '../prisma.js';
 import { requireAuth, requireRole, pageArgs, oneOf, trimmed } from '../middleware.js';
 import { passwordProblem } from '../password.js';
-import { notifyApplicationStatus } from '../notify.js';
+import { notifyApplicationStatus, notifyDocumentUploaded } from '../notify.js';
 import { EDITABLE } from './content.js';
+import { receiveFile, removeQuietly, documentCard } from './documents.js';
 
 function makeReference() {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -86,11 +87,54 @@ partner.get('/students/:id', async (req, res) => {
     select: {
       id: true, fullName: true, email: true, phone: true, country: true, createdAt: true,
       applications: { orderBy: { updatedAt: 'desc' }, select: appCard },
-      documents: { orderBy: { createdAt: 'desc' }, select: { id: true, kind: true, originalName: true, status: true, createdAt: true } },
+      documents: { orderBy: { createdAt: 'desc' }, select: documentCard },
     },
   });
   if (!student) return res.status(404).json({ error: 'Student not found.' });
   res.json({ student });
+});
+
+// POST /api/partner/students/:id/documents  (multipart: file, kind, applicationId?)
+// An agent sends a document on the student's behalf. It joins the student's
+// own documents and goes to the SwisSchools team for review like any other.
+partner.post('/students/:id/documents', async (req, res) => {
+  const file = await receiveFile(req, res);
+  if (!file) return;
+  const student = await prisma.user.findFirst({
+    where: { id: Number(req.params.id) || 0, ...mineStudents(req) },
+    select: { id: true },
+  });
+  if (!student) {
+    removeQuietly(file.filename);
+    return res.status(404).json({ error: 'Student not found.' });
+  }
+  let applicationId = null;
+  if (req.body?.applicationId) {
+    const app = await prisma.application.findFirst({
+      where: { id: Number(req.body.applicationId) || 0, studentId: student.id },
+      select: { id: true },
+    });
+    if (!app) {
+      removeQuietly(file.filename);
+      return res.status(400).json({ error: 'That application was not found.' });
+    }
+    applicationId = app.id;
+  }
+  const document = await prisma.document.create({
+    data: {
+      studentId: student.id,
+      applicationId,
+      uploadedById: req.user.id,
+      kind: trimmed(req.body?.kind, 60) || 'other',
+      originalName: file.originalname.slice(0, 255),
+      storedName: file.filename,
+      mimeType: file.mimetype,
+      sizeBytes: file.size,
+    },
+    select: documentCard,
+  });
+  void notifyDocumentUploaded({ documentId: document.id });
+  res.status(201).json({ document });
 });
 
 partner.get('/applications', async (req, res) => {
@@ -224,7 +268,14 @@ institution.get('/applications/:id', async (req, res) => {
     },
   });
   if (!application) return res.status(404).json({ error: 'Application not found.' });
-  res.json({ application });
+  // The student's general documents (passport, transcripts, test scores) are
+  // not tied to one application, but every university needs them.
+  const general = await prisma.document.findMany({
+    where: { studentId: application.student.id, applicationId: null, status: { not: 'REJECTED' } },
+    orderBy: { createdAt: 'desc' },
+    select: { id: true, kind: true, originalName: true, status: true, createdAt: true },
+  });
+  res.json({ application: { ...application, documents: [...application.documents, ...general] } });
 });
 
 // PATCH /api/institution/applications/:id  { status, message? }

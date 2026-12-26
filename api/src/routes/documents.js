@@ -4,7 +4,7 @@ import crypto from 'node:crypto';
 import path from 'node:path';
 import fs from 'node:fs';
 import { prisma } from '../prisma.js';
-import { requireAuth, trimmed } from '../middleware.js';
+import { requireAuth, trimmed, STAFF, studentScope } from '../middleware.js';
 import { notifyDocumentUploaded } from '../notify.js';
 
 const router = Router();
@@ -49,7 +49,68 @@ const upload = multer({
   },
 });
 
-const removeQuietly = (storedName) => {
+/** Runs multer for one file and answers the upload errors in plain words. */
+export function receiveFile(req, res) {
+  return new Promise((resolve) => {
+    upload.single('file')(req, res, (err) => {
+      if (err) {
+        const tooBig = err.code === 'LIMIT_FILE_SIZE';
+        res.status(400).json({ error: tooBig ? 'That file is larger than 10 MB.' : err.message });
+        resolve(null);
+        return;
+      }
+      if (!req.file) {
+        res.status(400).json({ error: 'Choose a file to upload.' });
+        resolve(null);
+        return;
+      }
+      resolve(req.file);
+    });
+  });
+}
+
+export const documentCard = {
+  id: true, kind: true, originalName: true, mimeType: true, sizeBytes: true,
+  status: true, reviewNote: true, applicationId: true, createdAt: true,
+  uploadedBy: { select: { id: true, fullName: true, role: true } },
+};
+
+/**
+ * Who may open or remove a document:
+ * the student; staff who can see that student (admins all, branch staff their
+ * branch); the partner agency that registered the student; and the university
+ * an application went to, for documents on that application or not tied to any.
+ */
+export async function documentAccess(user, document) {
+  if (document.studentId === user.id) return 'owner';
+  const student = await prisma.user.findUnique({
+    where: { id: document.studentId },
+    select: { id: true, branchId: true, agencyId: true },
+  });
+  if (!student) return null;
+  if (STAFF.includes(user.role)) {
+    const scope = studentScope(user);
+    if (scope.id === -1) return null;
+    if (scope.branchId && student.branchId !== scope.branchId) return null;
+    return 'staff';
+  }
+  if (user.role === 'PARTNER' && user.agencyId && student.agencyId === user.agencyId) return 'partner';
+  if (user.role === 'INSTITUTION' && user.universityId) {
+    const sent = await prisma.application.findFirst({
+      where: {
+        studentId: student.id,
+        status: { not: 'DRAFT' },
+        programme: { universityId: user.universityId },
+        ...(document.applicationId ? { id: document.applicationId } : {}),
+      },
+      select: { id: true },
+    });
+    if (sent) return 'institution';
+  }
+  return null;
+}
+
+export const removeQuietly = (storedName) => {
   try {
     fs.unlinkSync(path.join(UPLOAD_DIR, storedName));
   } catch {
@@ -58,47 +119,39 @@ const removeQuietly = (storedName) => {
 };
 
 // POST /api/documents  (multipart: file, kind, applicationId?)
-router.post('/', (req, res) => {
-  upload.single('file')(req, res, async (err) => {
-    if (err) {
-      const tooBig = err.code === 'LIMIT_FILE_SIZE';
-      return res.status(400).json({ error: tooBig ? 'That file is larger than 10 MB.' : err.message });
+router.post('/', async (req, res) => {
+  const file = await receiveFile(req, res);
+  if (!file) return;
+
+  const kind = trimmed(req.body?.kind, 60) || 'other';
+  let applicationId = null;
+
+  if (req.body?.applicationId) {
+    applicationId = Number(req.body.applicationId) || null;
+    const owned = applicationId
+      ? await prisma.application.findFirst({ where: { id: applicationId, studentId: req.user.id } })
+      : null;
+    if (!owned) {
+      removeQuietly(file.filename);
+      return res.status(400).json({ error: 'That application was not found.' });
     }
-    if (!req.file) return res.status(400).json({ error: 'Choose a file to upload.' });
+  }
 
-    const kind = trimmed(req.body?.kind, 60) || 'other';
-    let applicationId = null;
-
-    if (req.body?.applicationId) {
-      applicationId = Number(req.body.applicationId) || null;
-      const owned = applicationId
-        ? await prisma.application.findFirst({ where: { id: applicationId, studentId: req.user.id } })
-        : null;
-      if (!owned) {
-        removeQuietly(req.file.filename);
-        return res.status(400).json({ error: 'That application was not found.' });
-      }
-    }
-
-    const document = await prisma.document.create({
-      data: {
-        studentId: req.user.id,
-        applicationId,
-        kind,
-        originalName: req.file.originalname.slice(0, 255),
-        storedName: req.file.filename,
-        mimeType: req.file.mimetype,
-        sizeBytes: req.file.size,
-      },
-      select: {
-        id: true, kind: true, originalName: true, mimeType: true, sizeBytes: true,
-        status: true, createdAt: true,
-      },
-    });
-
-    void notifyDocumentUploaded({ documentId: document.id });
-    res.status(201).json({ document });
+  const document = await prisma.document.create({
+    data: {
+      studentId: req.user.id,
+      applicationId,
+      kind,
+      originalName: file.originalname.slice(0, 255),
+      storedName: file.filename,
+      mimeType: file.mimetype,
+      sizeBytes: file.size,
+    },
+    select: documentCard,
   });
+
+  void notifyDocumentUploaded({ documentId: document.id });
+  res.status(201).json({ document });
 });
 
 // GET /api/documents/:id/file — the student who owns it, or staff.
@@ -106,8 +159,7 @@ router.get('/:id/file', async (req, res) => {
   const document = await prisma.document.findUnique({ where: { id: Number(req.params.id) || 0 } });
   if (!document) return res.status(404).json({ error: 'Document not found.' });
 
-  const isStaff = ['SUPER_ADMIN', 'ADMIN', 'BRANCH_MANAGER', 'COUNSELLOR'].includes(req.user.role);
-  if (!isStaff && document.studentId !== req.user.id) {
+  if (!(await documentAccess(req.user, document))) {
     return res.status(403).json({ error: 'You do not have access to this document.' });
   }
 
@@ -119,16 +171,18 @@ router.get('/:id/file', async (req, res) => {
   res.sendFile(filePath);
 });
 
-// DELETE /api/documents/:id — students may remove their own, while it is still pending.
+// DELETE /api/documents/:id — staff may remove any they can see; the student,
+// or the partner agency that registered them, while it is not yet approved.
+// A university can open documents but not remove them.
 router.delete('/:id', async (req, res) => {
   const document = await prisma.document.findUnique({ where: { id: Number(req.params.id) || 0 } });
   if (!document) return res.status(404).json({ error: 'Document not found.' });
 
-  const isStaff = ['SUPER_ADMIN', 'ADMIN', 'BRANCH_MANAGER', 'COUNSELLOR'].includes(req.user.role);
-  if (!isStaff) {
-    if (document.studentId !== req.user.id) {
-      return res.status(403).json({ error: 'You do not have access to this document.' });
-    }
+  const access = await documentAccess(req.user, document);
+  if (!access || access === 'institution') {
+    return res.status(403).json({ error: 'You do not have access to this document.' });
+  }
+  if (access !== 'staff') {
     if (document.status === 'APPROVED') {
       return res.status(409).json({ error: 'This document has been approved and can no longer be removed.' });
     }

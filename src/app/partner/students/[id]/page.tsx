@@ -4,9 +4,12 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { portalApi } from "@/components/PortalShell";
 import { Cell, controlClass, ErrorNote, Loading, PageHead, StatusTag, Table } from "@/components/admin/ui";
+import DocumentUpload from "@/components/DocumentUpload";
+import { kindLabel, openDocument, removeDocument } from "@/lib/documents";
 
 type App = { id: number; reference: string; status: string; intake: string | null; updatedAt: string; programme: { name: string; level: string; university: { name: string } } };
-type Student = { id: number; fullName: string; email: string; phone: string | null; applications: App[]; documents: { id: number; kind: string; originalName: string; status: string }[] };
+type Student = { id: number; fullName: string; email: string; phone: string | null; applications: App[]; documents: Doc[] };
+type Doc = { id: number; kind: string; originalName: string; status: string; reviewNote: string | null; applicationId: number | null; createdAt: string; uploadedBy: { fullName: string; role: string } | null };
 type Prog = { id: number; name: string; level: string; university: { name: string } };
 
 export default function PartnerStudent({ params }: { params: { id: string } }) {
@@ -18,6 +21,7 @@ export default function PartnerStudent({ params }: { params: { id: string } }) {
   const [intake, setIntake] = useState("Autumn 2027");
   const [busy, setBusy] = useState(false);
   const [applyError, setApplyError] = useState<string | null>(null);
+  const [docError, setDocError] = useState<string | null>(null);
 
   const load = useCallback(() => {
     portalApi<{ student: Student }>("partner", `/students/${params.id}`).then((d) => setS(d.student)).catch((e) => setError((e as Error).message));
@@ -46,6 +50,16 @@ export default function PartnerStudent({ params }: { params: { id: string } }) {
     } finally {
       setBusy(false);
     }
+  }
+
+  async function open(id: number) {
+    setDocError(null);
+    try { await openDocument(id); } catch (e) { setDocError((e as Error).message); }
+  }
+  async function remove(d: Doc) {
+    if (!window.confirm(`Remove ${d.originalName}? This cannot be undone.`)) return;
+    setDocError(null);
+    try { await removeDocument(d.id); load(); } catch (e) { setDocError((e as Error).message); }
   }
 
   if (error) return <ErrorNote>{error}</ErrorNote>;
@@ -98,12 +112,34 @@ export default function PartnerStudent({ params }: { params: { id: string } }) {
       )}
 
       <h2 className="mt-10 text-[16px] font-semibold text-navy">Documents</h2>
-      <p className="mt-1 text-[13px] text-ink-muted">The student uploads these from their own dashboard; you can see how each review stands.</p>
-      {s.documents.length === 0 ? <p className="mt-3 text-[14px] text-ink-muted">None uploaded yet.</p> : (
-        <Table head={["Document", "File", "Status"]}>
-          {s.documents.map((d) => (
-            <tr key={d.id}><Cell>{d.kind}</Cell><Cell className="text-ink-muted">{d.originalName}</Cell><Cell><StatusTag value={d.status} /></Cell></tr>
-          ))}
+      <p className="mt-1 text-[13px] text-ink-muted">Upload documents for this student, or let them upload from their own dashboard. SwisSchools checks each one; a document can be removed until it is approved.</p>
+      <div className="mt-4">
+        <DocumentUpload
+          path={`/api/partner/students/${s.id}/documents`}
+          applications={s.applications.map((a) => ({ id: a.id, reference: a.reference, label: a.programme.name }))}
+          onDone={load}
+          note="PDF, Word, JPG or PNG, up to 10 MB. Leave “For” on all applications for passport, transcripts and test scores."
+        />
+      </div>
+      {docError && <ErrorNote>{docError}</ErrorNote>}
+      {s.documents.length === 0 ? <p className="mt-4 text-[14px] text-ink-muted">None uploaded yet.</p> : (
+        <Table head={["Document", "File", "For", "Sent by", "Status", ""]}>
+          {s.documents.map((d) => {
+            const app = s.applications.find((a) => a.id === d.applicationId);
+            return (
+              <tr key={d.id}>
+                <Cell>{kindLabel(d.kind)}</Cell>
+                <Cell>
+                  <button type="button" onClick={() => open(d.id)} className="text-left font-semibold text-navy hover:text-brand">{d.originalName}</button>
+                  {d.reviewNote && <p className="text-[12.5px] text-ink-muted">Note: {d.reviewNote}</p>}
+                </Cell>
+                <Cell className="text-ink-muted">{app ? app.reference : "All"}</Cell>
+                <Cell className="text-ink-muted">{d.uploadedBy ? d.uploadedBy.fullName : "Student"}<p className="text-[12px]">{new Date(d.createdAt).toLocaleDateString("en-GB")}</p></Cell>
+                <Cell><StatusTag value={d.status} /></Cell>
+                <Cell>{d.status !== "APPROVED" && <button type="button" onClick={() => remove(d)} className="text-[13px] text-ink-muted underline hover:text-brand">Remove</button>}</Cell>
+              </tr>
+            );
+          })}
         </Table>
       )}
     </div>

@@ -42,6 +42,7 @@ const ADMIN_ONLY: { group: string; items: Item[] }[] = [
       { href: "/admin/providers", label: "Service providers" },
       { href: "/admin/scholarships", label: "Scholarships" },
       { href: "/admin/blogs", label: "Blogs and guides" },
+      { href: "/admin/tool-rules", label: "Tool thresholds" },
       { href: "/admin/content", label: "Website text" },
     ],
   },
