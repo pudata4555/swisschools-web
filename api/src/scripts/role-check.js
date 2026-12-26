@@ -31,7 +31,7 @@ const agency = await prisma.partnerAgency.create({ data: { name: `ZZ test agency
 const uni = await prisma.university.findFirst({ where: { active: true }, orderBy: { id: 'asc' } });
 const mk = async (role, extra = {}) => {
   const u = await prisma.user.create({
-    data: { email: `zz-${role.toLowerCase()}-${stamp}@test.invalid`, fullName: `ZZ ${role}`, role, passwordHash: 'x', emailVerified: true, ...extra },
+    data: { email: `zz-${role.toLowerCase()}-${made.users.length}-${stamp}@test.invalid`, fullName: `ZZ ${role}`, role, passwordHash: 'x', emailVerified: true, ...extra },
   });
   made.users.push(u.id);
   return u;
