@@ -259,8 +259,9 @@ function kindOfName(name: string): string {
 
 /** "Irchel Campus, Zurich, Switzerland" → "Zurich". */
 function cityOf(location: string | null | undefined): string {
-  const parts = clean(location).split(",").map((x) => x.trim()).filter(Boolean);
-  const c = parts.filter((x) => !/^switzerland$/i.test(x) && !/campus|online|various|multiple/i.test(x));
+  const text = clean(location).replace(/\([^)]*\)/g, " ").replace(/\s*\+.*$/, "");
+  const parts = text.split(/[,;/]/).map((x) => x.trim()).filter(Boolean);
+  const c = parts.filter((x) => !/switzerland|campus|online|various|multiple|partner|department|faculty/i.test(x) && x.length <= 30);
   return c.length ? c[c.length - 1] : "";
 }
 
@@ -272,7 +273,7 @@ function tuitionPerYear(p: ApiProgramme): number | null {
   if (cur !== "CHF") return null;
   const period = (p.tuitionPeriod || "").toLowerCase();
   if (period.includes("semester")) return Math.round(amount * 2);
-  if (period.includes("year") || period.includes("annual") || period === "") return Math.round(amount);
+  if (period.includes("year") || period.includes("annual")) return Math.round(amount);
   return null;
 }
 
