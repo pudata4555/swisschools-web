@@ -1,5 +1,7 @@
 "use client";
 
+import { homeFor } from "@/lib/roles";
+
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -31,8 +33,7 @@ export default function LoginForm() {
     setBusy(true);
     try {
       const account = await login(email, password);
-      const isStaff = account.role === "ADMIN" || account.role === "COUNSELLOR";
-      router.push(next || (isStaff ? "/admin" : "/dashboard"));
+      router.push(next || homeFor(account.role));
     } catch (err) {
       const e2 = err as ApiError;
       setError(e2.message);

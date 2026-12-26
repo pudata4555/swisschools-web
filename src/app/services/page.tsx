@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SERVICES } from "@/lib/services";
+import { loadServices } from "@/lib/services";
 import PageIntro, { NavyCta, Stone } from "@/components/PageIntro";
 
-export const revalidate = 3600;
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Services",
@@ -11,7 +11,8 @@ export const metadata: Metadata = {
     "Admissions, English test preparation, visa interview practice, education loans, accommodation, insurance and banking: everything we help students with.",
 };
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const SERVICES = await loadServices();
   return (
     <>
       <PageIntro label="Services" title="Everything between a shortlist and a Swiss bank account">

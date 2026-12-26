@@ -4,8 +4,12 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/components/AuthProvider";
+import { homeFor, isAdminRole, isStaff, ROLE_LABEL } from "@/lib/roles";
 
-const MENU = [
+type Item = { href: string; label: string };
+
+// What each staff role sees. Admins and super admins get everything.
+const WORK: Item[] = [
   { href: "/admin", label: "Dashboard" },
   { href: "/admin/reports", label: "Reports" },
   { href: "/admin/students", label: "Students" },
@@ -14,12 +18,33 @@ const MENU = [
   { href: "/admin/services", label: "Service requests" },
   { href: "/admin/enquiries", label: "Leads" },
 ];
-
-const ADMIN_MENU = [
-  { href: "/admin/universities", label: "Universities" },
-  { href: "/admin/programmes", label: "Programmes" },
-  { href: "/admin/content", label: "Website text" },
-  { href: "/admin/staff", label: "Staff" },
+const PEOPLE: Item[] = [{ href: "/admin/users", label: "Users and roles" }];
+const ADMIN_ONLY: { group: string; items: Item[] }[] = [
+  {
+    group: "Organisation",
+    items: [
+      { href: "/admin/branches", label: "Branches" },
+      { href: "/admin/agencies", label: "Partner agencies" },
+    ],
+  },
+  {
+    group: "Catalogue",
+    items: [
+      { href: "/admin/universities", label: "Universities" },
+      { href: "/admin/programmes", label: "Programmes" },
+      { href: "/admin/approvals", label: "Approvals" },
+    ],
+  },
+  {
+    group: "Website",
+    items: [
+      { href: "/admin/service-pages", label: "Services" },
+      { href: "/admin/providers", label: "Service providers" },
+      { href: "/admin/scholarships", label: "Scholarships" },
+      { href: "/admin/blogs", label: "Blogs and guides" },
+      { href: "/admin/content", label: "Website text" },
+    ],
+  },
 ];
 
 export default function AdminShell({ children }: { children: React.ReactNode }) {
@@ -27,22 +52,27 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const router = useRouter();
   const pathname = usePathname();
 
-  const isStaff = account?.role === "ADMIN" || account?.role === "COUNSELLOR";
+  const staff = isStaff(account?.role);
 
   useEffect(() => {
     if (loading) return;
     if (!account) router.replace(`/login?next=${encodeURIComponent(pathname)}`);
-    else if (!isStaff) router.replace("/dashboard");
-  }, [loading, account, isStaff, router, pathname]);
+    else if (!staff) router.replace(homeFor(account.role));
+  }, [loading, account, staff, router, pathname]);
 
   if (loading) {
     return <div className="container-x py-24 text-[15px] text-ink-muted">Loading…</div>;
   }
-  if (!account || !isStaff) {
+  if (!account || !staff) {
     return <div className="container-x py-24 text-[15px] text-ink-muted">Checking your access…</div>;
   }
 
-  const items = account.role === "ADMIN" ? [...MENU, ...ADMIN_MENU] : MENU;
+  const admin = isAdminRole(account.role);
+  const groups: { group: string | null; items: Item[] }[] = [
+    { group: null, items: WORK },
+    ...(admin || account.role === "BRANCH_MANAGER" ? [{ group: "People", items: PEOPLE }] : []),
+    ...(admin ? ADMIN_ONLY : []),
+  ];
 
   return (
     <div className="border-t border-line bg-paper">
@@ -50,31 +80,36 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
         <aside className="lg:sticky lg:top-24 lg:h-fit">
           <div className="border-b border-line pb-4">
             <p className="text-[11px] font-semibold tracking-wide text-brand">
-              {account.role === "ADMIN" ? "Admin" : "Counsellor"}
+              {ROLE_LABEL[account.role] ?? "Staff"}
             </p>
             <p className="mt-1 font-display text-[15px] font-semibold leading-snug text-navy">{account.fullName}</p>
           </div>
-          <nav className="mt-4">
-            <ul className="space-y-0.5">
-              {items.map((item) => {
-                const active = item.href === "/admin" ? pathname === item.href : pathname.startsWith(item.href);
-                return (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      aria-current={active ? "page" : undefined}
-                      className={`block border-l-2 py-2 pl-3 text-[14px] transition-colors ${
-                        active
-                          ? "border-brand bg-white font-semibold text-navy"
-                          : "border-transparent text-ink-muted hover:border-line hover:text-navy"
-                      }`}
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
+          <nav className="mt-4 space-y-4">
+            {groups.map((g) => (
+              <div key={g.group ?? "work"}>
+                {g.group && <p className="mb-1 pl-3 text-[11px] font-semibold text-ink-muted">{g.group}</p>}
+                <ul className="space-y-0.5">
+                  {g.items.map((item) => {
+                    const active = item.href === "/admin" ? pathname === item.href : pathname.startsWith(item.href);
+                    return (
+                      <li key={item.href}>
+                        <Link
+                          href={item.href}
+                          aria-current={active ? "page" : undefined}
+                          className={`block border-l-2 py-2 pl-3 text-[14px] transition-colors ${
+                            active
+                              ? "border-brand bg-white font-semibold text-navy"
+                              : "border-transparent text-ink-muted hover:border-line hover:text-navy"
+                          }`}
+                        >
+                          {item.label}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
           </nav>
           <button
             type="button"

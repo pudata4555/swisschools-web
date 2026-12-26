@@ -10,7 +10,39 @@ export const publicUser = (u) => ({
   country: u.country,
   role: u.role,
   emailVerified: u.emailVerified,
+  branchId: u.branchId ?? null,
+  agencyId: u.agencyId ?? null,
+  universityId: u.universityId ?? null,
 });
+
+// ------------------------------------------------------------------ roles
+
+export const ROLES = ['SUPER_ADMIN', 'ADMIN', 'BRANCH_MANAGER', 'COUNSELLOR', 'STUDENT', 'PARTNER', 'INSTITUTION'];
+/** Everyone who works in the admin. */
+export const STAFF = ['SUPER_ADMIN', 'ADMIN', 'BRANCH_MANAGER', 'COUNSELLOR'];
+/** Who manages the catalogue, content, users and settings. */
+export const ADMINS = ['SUPER_ADMIN', 'ADMIN'];
+
+export const isAdmin = (u) => ADMINS.includes(u?.role);
+
+/**
+ * The students a staff member may see. Admins see everyone; branch managers,
+ * and counsellors who belong to a branch, see their branch's students.
+ */
+export function studentScope(user) {
+  if (isAdmin(user)) return {};
+  if ((user.role === 'BRANCH_MANAGER' || user.role === 'COUNSELLOR') && user.branchId) return { branchId: user.branchId };
+  if (user.role === 'BRANCH_MANAGER') return { id: -1 }; // a manager without a branch sees no one yet
+  return {};
+}
+
+/** Which roles this user may create or edit. */
+export function assignableRoles(user) {
+  if (user.role === 'SUPER_ADMIN') return ROLES;
+  if (user.role === 'ADMIN') return ROLES.filter((r) => r !== 'SUPER_ADMIN');
+  if (user.role === 'BRANCH_MANAGER') return ['COUNSELLOR', 'STUDENT'];
+  return [];
+}
 
 export const signToken = (user) =>
   jwt.sign({ sub: String(user.id), role: user.role }, process.env.JWT_SECRET, { expiresIn: '7d' });

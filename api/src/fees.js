@@ -100,7 +100,7 @@ export function withFee(programme, detailsJson) {
 
   // Public institutions: show what an international student pays.
   const own = out.tuitionAmount == null ? null : { amount: out.tuitionAmount, period: out.tuitionPeriod };
-  const intl = internationalFee(programme.university?.slug, levelKey(programme.level), own);
+  const intl = internationalFee(programme.university, levelKey(programme.level), own);
   if (intl) {
     out.tuitionAmount = intl.amount;
     out.tuitionMax = intl.max;

@@ -5,6 +5,8 @@ import meRouter from './routes/me.js';
 import adminRouter from './routes/admin.js';
 import documentsRouter from './routes/documents.js';
 import catalogRouter from './routes/catalog.js';
+import { adminContent, publicContent, approvals } from './routes/content.js';
+import { partner, institution } from './routes/portals.js';
 
 if (!process.env.JWT_SECRET || !process.env.DATABASE_URL) {
   console.error('Set JWT_SECRET and DATABASE_URL in api/.env before starting the API.');
@@ -26,7 +28,7 @@ app.use((req, res, next) => {
     res.setHeader('Access-Control-Allow-Origin', origin);
     res.setHeader('Vary', 'Origin');
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
-    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PATCH, DELETE, OPTIONS');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
   }
   if (req.method === 'OPTIONS') return res.sendStatus(204);
   next();
@@ -36,7 +38,12 @@ app.get('/api/health', (req, res) => res.json({ ok: true }));
 
 app.use('/api/auth', authRouter);   // sign up, log in, passwords
 app.use('/api/me', meRouter);       // the logged-in student's own data
+app.use('/api/admin/content', adminContent); // admins: branches, agencies, services, providers, scholarships, blogs
+app.use('/api/admin/approvals', approvals);  // admins: institution edits
 app.use('/api/admin', adminRouter); // staff: students, applications, catalogue
+app.use('/api/partner', partner);           // recruitment agents
+app.use('/api/institution', institution);   // university logins
+app.use('/api/content', publicContent);     // public: services, providers, scholarships, blogs
 app.use('/api/documents', documentsRouter);
 app.use('/api', catalogRouter);     // public universities, programmes, enquiries
 

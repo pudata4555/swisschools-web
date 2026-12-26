@@ -11,9 +11,45 @@ datasource db {
 // ---------------------------------------------------------------- people
 
 enum Role {
+  SUPER_ADMIN    // everything, including other admins
+  ADMIN          // everything except super admins
+  BRANCH_MANAGER // students, applications and counsellors of one branch
+  COUNSELLOR     // students and applications (of their branch, when they have one)
   STUDENT
-  COUNSELLOR
-  ADMIN
+  PARTNER        // a recruitment agent: their agency's students and applications
+  INSTITUTION    // a university: its own page (with approval) and its applications
+}
+
+// A region or team of staff. Branch managers and counsellors see the students of theirs.
+model Branch {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique @db.VarChar(120)
+  region      String?  @db.VarChar(120)
+  description String?  @db.Text
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  users User[]
+}
+
+// A recruitment agency. Its agents log in as PARTNER; the students they register carry the agency too.
+model PartnerAgency {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique @db.VarChar(160)
+  slug        String   @unique @db.VarChar(180)
+  contactName String?  @db.VarChar(120)
+  email       String?  @db.VarChar(191)
+  phone       String?  @db.VarChar(40)
+  city        String?  @db.VarChar(80)
+  country     String?  @db.VarChar(80)
+  website     String?  @db.VarChar(255)
+  notes       String?  @db.Text
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  users User[]
 }
 
 model User {
@@ -24,6 +60,9 @@ model User {
   phone         String?   @db.VarChar(40)
   country       String?   @db.VarChar(80)
   role          Role      @default(STUDENT)
+  branchId      Int?
+  agencyId      Int?      // PARTNER agents, and the students they registered
+  universityId  Int?      // INSTITUTION accounts
   active        Boolean   @default(true)
   emailVerified Boolean   @default(false)
   failedLogins  Int       @default(0)
@@ -47,8 +86,17 @@ model User {
   leadEvents           LeadEvent[]
   messages             Message[]          @relation("StudentMessages")
   sentMessages         Message[]          @relation("MessageAuthor")
+  submittedEdits       ContentEdit[]      @relation("EditAuthor")
+  reviewedEdits        ContentEdit[]      @relation("EditReviewer")
+
+  branch     Branch?        @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  agency     PartnerAgency? @relation(fields: [agencyId], references: [id], onDelete: SetNull)
+  university University?    @relation(fields: [universityId], references: [id], onDelete: SetNull)
 
   @@index([role])
+  @@index([branchId])
+  @@index([agencyId])
+  @@index([universityId])
 }
 
 // One-time tokens for email confirmation and password reset.
@@ -78,6 +126,15 @@ model University {
   website     String?  @db.VarChar(255)
   imageUrl    String?  @db.VarChar(500)
   description String?  @db.Text
+  logoUrl     String?  @db.VarChar(500)
+  ranking     String?  @db.VarChar(200)
+  // What an international student pays, per intlFeePeriod (semester unless set).
+  intlFeeBachelor  Decimal? @db.Decimal(10, 2)
+  intlFeeMaster    Decimal? @db.Decimal(10, 2)
+  intlFeeDoctorate Decimal? @db.Decimal(10, 2)
+  intlFeeMax       Decimal? @db.Decimal(10, 2)
+  intlFeePeriod    String?  @db.VarChar(20)
+  feeNote          String?  @db.VarChar(500)
   active      Boolean  @default(true)
   // The id this university has in the legacy catalogue, so links already in
   // the wild keep resolving after the public pages move to this one.
@@ -86,6 +143,8 @@ model University {
   updatedAt   DateTime @updatedAt
 
   programmes Programme[]
+  accounts   User[]
+  edits      ContentEdit[]
 
   @@index([legacyId])
 }
@@ -416,4 +475,104 @@ model MessageTemplate {
   updatedAt DateTime       @updatedAt
 
   @@index([active])
+}
+
+
+// ------------------------------------------------------------ content (admin-managed)
+
+// A change an institution proposes to its page or a programme; an admin approves it.
+model ContentEdit {
+  id            Int       @id @default(autoincrement())
+  entity        String    @db.VarChar(20) // UNIVERSITY | PROGRAMME
+  entityId      Int?      // null: a new programme
+  universityId  Int
+  data          String    @db.LongText    // JSON of the proposed fields
+  status        String    @default("PENDING") @db.VarChar(12) // PENDING | APPROVED | REJECTED
+  note          String?   @db.VarChar(1000)
+  submittedById Int?
+  reviewedById  Int?
+  createdAt     DateTime  @default(now())
+  reviewedAt    DateTime?
+
+  university  University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  submittedBy User?      @relation("EditAuthor", fields: [submittedById], references: [id], onDelete: SetNull)
+  reviewedBy  User?      @relation("EditReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  @@index([status])
+  @@index([universityId])
+}
+
+// The service pages under /services.
+model ServicePage {
+  id        Int      @id @default(autoincrement())
+  slug      String   @unique @db.VarChar(120)
+  title     String   @db.VarChar(160)
+  tagline   String?  @db.VarChar(300)
+  intro     String?  @db.Text
+  includes  String?  @db.Text // one item per line
+  steps     String?  @db.Text // JSON [{title, body}]
+  note      String?  @db.Text
+  priceNote String?  @db.VarChar(200)
+  sortOrder Int      @default(0)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Lenders, insurers, accommodation and other providers students are referred to.
+model ServiceProvider {
+  id          Int      @id @default(autoincrement())
+  name        String   @db.VarChar(160)
+  slug        String   @unique @db.VarChar(180)
+  category    String   @db.VarChar(30) // LOAN_BANK | LOAN_NBFC | INSURANCE | ACCOMMODATION | FOREX | TRAVEL | TEST_PREP | BANK_ACCOUNT | OTHER
+  description String?  @db.Text
+  website     String?  @db.VarChar(255)
+  logoUrl     String?  @db.VarChar(500)
+  contactName String?  @db.VarChar(120)
+  email       String?  @db.VarChar(191)
+  phone       String?  @db.VarChar(40)
+  highlights  String?  @db.Text // one per line
+  sortOrder   Int      @default(0)
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([category])
+}
+
+model Scholarship {
+  id            Int      @id @default(autoincrement())
+  slug          String   @unique @db.VarChar(160)
+  name          String   @db.VarChar(200)
+  provider      String   @db.VarChar(200)
+  levels        String?  @db.VarChar(120)
+  amount        String?  @db.VarChar(300)
+  who           String?  @db.Text
+  how           String?  @db.Text
+  opensOrCloses String?  @db.VarChar(300)
+  status        String   @default("open") @db.VarChar(20) // open | next-round | rolling
+  link          String?  @db.VarChar(500)
+  note          String?  @db.Text
+  sortOrder     Int      @default(0)
+  active        Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Blog {
+  id          Int       @id @default(autoincrement())
+  slug        String    @unique @db.VarChar(200)
+  title       String    @db.VarChar(250)
+  excerpt     String?   @db.Text
+  body        String?   @db.LongText // HTML
+  coverUrl    String?   @db.VarChar(500)
+  author      String?   @db.VarChar(120)
+  tags        String?   @db.VarChar(300)
+  published   Boolean   @default(false)
+  publishedAt DateTime?
+  legacyId    String?   @db.VarChar(40)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([published])
 }

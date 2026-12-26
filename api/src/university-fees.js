@@ -42,9 +42,23 @@ export const UNIVERSITY_FEES = {
 
 const perSemester = (amount, period) => (period === 'year' ? amount / 2 : amount);
 
+/** The institution's international fees: the admin-edited record first, this table as the fallback. */
+export function feeRow(uni) {
+  if (!uni) return null;
+  const has = ['intlFeeBachelor', 'intlFeeMaster', 'intlFeeDoctorate'].some((k) => uni[k] != null);
+  if (has) {
+    const n = (v) => (v == null ? undefined : Number(v));
+    return {
+      bachelor: n(uni.intlFeeBachelor), masters: n(uni.intlFeeMaster), doctorate: n(uni.intlFeeDoctorate),
+      max: n(uni.intlFeeMax), period: uni.intlFeePeriod || 'semester',
+    };
+  }
+  return UNIVERSITY_FEES[uni.slug] || null;
+}
+
 /** The fee a programme should show: its own when higher or specialised, else the institution's international fee. */
-export function internationalFee(uniSlug, level, own) {
-  const row = UNIVERSITY_FEES[uniSlug];
+export function internationalFee(uni, level, own) {
+  const row = typeof uni === 'string' ? UNIVERSITY_FEES[uni] : feeRow(uni);
   const key = level === 'Bachelor' ? 'bachelor' : level === 'Masters' ? 'masters' : level === 'Doctorate' ? 'doctorate' : null;
   const amount = row && key ? row[key] : undefined;
   if (amount == null) return null;

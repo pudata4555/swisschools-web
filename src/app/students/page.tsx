@@ -5,7 +5,8 @@ import StepBar from "@/components/StepBar";
 import { getUniversities } from "@/lib/api";
 import { getSiteText, textReader } from "@/lib/site-text";
 import { ARRIVAL, INSTITUTION_TYPES, LENDERS, STUDENT_FAQ, STUDENT_STEPS } from "@/lib/student-steps";
-import { SCHOLARSHIPS } from "@/lib/scholarships";
+import { loadScholarships } from "@/lib/scholarships";
+import { getContent, type ProviderRow } from "@/lib/api";
 
 export const metadata: Metadata = {
   title: "Students: Study in Switzerland, Start to Finish",
@@ -28,7 +29,11 @@ function Pill({ href, label, primary }: { href: string; label: string; primary?:
 }
 
 export default async function StudentsPage() {
-  const [universities, siteText] = await Promise.all([getUniversities(100), getSiteText()]);
+  const [universities, siteText, SCHOLARSHIPS, providers] = await Promise.all([
+    getUniversities(100), getSiteText(), loadScholarships(), getContent<ProviderRow>("providers"),
+  ]);
+  const banks = providers ? providers.filter((p) => p.category === "LOAN_BANK").map((p) => p.name) : LENDERS.banks;
+  const nbfcs = providers ? providers.filter((p) => p.category === "LOAN_NBFC").map((p) => p.name) : LENDERS.nbfcs;
   const t = textReader(siteText);
   const institutions = universities.length > 0 ? universities.length : "Swiss";
   const steps = STUDENT_STEPS.map((s, i) => ({
@@ -128,14 +133,14 @@ export default async function StudentsPage() {
                     <h3>Partner banks</h3>
                     <p className="text-[13px] leading-[1.6] text-ink-muted" style={{ marginTop: 8 }}>Usually the lowest rates, often with collateral or a co-applicant.</p>
                     <ul className="grid grid-cols-2 text-[13.5px] text-navy" style={{ margin: "18px 0 0", padding: 0, listStyle: "none", gap: "10px 16px" }}>
-                      {LENDERS.banks.map((b) => <li key={b}>{b}</li>)}
+                      {banks.map((b) => <li key={b}>{b}</li>)}
                     </ul>
                   </div>
                   <div className="st-box">
                     <h3>NBFCs and specialist lenders</h3>
                     <p className="text-[13px] leading-[1.6] text-ink-muted" style={{ marginTop: 8 }}>Often lend without collateral and decide faster, usually at a higher rate.</p>
                     <ul className="grid grid-cols-2 text-[13.5px] text-navy" style={{ margin: "18px 0 0", padding: 0, listStyle: "none", gap: "10px 16px" }}>
-                      {LENDERS.nbfcs.map((b) => <li key={b}>{b}</li>)}
+                      {nbfcs.map((b) => <li key={b}>{b}</li>)}
                     </ul>
                   </div>
                   <div className="st-box" style={{ borderTop: "3px solid var(--red)" }}>

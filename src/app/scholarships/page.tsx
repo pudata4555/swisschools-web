@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+
+export const revalidate = 300;
 import Link from "next/link";
-import { SCHOLARSHIPS, SCHOLARSHIPS_CHECKED, type Scholarship } from "@/lib/scholarships";
+import { loadScholarships, SCHOLARSHIPS_CHECKED, type Scholarship } from "@/lib/scholarships";
 
 export const metadata: Metadata = {
   title: "Scholarships in Switzerland",
@@ -72,7 +74,8 @@ function Card({ s }: { s: Scholarship }) {
   );
 }
 
-export default function ScholarshipsPage() {
+export default async function ScholarshipsPage() {
+  const SCHOLARSHIPS = await loadScholarships();
   return (
     <>
       <section className="band" style={{ paddingBottom: 0 }}>

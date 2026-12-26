@@ -1,6 +1,7 @@
 "use client";
 
-export type Role = "STUDENT" | "COUNSELLOR" | "ADMIN";
+export type { Role } from "./roles";
+import type { Role } from "./roles";
 
 export type Student = {
   id: number;
@@ -10,6 +11,9 @@ export type Student = {
   country: string | null;
   role: Role;
   emailVerified: boolean;
+  branchId?: number | null;
+  agencyId?: number | null;
+  universityId?: number | null;
 };
 
 const TOKEN_KEY = "swisschools_token";

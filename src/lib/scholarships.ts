@@ -160,3 +160,23 @@ export const SCHOLARSHIPS: Scholarship[] = [
     note: "Not for Master's study. No postdoctoral scholarships are awarded from 2027-28.",
   },
 ];
+
+/** Scholarships from the admin, mapped to this shape; the list above until the admin has any. */
+export async function loadScholarships(): Promise<Scholarship[]> {
+  const { getContent } = await import("./api");
+  const rows = await getContent<import("./api").ScholarshipRow>("scholarships");
+  if (!rows) return SCHOLARSHIPS;
+  return rows.map((r) => ({
+    slug: r.slug,
+    name: r.name,
+    provider: r.provider,
+    levels: (r.levels ?? "").split(",").map((x) => x.trim()).filter(Boolean) as Scholarship["levels"],
+    amount: r.amount ?? "",
+    who: r.who ?? "",
+    how: r.how ?? "",
+    opensOrCloses: r.opensOrCloses ?? "",
+    status: (["open", "next-round", "rolling"].includes(r.status) ? r.status : "open") as Scholarship["status"],
+    link: r.link ?? "",
+    note: r.note ?? undefined,
+  }));
+}

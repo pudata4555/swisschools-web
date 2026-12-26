@@ -106,7 +106,7 @@ router.get('/:id/file', async (req, res) => {
   const document = await prisma.document.findUnique({ where: { id: Number(req.params.id) || 0 } });
   if (!document) return res.status(404).json({ error: 'Document not found.' });
 
-  const isStaff = ['ADMIN', 'COUNSELLOR'].includes(req.user.role);
+  const isStaff = ['SUPER_ADMIN', 'ADMIN', 'BRANCH_MANAGER', 'COUNSELLOR'].includes(req.user.role);
   if (!isStaff && document.studentId !== req.user.id) {
     return res.status(403).json({ error: 'You do not have access to this document.' });
   }
@@ -124,7 +124,7 @@ router.delete('/:id', async (req, res) => {
   const document = await prisma.document.findUnique({ where: { id: Number(req.params.id) || 0 } });
   if (!document) return res.status(404).json({ error: 'Document not found.' });
 
-  const isStaff = ['ADMIN', 'COUNSELLOR'].includes(req.user.role);
+  const isStaff = ['SUPER_ADMIN', 'ADMIN', 'BRANCH_MANAGER', 'COUNSELLOR'].includes(req.user.role);
   if (!isStaff) {
     if (document.studentId !== req.user.id) {
       return res.status(403).json({ error: 'You do not have access to this document.' });

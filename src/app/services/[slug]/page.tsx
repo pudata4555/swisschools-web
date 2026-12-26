@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { SERVICES, getService } from "@/lib/services";
+import { loadServices } from "@/lib/services";
 
-export const revalidate = 3600;
+export const revalidate = 300;
+export const dynamicParams = true;
 
-export function generateStaticParams() {
-  return SERVICES.map((s) => ({ slug: s.slug }));
+export async function generateStaticParams() {
+  return (await loadServices()).map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const s = getService(params.slug);
+  const s = (await loadServices()).find((x) => x.slug === params.slug);
   if (!s) return { title: "Service" };
   return {
     title: s.title,
@@ -18,8 +19,9 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-export default function ServicePage({ params }: { params: { slug: string } }) {
-  const service = getService(params.slug);
+export default async function ServicePage({ params }: { params: { slug: string } }) {
+  const SERVICES = await loadServices();
+  const service = SERVICES.find((x) => x.slug === params.slug);
   if (!service) notFound();
 
   const others = SERVICES.filter((s) => s.slug !== service.slug);

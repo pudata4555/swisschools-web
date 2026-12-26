@@ -14,11 +14,22 @@ type University = {
   website: string | null;
   imageUrl: string | null;
   description: string | null;
+  logoUrl?: string | null;
+  ranking?: string | null;
+  intlFeeBachelor?: string | null;
+  intlFeeMaster?: string | null;
+  intlFeeDoctorate?: string | null;
+  intlFeeMax?: string | null;
+  intlFeePeriod?: string | null;
+  feeNote?: string | null;
   active: boolean;
   _count?: { programmes: number };
 };
 
-const EMPTY = { name: "", city: "", canton: "", kind: "", website: "", imageUrl: "", description: "" };
+const EMPTY = {
+  name: "", city: "", canton: "", kind: "", website: "", imageUrl: "", description: "",
+  logoUrl: "", ranking: "", intlFeeBachelor: "", intlFeeMaster: "", intlFeeDoctorate: "", intlFeeMax: "", intlFeePeriod: "semester", feeNote: "",
+};
 
 const FIELDS = [
   ["name", "Name", "ETH Zurich"],
@@ -27,6 +38,15 @@ const FIELDS = [
   ["kind", "Kind", "Federal institute of technology"],
   ["website", "Website", "https://ethz.ch"],
   ["imageUrl", "Image URL", "https://…"],
+  ["logoUrl", "Logo URL", "https://…"],
+  ["ranking", "Ranking", "QS 2027: 8th"],
+] as const;
+
+const FEES = [
+  ["intlFeeBachelor", "Bachelor's", "2190"],
+  ["intlFeeMaster", "Master's", "2190"],
+  ["intlFeeDoctorate", "Doctorate", ""],
+  ["intlFeeMax", "Up to (if it varies)", ""],
 ] as const;
 
 export default function UniversitiesPage() {
@@ -47,7 +67,7 @@ export default function UniversitiesPage() {
 
   useEffect(load, [load]);
 
-  const set = (key: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+  const set = (key: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setForm((f) => ({ ...f, [key]: e.target.value }));
 
   const startAdd = () => {
@@ -67,6 +87,14 @@ export default function UniversitiesPage() {
       website: u.website ?? "",
       imageUrl: u.imageUrl ?? "",
       description: u.description ?? "",
+      logoUrl: u.logoUrl ?? "",
+      ranking: u.ranking ?? "",
+      intlFeeBachelor: u.intlFeeBachelor != null ? String(Number(u.intlFeeBachelor)) : "",
+      intlFeeMaster: u.intlFeeMaster != null ? String(Number(u.intlFeeMaster)) : "",
+      intlFeeDoctorate: u.intlFeeDoctorate != null ? String(Number(u.intlFeeDoctorate)) : "",
+      intlFeeMax: u.intlFeeMax != null ? String(Number(u.intlFeeMax)) : "",
+      intlFeePeriod: u.intlFeePeriod ?? "semester",
+      feeNote: u.feeNote ?? "",
     });
     setFormError(null);
     setShowForm(true);
@@ -136,6 +164,32 @@ export default function UniversitiesPage() {
               />
             </label>
           ))}
+          <fieldset className="sm:col-span-2 rounded-md border border-line p-4">
+            <legend className="px-1 text-[12px] font-semibold text-navy">International-student tuition (CHF)</legend>
+            <p className="text-[12px] text-ink-muted">
+              What a student from India pays. Programmes at this level show it unless their own fee is higher. Leave empty where the
+              university does not charge one standard fee.
+            </p>
+            <div className="mt-3 grid gap-3 sm:grid-cols-5">
+              {FEES.map(([key, label, placeholder]) => (
+                <label key={key} className="block">
+                  <span className="mb-1 block text-[12px] font-medium text-navy">{label}</span>
+                  <input type="number" min={0} step="0.5" value={form[key]} onChange={set(key)} placeholder={placeholder} className={`${controlClass} w-full`} />
+                </label>
+              ))}
+              <label className="block">
+                <span className="mb-1 block text-[12px] font-medium text-navy">Per</span>
+                <select value={form.intlFeePeriod} onChange={set("intlFeePeriod")} className={`${controlClass} w-full`}>
+                  <option value="semester">Semester</option>
+                  <option value="year">Year</option>
+                </select>
+              </label>
+            </div>
+            <label className="mt-3 block">
+              <span className="mb-1 block text-[12px] font-medium text-navy">Fee note (source, conditions)</span>
+              <input type="text" value={form.feeNote} onChange={set("feeNote")} className={`${controlClass} w-full`} placeholder="CHF 850 + 1,700 supplement for students who come to Switzerland to study" />
+            </label>
+          </fieldset>
           <label className="block sm:col-span-2">
             <span className="mb-1 block text-[12px] font-medium text-navy">Description</span>
             <textarea value={form.description} onChange={set("description")} rows={4} className={`${controlClass} w-full`} />
@@ -159,19 +213,17 @@ export default function UniversitiesPage() {
       )}
 
       {items && items.length > 0 && (
-        <Table head={["Name", "City", "Kind", "Programmes", "Website", "Shown", ""]}>
+        <Table head={["Name", "City", "Kind", "Programmes", "Intl fee", "Shown", ""]}>
           {items.map((u) => (
             <tr key={u.id} className={u.active ? undefined : "opacity-55"}>
               <Cell className="font-semibold text-navy">{u.name}</Cell>
               <Cell className="text-ink-muted">{u.city || "—"}</Cell>
               <Cell className="text-ink-muted">{u.kind || "—"}</Cell>
               <Cell>{u._count?.programmes ?? 0}</Cell>
-              <Cell>
-                {u.website ? (
-                  <a href={u.website} target="_blank" rel="noreferrer" className="text-brand">Visit</a>
-                ) : (
-                  <span className="text-ink-muted">—</span>
-                )}
+              <Cell className="text-ink-muted">
+                {u.intlFeeMaster != null || u.intlFeeBachelor != null
+                  ? `CHF ${Number(u.intlFeeMaster ?? u.intlFeeBachelor).toLocaleString("en-US")} / ${u.intlFeePeriod === "year" ? "yr" : "sem"}`
+                  : "—"}
               </Cell>
               <Cell>
                 <button

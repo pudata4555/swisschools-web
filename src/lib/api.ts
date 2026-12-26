@@ -183,17 +183,46 @@ export async function getCourseFilters(): Promise<CourseFilters | null> {
 
 // ---------------------------------------------------------------- guides
 
+type ApiBlog = { id: number; slug: string; title: string; excerpt?: string | null; body?: string | null; coverUrl?: string | null; publishedAt?: string | null; createdAt?: string };
+
+const toBlog = (b: ApiBlog): Blog => ({
+  _id: String(b.id),
+  slug: b.slug,
+  title: b.title,
+  excerpt: b.excerpt ?? undefined,
+  content: b.body ?? undefined,
+  image: b.coverUrl ?? undefined,
+  createdAt: b.publishedAt ?? b.createdAt,
+});
+
+/** Guides: the admin-managed blogs, falling back to the legacy API until any are published. */
 export async function getBlogs(limit = 10): Promise<Blog[]> {
+  const own = await getJSON<{ items: ApiBlog[] }>(CATALOGUE_BASE, `/api/content/blogs`);
+  if (own?.items?.length) return own.items.slice(0, limit).map(toBlog);
   const data = await getJSON<{ blogs: Blog[] }>(LEGACY_API_BASE, `/api/blogs?limit=${limit}`);
   return data?.blogs ?? [];
 }
 
 export async function getBlogBySlug(slug: string): Promise<Blog | null> {
+  const own = await getJSON<{ item: ApiBlog }>(CATALOGUE_BASE, `/api/content/blogs/${encodeURIComponent(slug)}`);
+  if (own?.item) return toBlog(own.item);
   const data = await getJSON<{ blogs: Blog[] }>(
     LEGACY_API_BASE,
     `/api/blogs?slug=${encodeURIComponent(slug)}`
   );
   return data?.blogs?.[0] ?? null;
+}
+
+// ---------------------------------------------------------------- content
+
+export type ServicePageRow = { slug: string; title: string; tagline: string | null; intro: string | null; includes: string | null; steps: string | null; note: string | null; priceNote: string | null };
+export type ProviderRow = { id: number; name: string; slug: string; category: string; description: string | null; website: string | null; logoUrl: string | null; highlights: string | null };
+export type ScholarshipRow = { slug: string; name: string; provider: string; levels: string | null; amount: string | null; who: string | null; how: string | null; opensOrCloses: string | null; status: string; link: string | null; note: string | null };
+
+/** Admin-managed content; null when the API is unreachable or the table is still empty, so pages keep their built-in copy. */
+export async function getContent<T>(collection: "services" | "providers" | "scholarships"): Promise<T[] | null> {
+  const data = await getJSON<{ items: T[] }>(CATALOGUE_BASE, `/api/content/${collection}`);
+  return data?.items?.length ? data.items : null;
 }
 
 // ---------------------------------------------------------------- tools

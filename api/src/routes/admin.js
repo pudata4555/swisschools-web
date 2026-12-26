@@ -1,15 +1,25 @@
 import { Router } from 'express';
 import bcrypt from 'bcryptjs';
 import { prisma } from '../prisma.js';
-import { requireAuth, requireRole, pageArgs, oneOf, trimmed, publicUser } from '../middleware.js';
+import {
+  requireAuth, requireRole, pageArgs, oneOf, trimmed, publicUser,
+  STAFF, ADMINS, ROLES, studentScope, assignableRoles, isAdmin,
+} from '../middleware.js';
 import { passwordProblem } from '../password.js';
 import { sendMail } from '../mailer.js';
 import { notifyApplicationStatus } from '../notify.js';
 
 const router = Router();
-router.use(requireAuth, requireRole('ADMIN', 'COUNSELLOR'));
+router.use(requireAuth, requireRole(...STAFF));
 
-const adminOnly = requireRole('ADMIN');
+const adminOnly = requireRole(...ADMINS);
+
+// Branch managers, and counsellors who belong to a branch, work with their branch's students only.
+const scope = (req) => studentScope(req.user);
+const viaStudent = (req) => {
+  const s = scope(req);
+  return Object.keys(s).length ? { student: s } : {};
+};
 
 const APPLICATION_STATUSES = [
   'DRAFT', 'SUBMITTED', 'UNDER_REVIEW', 'DOCUMENTS_REQUESTED', 'OFFER_RECEIVED',
@@ -17,7 +27,6 @@ const APPLICATION_STATUSES = [
 ];
 const DOCUMENT_STATUSES = ['PENDING', 'APPROVED', 'REJECTED'];
 const SERVICE_STATUSES = ['OPEN', 'IN_PROGRESS', 'RESOLVED', 'CLOSED'];
-const ROLES = ['STUDENT', 'COUNSELLOR', 'ADMIN'];
 
 const slugify = (s) =>
   String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
@@ -29,12 +38,13 @@ const slugify = (s) =>
 router.get('/summary', async (req, res) => {
   const [students, applicationsByStatus, pendingDocuments, openServices, newEnquiries, recentApplications] =
     await Promise.all([
-      prisma.user.count({ where: { role: 'STUDENT' } }),
-      prisma.application.groupBy({ by: ['status'], _count: { _all: true } }),
-      prisma.document.count({ where: { status: 'PENDING' } }),
-      prisma.serviceRequest.count({ where: { status: { in: ['OPEN', 'IN_PROGRESS'] } } }),
+      prisma.user.count({ where: { role: 'STUDENT', ...scope(req) } }),
+      prisma.application.groupBy({ by: ['status'], where: viaStudent(req), _count: { _all: true } }),
+      prisma.document.count({ where: { status: 'PENDING', ...viaStudent(req) } }),
+      prisma.serviceRequest.count({ where: { status: { in: ['OPEN', 'IN_PROGRESS'] }, ...viaStudent(req) } }),
       prisma.enquiry.count({ where: { handled: false } }),
       prisma.application.findMany({
+        where: viaStudent(req),
         orderBy: { updatedAt: 'desc' },
         take: 10,
         select: {
@@ -63,8 +73,13 @@ router.get('/summary', async (req, res) => {
 router.get('/students', async (req, res) => {
   const { page, perPage, skip, take } = pageArgs(req.query);
   const q = trimmed(req.query.q, 100);
+  const branchId = Number(req.query.branchId) || null;
+  const agencyId = Number(req.query.agencyId) || null;
   const where = {
     role: 'STUDENT',
+    ...scope(req),
+    ...(branchId && isAdmin(req.user) ? { branchId } : {}),
+    ...(agencyId ? { agencyId } : {}),
     ...(q ? { OR: [{ fullName: { contains: q } }, { email: { contains: q } }, { phone: { contains: q } }] } : {}),
   };
 
@@ -78,6 +93,8 @@ router.get('/students', async (req, res) => {
       select: {
         id: true, fullName: true, email: true, phone: true, country: true,
         emailVerified: true, active: true, createdAt: true,
+        branch: { select: { id: true, name: true } },
+        agency: { select: { id: true, name: true } },
         _count: { select: { applications: true, documents: true, shortlist: true } },
       },
     }),
@@ -88,10 +105,12 @@ router.get('/students', async (req, res) => {
 // GET /api/admin/students/:id
 router.get('/students/:id', async (req, res) => {
   const student = await prisma.user.findFirst({
-    where: { id: Number(req.params.id) || 0, role: 'STUDENT' },
+    where: { id: Number(req.params.id) || 0, role: 'STUDENT', ...scope(req) },
     select: {
       id: true, fullName: true, email: true, phone: true, country: true,
       emailVerified: true, active: true, createdAt: true,
+      branch: { select: { id: true, name: true } },
+      agency: { select: { id: true, name: true } },
       applications: {
         orderBy: { updatedAt: 'desc' },
         select: {
@@ -126,6 +145,7 @@ router.get('/applications', async (req, res) => {
   const q = trimmed(req.query.q, 100);
 
   const where = {
+    ...viaStudent(req),
     ...(status ? { status } : {}),
     ...(req.query.mine === '1' ? { counsellorId: req.user.id } : {}),
     ...(q
@@ -159,8 +179,8 @@ router.get('/applications', async (req, res) => {
 
 // GET /api/admin/applications/:id
 router.get('/applications/:id', async (req, res) => {
-  const application = await prisma.application.findUnique({
-    where: { id: Number(req.params.id) || 0 },
+  const application = await prisma.application.findFirst({
+    where: { id: Number(req.params.id) || 0, ...viaStudent(req) },
     include: {
       student: { select: { id: true, fullName: true, email: true, phone: true, country: true } },
       programme: { include: { university: { select: { id: true, name: true, city: true } } } },
@@ -181,7 +201,7 @@ router.get('/applications/:id', async (req, res) => {
 
 // PATCH /api/admin/applications/:id  { status?, counsellorId?, intake?, notes?, message? }
 router.patch('/applications/:id', async (req, res) => {
-  const application = await prisma.application.findUnique({ where: { id: Number(req.params.id) || 0 } });
+  const application = await prisma.application.findFirst({ where: { id: Number(req.params.id) || 0, ...viaStudent(req) } });
   if (!application) return res.status(404).json({ error: 'Application not found.' });
 
   const data = {};
@@ -206,7 +226,7 @@ router.patch('/applications/:id', async (req, res) => {
     const counsellorId = req.body.counsellorId === null ? null : Number(req.body.counsellorId);
     if (counsellorId !== null) {
       const staff = await prisma.user.findFirst({
-        where: { id: counsellorId, role: { in: ['COUNSELLOR', 'ADMIN'] }, active: true },
+        where: { id: counsellorId, role: { in: STAFF }, active: true },
       });
       if (!staff) return res.status(400).json({ error: 'That counsellor was not found.' });
       events.push({ actorId: req.user.id, message: `Assigned to ${staff.fullName}.` });
@@ -243,7 +263,7 @@ router.post('/applications/:id/notes', async (req, res) => {
   const message = trimmed(req.body?.message, 500);
   if (!message) return res.status(400).json({ error: 'Write a note first.' });
 
-  const application = await prisma.application.findUnique({ where: { id: Number(req.params.id) || 0 } });
+  const application = await prisma.application.findFirst({ where: { id: Number(req.params.id) || 0, ...viaStudent(req) } });
   if (!application) return res.status(404).json({ error: 'Application not found.' });
 
   const event = await prisma.applicationEvent.create({
@@ -259,7 +279,7 @@ router.post('/applications/:id/notes', async (req, res) => {
 router.get('/documents', async (req, res) => {
   const { page, perPage, skip, take } = pageArgs(req.query);
   const status = oneOf(req.query.status, DOCUMENT_STATUSES);
-  const where = status ? { status } : {};
+  const where = { ...viaStudent(req), ...(status ? { status } : {}) };
 
   const [total, items] = await Promise.all([
     prisma.document.count({ where }),
@@ -284,7 +304,7 @@ router.patch('/documents/:id', async (req, res) => {
   const status = oneOf(req.body?.status, DOCUMENT_STATUSES);
   if (!status) return res.status(400).json({ error: 'Choose approved, rejected or pending.' });
 
-  const document = await prisma.document.findUnique({ where: { id: Number(req.params.id) || 0 } });
+  const document = await prisma.document.findFirst({ where: { id: Number(req.params.id) || 0, ...viaStudent(req) } });
   if (!document) return res.status(404).json({ error: 'Document not found.' });
 
   const updated = await prisma.document.update({
@@ -310,7 +330,7 @@ router.post('/tasks', async (req, res) => {
     return res.status(400).json({ error: 'Pick a student and give the task a title.' });
   }
 
-  const student = await prisma.user.findFirst({ where: { id: studentId, role: 'STUDENT' } });
+  const student = await prisma.user.findFirst({ where: { id: studentId, role: 'STUDENT', ...scope(req) } });
   if (!student) return res.status(404).json({ error: 'Student not found.' });
 
   const dueDate = req.body?.dueDate ? new Date(req.body.dueDate) : null;
@@ -337,7 +357,7 @@ router.delete('/tasks/:id', async (req, res) => {
 router.get('/services', async (req, res) => {
   const { page, perPage, skip, take } = pageArgs(req.query);
   const status = oneOf(req.query.status, SERVICE_STATUSES);
-  const where = status ? { status } : {};
+  const where = { ...viaStudent(req), ...(status ? { status } : {}) };
 
   const [total, items] = await Promise.all([
     prisma.serviceRequest.count({ where }),
@@ -358,7 +378,7 @@ router.get('/services', async (req, res) => {
 
 // PATCH /api/admin/services/:id  { status?, response?, assignedToId? }
 router.patch('/services/:id', async (req, res) => {
-  const request = await prisma.serviceRequest.findUnique({ where: { id: Number(req.params.id) || 0 } });
+  const request = await prisma.serviceRequest.findFirst({ where: { id: Number(req.params.id) || 0, ...viaStudent(req) } });
   if (!request) return res.status(404).json({ error: 'Request not found.' });
 
   const data = {};
@@ -614,9 +634,9 @@ router.patch('/templates/:id', adminOnly, async (req, res) => {
 // GET /api/admin/counsellors
 // Just the names, for assignment. /staff is admin-only because it carries
 // emails and roles; a counsellor still needs to hand a lead to a colleague.
-router.get('/counsellors', async (_req, res) => {
+router.get('/counsellors', async (req, res) => {
   const people = await prisma.user.findMany({
-    where: { role: { in: ['COUNSELLOR', 'ADMIN'] }, active: true },
+    where: { role: { in: STAFF }, active: true, ...(req.user.role === 'BRANCH_MANAGER' && req.user.branchId ? { branchId: req.user.branchId } : {}) },
     orderBy: { fullName: 'asc' },
     select: { id: true, fullName: true },
   });
@@ -814,6 +834,22 @@ router.get('/programmes/:id', async (req, res) => {
   res.json({ programme });
 });
 
+/** Logo, ranking and the international-student fees. Only the keys sent are touched. */
+export function universityExtras(body) {
+  const out = {};
+  for (const [key, max] of [['logoUrl', 500], ['ranking', 200], ['feeNote', 500]]) {
+    if (body[key] !== undefined) out[key] = trimmed(body[key], max);
+  }
+  for (const key of ['intlFeeBachelor', 'intlFeeMaster', 'intlFeeDoctorate', 'intlFeeMax']) {
+    if (body[key] !== undefined) {
+      const n = body[key] === null || body[key] === '' ? null : Number(body[key]);
+      out[key] = n === null || !Number.isFinite(n) || n < 0 ? null : String(n);
+    }
+  }
+  if (body.intlFeePeriod !== undefined) out.intlFeePeriod = ['semester', 'year'].includes(body.intlFeePeriod) ? body.intlFeePeriod : null;
+  return out;
+}
+
 // POST /api/admin/universities
 router.post('/universities', adminOnly, async (req, res) => {
   const name = trimmed(req.body?.name, 180);
@@ -832,6 +868,7 @@ router.post('/universities', adminOnly, async (req, res) => {
       website: trimmed(req.body?.website, 255),
       imageUrl: trimmed(req.body?.imageUrl, 500),
       description: trimmed(req.body?.description, 20000),
+      ...universityExtras(req.body || {}),
     },
   });
   res.status(201).json({ university });
@@ -846,6 +883,7 @@ router.patch('/universities/:id', adminOnly, async (req, res) => {
   for (const [key, max] of [['city', 80], ['canton', 80], ['kind', 80], ['website', 255], ['imageUrl', 500], ['description', 20000]]) {
     if (req.body?.[key] !== undefined) data[key] = trimmed(req.body[key], max);
   }
+  Object.assign(data, universityExtras(req.body || {}));
   if (req.body?.name !== undefined) {
     const name = trimmed(req.body.name, 180);
     if (!name) return res.status(400).json({ error: 'Give the university a name.' });
@@ -906,10 +944,22 @@ router.patch('/programmes/:id', adminOnly, async (req, res) => {
   const fields = [
     ['name', 250], ['level', 40], ['fieldOfStudy', 120], ['duration', 60], ['studyMode', 60],
     ['language', 80], ['location', 120], ['intakes', 200], ['tuitionCurrency', 8],
-    ['tuitionPeriod', 40], ['about', 20000],
+    ['tuitionPeriod', 40], ['about', 20000], ['degreeAwarded', 200], ['department', 200],
+    ['applicationDeadline', 4000],
   ];
   for (const [key, max] of fields) {
     if (req.body?.[key] !== undefined) data[key] = trimmed(req.body[key], max);
+  }
+  if (req.body?.details !== undefined) {
+    if (req.body.details === null) data.details = null;
+    else {
+      const text = typeof req.body.details === 'string' ? req.body.details : JSON.stringify(req.body.details);
+      try { JSON.parse(text); } catch { return res.status(400).json({ error: 'The programme content could not be read.' }); }
+      if (text.length > 400000) return res.status(400).json({ error: 'The programme content is too long.' });
+      data.details = text;
+      data.detailsUpdatedAt = new Date();
+      data.detailsSource = 'admin';
+    }
   }
   if (req.body?.tuitionAmount !== undefined) {
     data.tuitionAmount = req.body.tuitionAmount == null ? null : String(req.body.tuitionAmount);
@@ -922,61 +972,171 @@ router.patch('/programmes/:id', adminOnly, async (req, res) => {
   res.json({ programme: updated });
 });
 
-// ------------------------------------------------------------------ staff
+// ------------------------------------------------------------------ users
+// Every account, of every role. Who may create or change whom follows
+// assignableRoles(): super admins anyone, admins everyone but super admins,
+// branch managers the counsellors and students of their own branch.
 
-// GET /api/admin/staff
+const userCard = {
+  id: true, fullName: true, email: true, phone: true, country: true, role: true, active: true,
+  emailVerified: true, createdAt: true, branchId: true, agencyId: true, universityId: true,
+  branch: { select: { id: true, name: true } },
+  agency: { select: { id: true, name: true } },
+  university: { select: { id: true, name: true } },
+};
+
+const canManage = (req) => requireRole(...ADMINS, 'BRANCH_MANAGER');
+
+/** A branch manager only reaches accounts in their branch. */
+const userReach = (req) => (req.user.role === 'BRANCH_MANAGER' ? { branchId: req.user.branchId ?? -1 } : {});
+
+// GET /api/admin/users?role=&q=&branchId=&page=
+router.get('/users', canManage(), async (req, res) => {
+  const { page, perPage, skip, take } = pageArgs(req.query, 50);
+  const role = oneOf(req.query.role, ROLES);
+  const q = trimmed(req.query.q, 100);
+  const branchId = Number(req.query.branchId) || null;
+  const where = {
+    ...userReach(req),
+    ...(role ? { role } : {}),
+    ...(branchId ? { branchId } : {}),
+    ...(q ? { OR: [{ fullName: { contains: q } }, { email: { contains: q } }, { phone: { contains: q } }] } : {}),
+  };
+  const [total, items, byRole] = await Promise.all([
+    prisma.user.count({ where }),
+    prisma.user.findMany({ where, orderBy: [{ role: 'asc' }, { fullName: 'asc' }], skip, take, select: userCard }),
+    prisma.user.groupBy({ by: ['role'], where: userReach(req), _count: { _all: true } }),
+  ]);
+  res.json({
+    items,
+    meta: { total, page, perPage },
+    counts: Object.fromEntries(byRole.map((r) => [r.role, r._count._all])),
+    assignable: assignableRoles(req.user),
+  });
+});
+
+/** Checks the role, branch, agency and university a user may be given. */
+async function validLinks(req, body, role) {
+  const out = {};
+  if (body.branchId !== undefined) {
+    const id = body.branchId === null || body.branchId === '' ? null : Number(body.branchId);
+    if (id !== null && !(await prisma.branch.findUnique({ where: { id } }))) return { error: 'That branch was not found.' };
+    out.branchId = id;
+  }
+  if (req.user.role === 'BRANCH_MANAGER') out.branchId = req.user.branchId; // always their own
+  if (body.agencyId !== undefined) {
+    const id = body.agencyId === null || body.agencyId === '' ? null : Number(body.agencyId);
+    if (id !== null && !(await prisma.partnerAgency.findUnique({ where: { id } }))) return { error: 'That agency was not found.' };
+    out.agencyId = id;
+  }
+  if (body.universityId !== undefined) {
+    const id = body.universityId === null || body.universityId === '' ? null : Number(body.universityId);
+    if (id !== null && !(await prisma.university.findUnique({ where: { id } }))) return { error: 'That university was not found.' };
+    out.universityId = id;
+  }
+  if (role === 'PARTNER' && body.agencyId !== undefined && !out.agencyId) return { error: 'A partner login needs an agency.' };
+  if (role === 'INSTITUTION' && body.universityId !== undefined && !out.universityId) return { error: 'An institution login needs a university.' };
+  if (role === 'BRANCH_MANAGER' && body.branchId !== undefined && !out.branchId) return { error: 'A branch manager needs a branch.' };
+  return { data: out };
+}
+
+// POST /api/admin/users  { email, fullName, phone?, role, password, branchId?, agencyId?, universityId? }
+router.post('/users', canManage(), async (req, res) => {
+  const email = String(req.body?.email || '').trim().toLowerCase();
+  const fullName = trimmed(req.body?.fullName, 120);
+  const role = oneOf(req.body?.role, assignableRoles(req.user));
+  const password = String(req.body?.password || '');
+
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return res.status(400).json({ error: 'Enter a valid email address.' });
+  if (!fullName) return res.status(400).json({ error: 'Enter their full name.' });
+  if (!role) return res.status(400).json({ error: 'Choose a role you are allowed to give.' });
+  const problem = passwordProblem(password);
+  if (problem) return res.status(400).json({ error: problem });
+  if (await prisma.user.findUnique({ where: { email } })) {
+    return res.status(409).json({ error: 'An account with this email already exists.' });
+  }
+  const links = await validLinks(req, {
+    branchId: req.body?.branchId ?? null, agencyId: req.body?.agencyId ?? null, universityId: req.body?.universityId ?? null,
+  }, role);
+  if (links.error) return res.status(400).json({ error: links.error });
+
+  const user = await prisma.user.create({
+    data: {
+      email, fullName, role,
+      phone: trimmed(req.body?.phone, 40),
+      country: trimmed(req.body?.country, 80),
+      passwordHash: await bcrypt.hash(password, 12),
+      emailVerified: true,
+      ...links.data,
+    },
+    select: userCard,
+  });
+  res.status(201).json({ user });
+});
+
+// PATCH /api/admin/users/:id  { fullName?, phone?, role?, active?, branchId?, agencyId?, universityId?, password? }
+router.patch('/users/:id', canManage(), async (req, res) => {
+  const id = Number(req.params.id) || 0;
+  const user = await prisma.user.findFirst({ where: { id, ...userReach(req) } });
+  if (!user) return res.status(404).json({ error: 'Account not found.' });
+
+  const mine = assignableRoles(req.user);
+  if (!mine.includes(user.role)) return res.status(403).json({ error: 'You cannot change this account.' });
+  const self = id === req.user.id;
+
+  const data = {};
+  if (req.body?.fullName !== undefined) {
+    const v = trimmed(req.body.fullName, 120);
+    if (!v) return res.status(400).json({ error: 'Enter their full name.' });
+    data.fullName = v;
+  }
+  if (req.body?.phone !== undefined) data.phone = trimmed(req.body.phone, 40);
+  if (req.body?.country !== undefined) data.country = trimmed(req.body.country, 80);
+  if (req.body?.role !== undefined && req.body.role !== user.role) {
+    if (self) return res.status(400).json({ error: 'You cannot change your own role.' });
+    const role = oneOf(req.body.role, mine);
+    if (!role) return res.status(400).json({ error: 'Choose a role you are allowed to give.' });
+    data.role = role;
+  }
+  if (req.body?.active !== undefined) {
+    if (self) return res.status(400).json({ error: 'You cannot deactivate your own account.' });
+    data.active = req.body.active !== false;
+  }
+  if (req.body?.password) {
+    const problem = passwordProblem(String(req.body.password));
+    if (problem) return res.status(400).json({ error: problem });
+    data.passwordHash = await bcrypt.hash(String(req.body.password), 12);
+    data.failedLogins = 0;
+    data.lockedUntil = null;
+  }
+  const links = await validLinks(req, req.body || {}, data.role || user.role);
+  if (links.error) return res.status(400).json({ error: links.error });
+  Object.assign(data, links.data);
+  if (Object.keys(data).length === 0) return res.status(400).json({ error: 'Nothing to change.' });
+
+  const updated = await prisma.user.update({ where: { id }, data, select: userCard });
+  res.json({ user: updated });
+});
+
+// GET /api/admin/staff — kept for the older screens: staff accounts only.
 router.get('/staff', adminOnly, async (req, res) => {
   const staff = await prisma.user.findMany({
-    where: { role: { in: ['COUNSELLOR', 'ADMIN'] } },
+    where: { role: { in: STAFF } },
     orderBy: { fullName: 'asc' },
     select: { id: true, fullName: true, email: true, role: true, active: true, createdAt: true },
   });
   res.json({ staff });
 });
 
-// POST /api/admin/staff  { email, fullName, password, role }
-router.post('/staff', adminOnly, async (req, res) => {
-  const email = String(req.body?.email || '').trim().toLowerCase();
-  const fullName = trimmed(req.body?.fullName, 120);
-  const role = oneOf(req.body?.role, ['COUNSELLOR', 'ADMIN']);
-  const password = String(req.body?.password || '');
-
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return res.status(400).json({ error: 'Enter a valid email address.' });
-  if (!fullName) return res.status(400).json({ error: 'Enter their full name.' });
-  if (!role) return res.status(400).json({ error: 'Choose counsellor or admin.' });
-  const problem = passwordProblem(password);
-  if (problem) return res.status(400).json({ error: problem });
-  if (await prisma.user.findUnique({ where: { email } })) {
-    return res.status(409).json({ error: 'An account with this email already exists.' });
-  }
-
-  const user = await prisma.user.create({
-    data: { email, fullName, role, passwordHash: await bcrypt.hash(password, 12), emailVerified: true },
-  });
-  res.status(201).json({ user: publicUser(user) });
+// GET /api/admin/lookups — branches, agencies and universities for pickers.
+router.get('/lookups', async (_req, res) => {
+  const [branches, agencies, universities] = await Promise.all([
+    prisma.branch.findMany({ orderBy: { name: 'asc' }, select: { id: true, name: true, active: true } }),
+    prisma.partnerAgency.findMany({ orderBy: { name: 'asc' }, select: { id: true, name: true, active: true } }),
+    prisma.university.findMany({ orderBy: { name: 'asc' }, select: { id: true, name: true } }),
+  ]);
+  res.json({ branches, agencies, universities });
 });
-
-// PATCH /api/admin/users/:id  { role?, active? }
-router.patch('/users/:id', adminOnly, async (req, res) => {
-  const id = Number(req.params.id) || 0;
-  if (id === req.user.id) return res.status(400).json({ error: 'You cannot change your own role or access.' });
-
-  const user = await prisma.user.findUnique({ where: { id } });
-  if (!user) return res.status(404).json({ error: 'Account not found.' });
-
-  const data = {};
-  if (req.body?.role !== undefined) {
-    const role = oneOf(req.body.role, ROLES);
-    if (!role) return res.status(400).json({ error: 'That is not a valid role.' });
-    data.role = role;
-  }
-  if (req.body?.active !== undefined) data.active = req.body.active !== false;
-  if (Object.keys(data).length === 0) return res.status(400).json({ error: 'Nothing to change.' });
-
-  const updated = await prisma.user.update({ where: { id }, data });
-  res.json({ user: publicUser(updated) });
-});
-
 
 // ---------------------------------------------------------------- site copy
 // Admins read and write the overrides; the defaults themselves live in the

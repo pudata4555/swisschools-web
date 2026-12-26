@@ -15,7 +15,10 @@
     "link-legacy": "node src/scripts/link-legacy-ids.js",
     "set-image": "node src/scripts/set-university-image.js",
     "fix-names": "node src/scripts/fix-programme-names.js",
-    "fix-catalogue": "node src/scripts/fix-catalogue.js"
+    "fix-catalogue": "node src/scripts/fix-catalogue.js",
+    "seed-content": "node src/scripts/seed-content.js",
+    "promote-admins": "node src/scripts/promote-admins.js",
+    "role-check": "node src/scripts/role-check.js"
   },
   "engines": {
     "node": ">=20"

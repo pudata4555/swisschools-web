@@ -1,5 +1,6 @@
 "use client";
 
+import ProgrammeContent from "@/components/admin/ProgrammeContent";
 import { useCallback, useEffect, useState } from "react";
 import { adminApi, type Meta } from "@/lib/admin-api";
 import { Cell, controlClass, Empty, ErrorNote, Loading, Pager, PageHead, Table } from "@/components/admin/ui";
@@ -249,6 +250,7 @@ export default function ProgrammesPage() {
           </div>
         </form>
       )}
+      {showForm && editingId !== null && <ProgrammeContent id={editingId} />}
 
       <form
         onSubmit={(e) => {

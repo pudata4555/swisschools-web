@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { homeFor, isStaff } from "@/lib/roles";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
@@ -239,9 +240,10 @@ export default function Header() {
   }, [home]);
 
   const account = student
-    ? student.role === "ADMIN" || student.role === "COUNSELLOR"
-      ? { href: "/admin", label: "Admin" }
-      : { href: "/dashboard", label: "My dashboard" }
+    ? {
+        href: homeFor(student.role),
+        label: isStaff(student.role) ? "Admin" : student.role === "PARTNER" ? "Partner portal" : student.role === "INSTITUTION" ? "Institution portal" : "My dashboard",
+      }
     : { href: "/login", label: "Log in" };
 
   if (home && !scrolled) {

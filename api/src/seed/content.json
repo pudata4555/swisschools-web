@@ -1,0 +1,368 @@
+{
+ "services": [
+  {
+   "slug": "university-admissions",
+   "title": "University Admissions",
+   "tagline": "Shortlist, apply and get offers with a counsellor",
+   "intro": "Switzerland admits on fit, not volume. A cantonal university, a federal institute and a hospitality school each judge an application differently, and applying to the wrong set is the commonest way a strong student ends up without an offer. We build the shortlist around your marks, your budget and where you want to work afterwards, then take the applications through with you.",
+   "includes": [
+    "A shortlist drawn from the programmes you actually qualify for",
+    "An honest read on where you are a strong candidate and where you are a stretch",
+    "Deadlines and intakes mapped against your test dates",
+    "Documents checked before submission, not after rejection",
+    "Help answering a university's questions once an offer is in play"
+   ],
+   "steps": [
+    {
+     "title": "Send us your marks",
+     "body": "Transcripts, any test scores you already have, and what you want to study."
+    },
+    {
+     "title": "Get a shortlist",
+     "body": "Programmes you qualify for, with the entry bar and the cost of each stated plainly."
+    },
+    {
+     "title": "Apply together",
+     "body": "We prepare each application with you and track it to a decision."
+    }
+   ]
+  },
+  {
+   "slug": "test-prep",
+   "title": "Test Prep",
+   "tagline": "IELTS, TOEFL, PTE and the tests your programme asks for",
+   "intro": "Most English-taught programmes in Switzerland want proof of English, and several want a specific band in each section rather than an overall score. Some German- and French-taught programmes want a language certificate instead. We work out which test your shortlist needs, what score clears it, and get you coaching for the gap.",
+   "includes": [
+    "Which test your shortlist actually requires, and the score that clears it",
+    "Coaching for IELTS, TOEFL, PTE and Duolingo",
+    "German and French preparation where the programme is taught in those languages",
+    "A test date that lands before your application deadline, not after",
+    "A second attempt planned in, if the first score falls short"
+   ],
+   "steps": [
+    {
+     "title": "Check the requirement",
+     "body": "Per programme, including the per-section minimums that trip people up."
+    },
+    {
+     "title": "Sit a diagnostic",
+     "body": "So the preparation targets the sections that need it."
+    },
+    {
+     "title": "Book and prepare",
+     "body": "Coaching to the date, with the deadline working backwards from your application."
+    }
+   ]
+  },
+  {
+   "slug": "mock-visa-interviews",
+   "title": "Mock Visa Interviews",
+   "tagline": "Practise the questions before the appointment",
+   "intro": "The Swiss student visa involves an interview at the embassy or consulate, and it turns on whether your plan holds together: why this programme, how it is funded, and what you intend to do afterwards. The questions are not hostile, but they are specific, and a vague answer about funding is the one that causes trouble.",
+   "includes": [
+    "A practice interview with the questions actually asked",
+    "Your funding story checked against the documents you are submitting",
+    "Feedback on the answers that sound rehearsed or evasive",
+    "What to bring, and how the documents are expected to be presented",
+    "A second run if the first leaves gaps"
+   ],
+   "steps": [
+    {
+     "title": "Prepare the file",
+     "body": "We go through the documents the consulate expects to see."
+    },
+    {
+     "title": "Sit the mock",
+     "body": "A full run of the interview, recorded if you want it."
+    },
+    {
+     "title": "Fix the weak spots",
+     "body": "Usually funding and intent — the two the interview probes hardest."
+    }
+   ],
+   "note": "We prepare you for the interview. The decision is the consulate's, and no one can promise an outcome."
+  },
+  {
+   "slug": "education-loans",
+   "title": "Education Loans",
+   "tagline": "Check what you can borrow, in minutes",
+   "intro": "Switzerland is expensive, and the visa itself requires you to show funds before you arrive. Most families fund a Swiss degree with a mix of savings, an education loan and, where it exists, a scholarship. We help you work out what you need, what you can borrow against, and in what order to arrange it.",
+   "includes": [
+    "A quick read on what you could borrow and against what security",
+    "The total you need to show, tuition and living costs together",
+    "Collateral and non-collateral routes explained, with the trade-offs",
+    "Timing, so the funds are in place before the visa appointment",
+    "Scholarships checked first, because they reduce what you borrow"
+   ],
+   "steps": [
+    {
+     "title": "Work out the number",
+     "body": "Tuition, living costs and the proof-of-funds the visa requires."
+    },
+    {
+     "title": "Check eligibility",
+     "body": "What you qualify for, and what each route would cost you over the term."
+    },
+    {
+     "title": "Arrange it in order",
+     "body": "Scholarship first, then loan, then the proof the consulate wants."
+    }
+   ],
+   "note": "We are not a lender and we do not give financial advice. We explain the options and the timing so you can decide."
+  },
+  {
+   "slug": "accommodation",
+   "title": "Accommodation",
+   "tagline": "Halls, shared flats and what they really cost",
+   "intro": "Student housing in Zurich, Geneva and Lausanne is tight, and the cheap options go early. University halls are the best value where you can get them, but places are limited and often allocated well before term. We help you apply in the right order and budget for the deposit, which catches people out.",
+   "includes": [
+    "University halls, where your institution offers them, and when to apply",
+    "Shared flats and the student housing associations worth approaching",
+    "What a deposit typically costs, and when you have to produce it",
+    "Registering your address once you arrive, which the permit requires",
+    "Temporary options if term starts before a permanent place comes through"
+   ],
+   "steps": [
+    {
+     "title": "Apply to halls early",
+     "body": "Usually as soon as you hold an offer, not when you arrive."
+    },
+    {
+     "title": "Line up a fallback",
+     "body": "Because halls are limited and allocation is not guaranteed."
+    },
+    {
+     "title": "Budget the deposit",
+     "body": "It is separate from rent and usually due before you move in."
+    }
+   ]
+  },
+  {
+   "slug": "insurance",
+   "title": "Insurance",
+   "tagline": "Health and travel cover that meets Swiss rules",
+   "intro": "Health insurance is compulsory in Switzerland, and you are expected to arrange it within three months of arriving. Students can sometimes be exempted if their home or travel cover is judged equivalent, but the rules differ by canton and the exemption has to be applied for. Getting this wrong means being enrolled automatically on a plan you did not choose.",
+   "includes": [
+    "What your canton requires, and by when",
+    "Whether an exemption is realistic in your case, and how to apply for one",
+    "Travel cover for the journey and the first weeks",
+    "What student plans typically cover and what they leave out",
+    "The paperwork the permit process expects to see"
+   ],
+   "steps": [
+    {
+     "title": "Check the canton",
+     "body": "The deadline and the exemption rules are cantonal, not national."
+    },
+    {
+     "title": "Decide before you fly",
+     "body": "Arranging cover from India is usually simpler than from a Swiss address."
+    },
+    {
+     "title": "Keep the proof",
+     "body": "You will be asked for it, for the permit and by the university."
+    }
+   ],
+   "note": "Insurance rules are set by your canton of residence and change. Confirm the current requirement with your canton before you commit."
+  },
+  {
+   "slug": "bank-accounts",
+   "title": "Bank Accounts",
+   "tagline": "A Swiss account, and the proof of funds you need first",
+   "intro": "Two separate things get confused here. Before the visa, you have to show you can fund your studies — that proof usually sits in an account at home. After you arrive, you open a Swiss account to receive any stipend, pay rent and set up the standing orders Swiss life runs on. We help with both, in that order.",
+   "includes": [
+    "The proof-of-funds the consulate expects, and the form it should take",
+    "Which Swiss banks offer student accounts and what they ask for",
+    "What you need in hand to open one: permit, address registration, matriculation",
+    "Transferring money in without losing a chunk to charges",
+    "What to arrange before you fly and what has to wait until you arrive"
+   ],
+   "steps": [
+    {
+     "title": "Prove the funds",
+     "body": "In the form the consulate accepts, before the visa appointment."
+    },
+    {
+     "title": "Register on arrival",
+     "body": "Address registration and matriculation usually come first."
+    },
+    {
+     "title": "Open the account",
+     "body": "Then set up rent and the standing orders you will need."
+    }
+   ]
+  }
+ ],
+ "scholarships": [
+  {
+   "slug": "unige-excellence-master",
+   "name": "Excellence Master Fellowships",
+   "provider": "University of Geneva, Faculty of Science",
+   "levels": [
+    "Master's"
+   ],
+   "amount": "CHF 10,000 to 15,000 a year, with no teaching duties",
+   "who": "Outstanding graduates of any university starting a Master of Science at Geneva",
+   "how": "Apply to the Faculty with transcripts, a motivation letter and two professors' references",
+   "opensOrCloses": "Closes 28 February each year",
+   "status": "open",
+   "link": "https://www.unige.ch/sciences/en/enseignements/formations/masters/excellencemasterfellowships/",
+   "note": "Students who have already started a Master's at the Faculty can no longer apply."
+  },
+  {
+   "slug": "geneva-academy-llm-mas",
+   "name": "LLM and MAS Scholarship",
+   "provider": "Geneva Academy of International Humanitarian Law and Human Rights",
+   "levels": [
+    "Master's"
+   ],
+   "amount": "Full tuition plus living expenses for 10 months",
+   "who": "Applicants to the Geneva Academy's LLM or MAS in international humanitarian law and human rights",
+   "how": "Apply for the scholarship with your programme application",
+   "opensOrCloses": "Closes 17 January 2027",
+   "status": "open",
+   "link": "https://www.geneva-academy.ch"
+  },
+  {
+   "slug": "eth-esop",
+   "name": "Excellence Scholarship & Opportunity Programme (ESOP)",
+   "provider": "ETH Zurich",
+   "levels": [
+    "Master's"
+   ],
+   "amount": "CHF 13,500 a semester from autumn 2027, plus a full tuition waiver",
+   "who": "Students in the top 10% of their Bachelor's, starting any ETH Master's",
+   "how": "Apply through ETH's eApply with your Master's application, adding a pre-proposal for your thesis",
+   "opensOrCloses": "Next window 1 to 30 November 2027, for autumn 2028",
+   "status": "next-round",
+   "link": "https://ethz.ch/en/studies/financial/scholarships/excellencescholarship.html",
+   "note": "Paid for the regular length of the Master's, three or four semesters. Not open to anyone already holding or enrolled in an ETH Master's."
+  },
+  {
+   "slug": "epfl-master-excellence",
+   "name": "Master Excellence Fellowships",
+   "provider": "EPFL",
+   "levels": [
+    "Master's"
+   ],
+   "amount": "CHF 10,000 a semester for up to four semesters, plus guaranteed housing",
+   "who": "Anyone applying to an EPFL Master's with outstanding results",
+   "how": "Tick the fellowship box on EPFL's Master's application form; references follow by 31 January",
+   "opensOrCloses": "Next deadline 15 December 2027, for autumn 2028",
+   "status": "next-round",
+   "link": "https://www.epfl.ch/education/master/master-excellence-fellowships",
+   "note": "Only applications paid for and validated by 15 December are considered. Tuition and rent are still yours to pay."
+  },
+  {
+   "slug": "unil-master-grants",
+   "name": "UNIL Master's Grants",
+   "provider": "University of Lausanne",
+   "levels": [
+    "Master's"
+   ],
+   "amount": "CHF 1,600 a month for the standard length of the Master's",
+   "who": "Graduates of a foreign university with very high results; around ten awarded a year",
+   "how": "Send the grant form to UNIL's Office for Social Affairs, separately from your admission",
+   "opensOrCloses": "Next deadline 1 November 2027, for autumn 2028",
+   "status": "next-round",
+   "link": "https://unil.ch/international/en/home/menuinst/etudiants-internationaux/etudiantes-internationaux-reguliers/bourses-master-de-lunil.html",
+   "note": "Every grant holder is guaranteed a room with the Lausanne student housing foundation."
+  },
+  {
+   "slug": "iheid-financial-aid",
+   "name": "Master's Financial Aid",
+   "provider": "Geneva Graduate Institute",
+   "levels": [
+    "Master's"
+   ],
+   "amount": "Full or partial scholarships and tuition reductions",
+   "who": "Master's applicants with strong results and documented financial need; about 10 to 15% of new students receive aid",
+   "how": "Apply for financial aid at the same time as your admission application",
+   "opensOrCloses": "With your admission application",
+   "status": "rolling",
+   "link": "https://www.graduateinstitute.ch/tuition-fees-financial-aid-packages",
+   "note": "Non-EU students may not work in their first six months in Switzerland, so aid matters more early on."
+  },
+  {
+   "slug": "usi-first-year-master",
+   "name": "First-year Master's scholarships",
+   "provider": "Università della Svizzera italiana (USI), Lugano",
+   "levels": [
+    "Master's"
+   ],
+   "amount": "Covers first-year tuition; ten awarded a year",
+   "who": "Students who lived abroad when they finished school, starting a USI Master's in economics, informatics or communication",
+   "how": "Apply online after admission",
+   "opensOrCloses": "Around 31 July before you start",
+   "status": "next-round",
+   "link": "https://www.usi.ch/en/grants/34293",
+   "note": "USI tuition rises to CHF 5,000 a semester for students starting from 2027/28."
+  },
+  {
+   "slug": "hsg-starr",
+   "name": "Starr International Foundation Excellence Scholarship",
+   "provider": "University of St.Gallen (HSG)",
+   "levels": [
+    "Master's"
+   ],
+   "amount": "Tuition support; 17 awarded to foreign Master's students in 2024",
+   "who": "Talented foreign students with a recognised foreign Bachelor's, in an English-taught HSG Master's",
+   "how": "Through HSG's Advice Center for Study Funding once enrolled",
+   "opensOrCloses": "Ask HSG for the current call",
+   "status": "rolling",
+   "link": "https://www.unisg.ch/en/studying/orientation/advice-and-support/financing-your-studies/hsg-funds-and-excellence-scholarships/",
+   "note": "HSG's Best Talents Programme is limited to EU and EFTA nationals, so it does not apply to Indian applicants."
+  },
+  {
+   "slug": "ehl-foundation",
+   "name": "EHL Foundation and Hirschmann Foundation support",
+   "provider": "EHL Hospitality Business School",
+   "levels": [
+    "Bachelor's",
+    "Master's"
+   ],
+   "amount": "Grants and loans; amounts set case by case",
+   "who": "EHL students with proven financial need; the Hirschmann award adds above-average Bachelor's results for the Master's in Hospitality Management",
+   "how": "Apply to EHL's scholarship foundation",
+   "opensOrCloses": "Ask EHL for the current call",
+   "status": "rolling",
+   "link": "https://gs.ehl.edu/scholarships-financial-aid"
+  },
+  {
+   "slug": "swiss-government-excellence",
+   "name": "Swiss Government Excellence Scholarships",
+   "provider": "Swiss Confederation (SERI and FCS)",
+   "levels": [
+    "PhD",
+    "Research"
+   ],
+   "amount": "CHF 2,450 a month (2027-28)",
+   "who": "Postgraduate researchers holding a Master's, with a supervisor at a Swiss university; maximum age 35",
+   "how": "Apply through the Swiss embassy in your country",
+   "opensOrCloses": "Next call from August 2027, for 2028-29; India's 2027-28 deadline was 10 November 2026",
+   "status": "next-round",
+   "link": "https://www.sbfi.admin.ch/scholarships_en",
+   "note": "Not for Master's study. No postdoctoral scholarships are awarded from 2027-28."
+  }
+ ],
+ "lenders": {
+  "banks": [
+   "State Bank of India",
+   "Bank of Baroda",
+   "Punjab National Bank",
+   "Union Bank of India",
+   "Axis Bank",
+   "ICICI Bank",
+   "IDFC First Bank",
+   "Yes Bank"
+  ],
+  "nbfcs": [
+   "Credila",
+   "Avanse Financial Services",
+   "Auxilo",
+   "InCred",
+   "Tata Capital",
+   "Poonawalla Fincorp"
+  ]
+ }
+}

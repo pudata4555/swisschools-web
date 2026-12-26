@@ -139,7 +139,7 @@ router.get('/programmes/:slug', async (req, res) => {
   const programme = await prisma.programme.findFirst({
     where: { OR: byKey(req.params.slug), active: true },
     include: {
-      university: { select: { id: true, name: true, slug: true, city: true, canton: true, imageUrl: true, website: true } },
+      university: { select: { id: true, name: true, slug: true, city: true, canton: true, imageUrl: true, website: true, intlFeeBachelor: true, intlFeeMaster: true, intlFeeDoctorate: true, intlFeeMax: true, intlFeePeriod: true } },
     },
   });
   if (!programme) return res.status(404).json({ error: 'Programme not found.' });
@@ -202,7 +202,7 @@ router.get('/catalogue', async (_req, res) => {
         fieldOfStudy: true, duration: true, studyMode: true, language: true,
         location: true, intakes: true, ects: true, degreeAwarded: true,
         tuitionAmount: true, tuitionCurrency: true, tuitionPeriod: true, details: true,
-        university: { select: { id: true, name: true, slug: true, legacyId: true, imageUrl: true } },
+        university: { select: { id: true, name: true, slug: true, legacyId: true, imageUrl: true, intlFeeBachelor: true, intlFeeMaster: true, intlFeeDoctorate: true, intlFeeMax: true, intlFeePeriod: true } },
       },
     }),
     prisma.programme.groupBy({ by: ['level'], where: { active: true }, _count: { _all: true } }),
@@ -221,7 +221,8 @@ router.get('/catalogue', async (_req, res) => {
 
   // Fees mostly live in the programme write-ups; the listing carries the
   // figure, not the write-up itself.
-  const listed = programmes.map(({ details, ...p }) => ({ ...withFee(p, details), name: fixName(p.name) }));
+  const stripFees = ({ intlFeeBachelor, intlFeeMaster, intlFeeDoctorate, intlFeeMax, intlFeePeriod, ...u }) => u;
+  const listed = programmes.map(({ details, ...p }) => ({ ...withFee(p, details), name: fixName(p.name), university: stripFees(p.university) }));
 
   res.set('Cache-Control', 'public, max-age=300');
   res.json({

@@ -1,5 +1,7 @@
 "use client";
 
+import { homeFor } from "@/lib/roles";
+
 import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -25,6 +27,8 @@ export default function DashboardShell({ children }: { children: React.ReactNode
   useEffect(() => {
     if (!loading && !student) {
       router.replace(`/login?next=${encodeURIComponent(pathname)}`);
+    } else if (!loading && student && student.role !== "STUDENT") {
+      router.replace(homeFor(student.role));
     }
   }, [loading, student, router, pathname]);
 

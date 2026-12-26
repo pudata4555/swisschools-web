@@ -164,3 +164,23 @@ export const SERVICES: Service[] = [
 ];
 
 export const getService = (slug: string) => SERVICES.find((s) => s.slug === slug);
+
+/** Services from the admin, mapped to this shape; the list above until the admin has any. */
+export async function loadServices(): Promise<Service[]> {
+  const { getContent } = await import("./api");
+  const rows = await getContent<import("./api").ServicePageRow>("services");
+  if (!rows) return SERVICES;
+  return rows.map((r) => {
+    let steps: Service["steps"] = [];
+    try { steps = r.steps ? JSON.parse(r.steps) : []; } catch { steps = []; }
+    return {
+      slug: r.slug,
+      title: r.title,
+      tagline: r.tagline ?? "",
+      intro: r.intro ?? "",
+      includes: (r.includes ?? "").split("\n").map((x) => x.trim()).filter(Boolean),
+      steps: Array.isArray(steps) ? steps : [],
+      note: r.note ?? undefined,
+    };
+  });
+}
