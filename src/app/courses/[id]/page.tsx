@@ -166,12 +166,18 @@ export default async function ProgramDetail({ params }: { params: { id: string }
     admDocuments.length || admOther.length,
   );
 
-  const fees = d?.tuition?.fees || [];
+  // Public institutions charge international students their own rate; the
+  // write-ups mostly quote the resident one, so lead with what applies.
+  const intl = c.tuition?.basis === "international";
+  const fees = [
+    ...(intl ? [{ label: "International students", value: tuitionLabel(c) }] : []),
+    ...(d?.tuition?.fees || []),
+  ];
   const living = d?.tuition?.living || [];
   const livingTotal = clean(d?.tuition?.total);
   const costNote = clean(d?.tuition?.note);
   const hasCosts = Boolean(fees.length || living.length || livingTotal || costNote);
-  const headlineFee = clean(fees[0]?.value) || tuitionLabel(c);
+  const headlineFee = intl ? tuitionLabel(c) : clean(fees[0]?.value) || tuitionLabel(c);
 
   return (
     <>

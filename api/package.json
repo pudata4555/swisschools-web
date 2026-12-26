@@ -14,7 +14,8 @@
     "merge-universities": "node src/scripts/merge-universities.js",
     "link-legacy": "node src/scripts/link-legacy-ids.js",
     "set-image": "node src/scripts/set-university-image.js",
-    "fix-names": "node src/scripts/fix-programme-names.js"
+    "fix-names": "node src/scripts/fix-programme-names.js",
+    "fix-catalogue": "node src/scripts/fix-catalogue.js"
   },
   "engines": {
     "node": ">=20"

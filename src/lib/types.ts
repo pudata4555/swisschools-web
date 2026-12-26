@@ -37,7 +37,7 @@ export interface Course {
     english?: Record<string, string | number>;
     documents?: string[];
   };
-  tuition?: { amount?: number | null; max?: number | null; currency?: string; period?: string; onRequest?: boolean; note?: string };
+  tuition?: { amount?: number | null; max?: number | null; basis?: string; currency?: string; period?: string; onRequest?: boolean; note?: string };
   tuitionFeePerSemester?: number | string;
   credits?: number;
   ects?: number;

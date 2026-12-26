@@ -28,7 +28,8 @@ export default async function CoursesPage({ searchParams }: { searchParams: { q?
       >
         <p>
           {courses.length > 0 ? `${courses.length.toLocaleString()} Swiss programmes` : "Swiss programmes"}, filtered by
-          level and language, with the tuition each one lists.
+          level and language. Fees are what an international student pays: most public universities charge students who
+          move to Switzerland to study more than residents.
         </p>
       </PageIntro>
 

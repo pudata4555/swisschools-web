@@ -80,6 +80,9 @@ export function feeFromDetails(detailsJson) {
   return null;
 }
 
+import { internationalFee } from './university-fees.js';
+import { levelKey } from './levels.js';
+
 /** Fill a programme's tuition from its details when the columns are empty or lack a period. */
 export function withFee(programme, detailsJson) {
   const fee = feeFromDetails(detailsJson);
@@ -93,6 +96,17 @@ export function withFee(programme, detailsJson) {
     }
   } else if (!programme.tuitionPeriod && fee?.period && Number(programme.tuitionAmount) === fee.amount) {
     out.tuitionPeriod = fee.period;
+  }
+
+  // Public institutions: show what an international student pays.
+  const own = out.tuitionAmount == null ? null : { amount: out.tuitionAmount, period: out.tuitionPeriod };
+  const intl = internationalFee(programme.university?.slug, levelKey(programme.level), own);
+  if (intl) {
+    out.tuitionAmount = intl.amount;
+    out.tuitionMax = intl.max;
+    out.tuitionCurrency = intl.currency;
+    out.tuitionPeriod = intl.period;
+    out.tuitionBasis = 'international';
   }
   return out;
 }

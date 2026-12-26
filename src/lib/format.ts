@@ -40,7 +40,7 @@ export function tuitionLabel(c: {
   currency?: string;
 }): string {
   const t = c.tuition;
-  const n = (x: number) => x.toLocaleString("en-US");
+  const n = (x: number) => x.toLocaleString("en-US", { minimumFractionDigits: x % 1 ? 2 : 0, maximumFractionDigits: 2 });
   if (t && typeof t.amount === "number" && t.amount > 0) {
     const range = t.max && t.max > t.amount ? `${n(t.amount)}–${n(t.max)}` : n(t.amount);
     const period = t.period ? PERIOD_WORD[t.period.toLowerCase()] ?? `per ${t.period}` : "";
