@@ -217,10 +217,52 @@ export type ToolUniversity = {
   programmes: number;
   levels: Record<string, number>;
   englishTaught: number;
+  languageUnknown: number;
   tuitionMin: number | null;
   tuitionMax: number | null;
   fields: string[];
 };
+
+
+// The catalogue leaves several fields empty (university city, canton and type;
+// programme subject). The tools work these out from what is filled in.
+
+const SUBJECTS: [string, RegExp][] = [
+  ["Computer science and data", /comput|informati|data|software|artificial intelligence|\bai\b|machine learning|cyber|digital|robotic/i],
+  ["Hospitality and tourism", /hospitality|hotel|tourism|culinary|pastry|bakery|event|luxury|food and beverage|gastronom/i],
+  ["Finance and economics", /financ|econom|banking|accounting|actuar|quantitative|fintech|wealth|real estate/i],
+  ["Life sciences and medicine", /bio|medic|health|pharma|neuro|brain|life science|nursing|midwif|physio|therap|clinical|genetic|molecular|immun|veterinar|nutrition|food science|sport|epidemiol|drug|forensic|md-phd/i],
+  ["Business and management", /business|management|marketing|mba|entrepreneur|strateg|innovation|leadership|supply chain|logistics|commerce|\bhr\b|human resource/i],
+  ["Engineering", /engineer|mechanic|electric|civil|material|microengineering|microtechn|nano|energy|aerospace|aviation|mobility|automat|industrial|manufactur|photonic|wood technology|systems/i],
+  ["Natural sciences and mathematics", /physic|chemi|math|statist|geo|earth|astro|quantum|natural resource/i],
+  ["Environment and sustainability", /environment|sustainab|climate|ecolog|agri|forest|water|biodiversity|conservation/i],
+  ["Architecture and design", /architect|design|urban|landscape|fine art|visual art|art history|\bmusic|film|media|cinema/i],
+  ["Law and international affairs", /\blaw\b|legal|\bllm\b|international relations|international affairs|international studies|development studies|human rights|humanitarian|politic|governance|diplom/i],
+  ["Humanities and social sciences", /psycholog|sociol|history|philosoph|linguist|language|literat|education|learning sciences|anthropolog|archaeolog|taphonomy|communication|social|religio|theolog|cultur|english|french|german|italian|lettres|european studies|area studies/i],
+];
+
+export function subjectOf(name: string): string {
+  for (const [label, re] of SUBJECTS) if (re.test(name)) return label;
+  return "";
+}
+
+function kindOfName(name: string): string {
+  const n = name.toLowerCase();
+  if (/\beth\b|epfl|polytechnique|federal institute/.test(n)) return "Federal institute of technology";
+  if (/applied sciences|zhaw|fhnw|hes-so|hslu|\bbfh\b|supsi|\bost\b|fachhochschule|haute école|haute ecole/.test(n)) return "University of applied sciences";
+  if (/hospitality|hotel|culinary|ehl|glion|les roches|shms|césar ritz|cesar ritz|htmi|bhms|\bimi\b|swiss education group|tourism/.test(n)) return "Hotel and hospitality school";
+  if (/business school|school of management|management school|\bibm\b/.test(n)) return "Private business school";
+  if (/graduate institute|iheid/.test(n)) return "Graduate institute";
+  if (/universit|usi\b|lugano/.test(n)) return "Cantonal university";
+  return "Private institution";
+}
+
+/** "Irchel Campus, Zurich, Switzerland" → "Zurich". */
+function cityOf(location: string | null | undefined): string {
+  const parts = clean(location).split(",").map((x) => x.trim()).filter(Boolean);
+  const c = parts.filter((x) => !/^switzerland$/i.test(x) && !/campus|online|various|multiple/i.test(x));
+  return c.length ? c[c.length - 1] : "";
+}
 
 /** Tuition per year in CHF, or null when the period or currency is unclear. */
 function tuitionPerYear(p: ApiProgramme): number | null {
@@ -237,7 +279,7 @@ function tuitionPerYear(p: ApiProgramme): number | null {
 /** The catalogue in the compact shape the tools work from. */
 export async function getToolData(): Promise<{ universities: ToolUniversity[]; programmes: ToolProgramme[] }> {
   const { universities, programmes } = await getCatalogue();
-  const kindOf = new Map(universities.map((u) => [u.slug, clean(u.kind) || "University"]));
+  const kindOf = new Map(universities.map((u) => [u.slug, clean(u.kind) || kindOfName(clean(u.name))]));
 
   const progs: ToolProgramme[] = programmes.map((p) => ({
     slug: p.slug,
@@ -246,7 +288,7 @@ export async function getToolData(): Promise<{ universities: ToolUniversity[]; p
     uniSlug: p.university?.slug ?? "",
     kind: kindOf.get(p.university?.slug ?? "") ?? "University",
     level: normalizeLevel(p.level ?? undefined),
-    field: clean(p.fieldOfStudy),
+    field: clean(p.fieldOfStudy) || subjectOf(clean(p.name)),
     language: clean(p.language),
     tuitionYear: tuitionPerYear(p),
     duration: clean(p.duration),
@@ -259,16 +301,23 @@ export async function getToolData(): Promise<{ universities: ToolUniversity[]; p
     const fees = mine.map((p) => p.tuitionYear).filter((x): x is number => x != null);
     const fieldCount = new Map<string, number>();
     for (const p of mine) if (p.field) fieldCount.set(p.field, (fieldCount.get(p.field) ?? 0) + 1);
+    const cityCount = new Map<string, number>();
+    for (const p of programmes.filter((x) => x.university?.slug === u.slug)) {
+      const c = cityOf(p.location);
+      if (c) cityCount.set(c, (cityCount.get(c) ?? 0) + 1);
+    }
+    const cities = [...cityCount.entries()].sort((a, b) => b[1] - a[1]).map(([c]) => c);
     return {
       slug: u.slug,
       name: clean(u.name),
-      city: clean(u.city),
+      city: clean(u.city) || cities.slice(0, 2).join(" and "),
       canton: clean(u.canton),
-      kind: clean(u.kind) || "University",
+      kind: kindOf.get(u.slug) ?? "University",
       website: u.website ?? "",
       programmes: mine.length,
       levels,
       englishTaught: mine.filter((p) => /english/i.test(p.language)).length,
+      languageUnknown: mine.filter((p) => !p.language).length,
       tuitionMin: fees.length ? Math.min(...fees) : null,
       tuitionMax: fees.length ? Math.max(...fees) : null,
       fields: [...fieldCount.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([f]) => f),

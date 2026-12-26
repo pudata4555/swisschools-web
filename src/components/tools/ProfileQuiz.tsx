@@ -51,13 +51,14 @@ export default function ProfileQuiz({ programmes }: { programmes: ToolProgramme[
     if (!done) return [];
     const lang = (p: ToolProgramme) => {
       const l = p.language.toLowerCase();
-      if (a.language === "english") return l.includes("english");
-      return l.includes("english") || l.includes(a.language);
+      if (!l) return 1; // not listed: show after the confirmed matches
+      if (l.includes("english") || (a.language !== "english" && l.includes(a.language))) return 0;
+      return 2;
     };
-    const pool = programmes.filter((p) => p.level === a.level && (!a.field || p.field === a.field) && lang(p));
+    const pool = programmes.filter((p) => p.level === a.level && (!a.field || p.field === a.field) && lang(p) < 2);
     const fits = pool.filter((p) => !a.budget || p.tuitionYear == null || p.tuitionYear <= a.budget);
-    // Listed fees first, cheapest first; programmes without a listed fee after them.
-    return fits.sort((x, y) => (x.tuitionYear ?? 1e9) - (y.tuitionYear ?? 1e9)).slice(0, 8);
+    // Confirmed language first; within that, listed fees cheapest first.
+    return fits.sort((x, y) => lang(x) - lang(y) || (x.tuitionYear ?? 1e9) - (y.tuitionYear ?? 1e9)).slice(0, 8);
   }, [done, programmes, a]);
 
   const standing = useMemo(() => {
@@ -114,7 +115,7 @@ export default function ProfileQuiz({ programmes }: { programmes: ToolProgramme[
                     <p className="text-[12.5px] font-semibold" style={{ color: "var(--red)" }}>{p.uni}</p>
                     <p className="mt-1.5 font-display text-xl font-light italic text-navy" style={{ lineHeight: 1.2 }}>{p.name}</p>
                     <p className="mt-3 text-[13px] text-[#4A5A78]">
-                      {[p.language, p.duration, p.tuitionYear != null ? `${chf(p.tuitionYear)} a year` : "Fee not listed"].filter(Boolean).join(" · ")}
+                      {[p.language || "Language not listed", p.duration, p.tuitionYear != null ? `${chf(p.tuitionYear)} a year` : "Fee not listed"].filter(Boolean).join(" · ")}
                     </p>
                   </Link>
                 </li>

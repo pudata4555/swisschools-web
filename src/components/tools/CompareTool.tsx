@@ -19,8 +19,8 @@ const ROWS: { label: string; get: (u: ToolUniversity) => React.ReactNode }[] = [
   { label: "Bachelor's", get: (u) => u.levels["Bachelor"] ?? 0 },
   { label: "Master's", get: (u) => (u.levels["Masters"] ?? 0) + (u.levels["MBA"] ?? 0) },
   { label: "Doctoral", get: (u) => u.levels["Doctorate"] ?? 0 },
-  { label: "Taught in English", get: (u) => `${u.englishTaught} of ${u.programmes}` },
-  { label: "Tuition, listed programmes", get: fees },
+  { label: "Taught in English", get: (u) => (u.languageUnknown === u.programmes ? "Not listed" : `${u.englishTaught} of ${u.programmes}${u.languageUnknown ? ` (language not listed for ${u.languageUnknown})` : ""}`) },
+  { label: "Tuition, where listed", get: fees },
   { label: "Main subjects", get: (u) => (u.fields.length ? u.fields.slice(0, 4).join(", ") : "—") },
 ];
 
