@@ -17,10 +17,10 @@ const toNumber = (s) => Number(String(s).replace(/[^\d]/g, ''));
 
 function periodIn(text) {
   const t = text.toLowerCase();
+  // A whole-programme figure first: "entire 3-year programme" is not "per year".
+  if (/entire|complete|whole|total|full programme|full program|per programme|per program|programme fee|program fee|for the programme|for the program/.test(t)) return 'programme';
   if (/semester|per term|each term|\/ ?sem\b/.test(t)) return 'semester';
-  if (/per year|a year|per annum|annual|yearly|academic year|\/ ?year|per academic|each year/.test(t)) return 'year';
-  if (/per month|monthly/.test(t)) return null; // a monthly figure is a living cost, not tuition
-  if (/total|whole programme|entire programme|full programme|per programme|per program|programme fee|for the programme/.test(t)) return 'programme';
+  if (/per year|a year|per annum|annual fee|annual tuition|annually|yearly|per academic year|each academic year|\/ ?year|each year/.test(t)) return 'year';
   return null;
 }
 
@@ -31,18 +31,22 @@ function currencyOf(sym) {
   return 'CHF';
 }
 
-/** Read one fee out of a sentence, or null. */
+/** Read the tuition figure out of a sentence, skipping application fees and the like, or null. */
 function feeIn(text) {
-  const m = MONEY.exec(text);
-  if (!m) return null;
-  const amount = toNumber(m[2]);
-  const max = m[3] ? toNumber(m[3]) : null;
-  if (!(amount >= 100) || amount > 300000) return null;
-  // Read the period from the words right after the figure, then the whole line.
-  const after = text.slice(m.index, m.index + m[0].length + 60);
-  const period = periodIn(after) || periodIn(text);
-  if (/per month|monthly/i.test(after)) return null;
-  return { amount, max: max && max > amount ? max : null, currency: currencyOf(m[1]), period };
+  const all = new RegExp(MONEY.source, 'gi');
+  let m;
+  while ((m = all.exec(text))) {
+    const amount = toNumber(m[2]);
+    const max = m[3] ? toNumber(m[3]) : null;
+    const before = text.slice(Math.max(0, m.index - 40), m.index);
+    const after = text.slice(m.index, m.index + m[0].length + 60);
+    const near = text.slice(m.index, m.index + m[0].length + 25);
+    if (!(amount >= 100) || amount > 300000) continue;
+    if (/per month|monthly/i.test(after)) continue; // a living cost, not tuition
+    if (SKIP_LABEL.test(near) || /(application|late|deposit|registration|enrol?ment)\s*(fee)?\s*(of\s*)?$/i.test(before)) continue;
+    return { amount, max: max && max > amount ? max : null, currency: currencyOf(m[1]), period: periodIn(after) || periodIn(text) };
+  }
+  return null;
 }
 
 /** The tuition fee in a programme's details JSON, or null. */
