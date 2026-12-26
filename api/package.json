@@ -13,7 +13,8 @@
     "import-details": "node src/scripts/import-programme-details.js",
     "merge-universities": "node src/scripts/merge-universities.js",
     "link-legacy": "node src/scripts/link-legacy-ids.js",
-    "set-image": "node src/scripts/set-university-image.js"
+    "set-image": "node src/scripts/set-university-image.js",
+    "fix-names": "node src/scripts/fix-programme-names.js"
   },
   "engines": {
     "node": ">=20"

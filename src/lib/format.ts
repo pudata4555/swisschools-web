@@ -4,6 +4,7 @@
 export function clean(input?: string | null): string {
   if (!input) return "";
   return input
+    .replace(/^[\s?\uFEFF\u200B]+(?=\p{L})/u, "")
     .replace(/\s*�\s*/g, (m) => (m.includes(" ") ? " – " : ""))
     .replace(/\s{2,}/g, " ")
     .trim();
@@ -31,17 +32,22 @@ export function normalizeLevel(level?: string): string {
   return level ? clean(level) : "Programme";
 }
 
+const PERIOD_WORD: Record<string, string> = { semester: "per semester", year: "per year", programme: "for the programme" };
+
 export function tuitionLabel(c: {
-  tuition?: { amount?: number | null; currency?: string; period?: string; onRequest?: boolean };
+  tuition?: { amount?: number | null; max?: number | null; currency?: string; period?: string; onRequest?: boolean };
   tuitionFeePerSemester?: number | string;
   currency?: string;
 }): string {
   const t = c.tuition;
+  const n = (x: number) => x.toLocaleString("en-US");
   if (t && typeof t.amount === "number" && t.amount > 0) {
-    return `${t.currency || "CHF"} ${t.amount.toLocaleString()}${t.period ? " / " + t.period : ""}`;
+    const range = t.max && t.max > t.amount ? `${n(t.amount)}–${n(t.max)}` : n(t.amount);
+    const period = t.period ? PERIOD_WORD[t.period.toLowerCase()] ?? `per ${t.period}` : "";
+    return `${t.currency || "CHF"} ${range}${period ? " " + period : ""}`;
   }
   if (typeof c.tuitionFeePerSemester === "number" && c.tuitionFeePerSemester > 0) {
-    return `${c.currency || "CHF"} ${c.tuitionFeePerSemester.toLocaleString()} / semester`;
+    return `${c.currency || "CHF"} ${n(c.tuitionFeePerSemester)} per semester`;
   }
   return "Tuition on request";
 }

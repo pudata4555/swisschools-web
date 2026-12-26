@@ -74,6 +74,7 @@ type ApiProgramme = {
   tuitionAmount?: string | number | null;
   tuitionCurrency?: string | null;
   tuitionPeriod?: string | null;
+  tuitionMax?: number | null;
   university?: { id: number; name: string; slug: string; legacyId?: string | null; imageUrl?: string | null };
 };
 
@@ -120,6 +121,7 @@ function toCourse(p: ApiProgramme): Course {
       amount != null && Number.isFinite(amount)
         ? {
             amount,
+            max: p.tuitionMax ?? null,
             currency: p.tuitionCurrency ?? undefined,
             period: p.tuitionPeriod ?? undefined,
             onRequest: false,

@@ -2,6 +2,8 @@ import { Router } from 'express';
 import { prisma } from '../prisma.js';
 import { pageArgs, trimmed } from '../middleware.js';
 import { notifyNewLead } from '../notify.js';
+import { withFee } from '../fees.js';
+import { fixName } from '../names.js';
 
 // Public: the Switzerland-only university and programme listings, and the enquiry form.
 const router = Router();
@@ -141,7 +143,7 @@ router.get('/programmes/:slug', async (req, res) => {
     },
   });
   if (!programme) return res.status(404).json({ error: 'Programme not found.' });
-  res.json({ programme });
+  res.json({ programme: { ...withFee(programme, programme.details), name: fixName(programme.name) } });
 });
 
 // POST /api/enquiries  { name, email, phone?, country?, message?, source? }
@@ -199,7 +201,7 @@ router.get('/catalogue', async (_req, res) => {
         id: true, name: true, slug: true, legacyId: true, level: true,
         fieldOfStudy: true, duration: true, studyMode: true, language: true,
         location: true, intakes: true, ects: true, degreeAwarded: true,
-        tuitionAmount: true, tuitionCurrency: true, tuitionPeriod: true,
+        tuitionAmount: true, tuitionCurrency: true, tuitionPeriod: true, details: true,
         university: { select: { id: true, name: true, slug: true, legacyId: true, imageUrl: true } },
       },
     }),
@@ -217,10 +219,14 @@ router.get('/catalogue', async (_req, res) => {
     .sort((a, b) => b[1] - a[1])
     .map(([level, count]) => ({ level, count }));
 
+  // Fees mostly live in the programme write-ups; the listing carries the
+  // figure, not the write-up itself.
+  const listed = programmes.map(({ details, ...p }) => ({ ...withFee(p, details), name: fixName(p.name) }));
+
   res.set('Cache-Control', 'public, max-age=300');
   res.json({
     universities,
-    programmes,
+    programmes: listed,
     levels,
     meta: { universities: universities.length, programmes: programmes.length },
   });
@@ -282,7 +288,7 @@ router.get('/programme-details', async (req, res) => {
   res.json({
     found: true,
     programme: {
-      name: hit.name,
+      name: fixName(hit.name),
       slug: hit.slug,
       university: hit.university.name,
       universitySlug: hit.university.slug,
