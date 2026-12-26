@@ -257,12 +257,19 @@ function kindOfName(name: string): string {
   return "Private institution";
 }
 
-/** "Irchel Campus, Zurich, Switzerland" → "Zurich". */
-function cityOf(location: string | null | undefined): string {
-  const text = clean(location).replace(/\([^)]*\)/g, " ").replace(/\s*\+.*$/, "");
-  const parts = text.split(/[,;/]/).map((x) => x.trim()).filter(Boolean);
-  const c = parts.filter((x) => !/switzerland|campus|online|various|multiple|partner|department|faculty/i.test(x) && x.length <= 30);
-  return c.length ? c[c.length - 1] : "";
+// Swiss towns that host the campuses in the catalogue. Locations also name
+// partner campuses abroad and free text, so only these are taken as a city.
+const SWISS_TOWNS = [
+  "Zurich", "Winterthur", "Wädenswil", "Geneva", "Carouge", "Lausanne", "Bern", "Bienne", "Biel", "Burgdorf", "Basel", "Muttenz",
+  "Brugg", "Windisch", "Olten", "Lucerne", "Emmenbrücke", "Horw", "Zug", "St. Gallen", "Rapperswil-Jona", "Buchs", "Chur", "Lugano",
+  "Mendrisio", "Manno", "Viganello", "Locarno", "Bellinzona", "Neuchâtel", "Fribourg", "Sion", "Sierre", "Martigny", "Delémont",
+  "Yverdon", "Montreux", "Glion", "Bulle", "Leysin", "Caux", "Brig", "Le Bouveret", "Crans-Montana", "Davos", "Villars",
+];
+
+/** The Swiss towns named in a programme's location, e.g. "Irchel Campus, Zurich, Switzerland" → ["Zurich"]. */
+function townsIn(location: string | null | undefined): string[] {
+  const text = clean(location).toLowerCase();
+  return SWISS_TOWNS.filter((t) => text.includes(t.toLowerCase()) || (t === "Zurich" && text.includes("zürich")) || (t === "Geneva" && text.includes("genève")));
 }
 
 /** Tuition per year in CHF, or null when the period or currency is unclear. */
@@ -304,10 +311,11 @@ export async function getToolData(): Promise<{ universities: ToolUniversity[]; p
     for (const p of mine) if (p.field) fieldCount.set(p.field, (fieldCount.get(p.field) ?? 0) + 1);
     const cityCount = new Map<string, number>();
     for (const p of programmes.filter((x) => x.university?.slug === u.slug)) {
-      const c = cityOf(p.location);
-      if (c) cityCount.set(c, (cityCount.get(c) ?? 0) + 1);
+      for (const c of townsIn(p.location)) cityCount.set(c, (cityCount.get(c) ?? 0) + 1);
     }
-    const cities = [...cityCount.entries()].sort((a, b) => b[1] - a[1]).map(([c]) => c);
+    const ranked = [...cityCount.entries()].sort((a, b) => b[1] - a[1]);
+    // A second town only when it hosts a real share, not a single joint programme.
+    const cities = ranked.filter(([, n], i) => i === 0 || (i === 1 && n >= Math.max(3, ranked[0][1] * 0.3))).map(([c]) => c);
     return {
       slug: u.slug,
       name: clean(u.name),
