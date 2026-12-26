@@ -6,7 +6,7 @@
 // amount, an upper bound when a range is given, and the period, so listings
 // can show a fee instead of "on request". Nothing here writes to the database.
 
-const SKIP_LABEL = /application|deposit|registration|enrol?ment fee|admin|insurance|accommodation|living|housing|visa|exam|late|semester contribution|student union|uniform|material|book|food|transport|personal/i;
+const SKIP_LABEL = /\b(application|deposit|registration|enrol?ment fee|admin(istrative)?|insurance|accommodation|living|housing|visa|exam(ination)?|late fee|late application|semester contribution|student union|uniform|materials?|books?|food|transport|personal)\b/i;
 const NUMBER = String.raw`\d{1,3}(?:[,'’\u2009 ]\d{3})+|\d+`;
 const MONEY = new RegExp(
   String.raw`(CHF|Fr\.|SFr\.?|EUR|€|USD|\$)\s?(${NUMBER})(?:[.,]\d{2})?(?:\s*(?:–|—|-|to)\s*(?:CHF|EUR|€|USD|\$)?\s?(${NUMBER})(?:[.,]\d{2})?)?`,
